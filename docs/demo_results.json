@@ -1,0 +1,1244 @@
+{
+  "api": {
+    "app_version": "0.1.0",
+    "engine_version": "0.18.0"
+  },
+  "aviso": "Números de DEMONSTRAÇÃO sobre dados SINTÉTICOS (examples/demo/data, gerados com semente fixa). Não descrevem nenhum mercado real nem o desempenho esperado de qualquer estratégia.",
+  "backtests": [
+    {
+      "app_version": "0.1.0",
+      "config": {
+        "assets": [
+          "DEMOA",
+          "DEMOB",
+          "DEMOC",
+          "DEMOD"
+        ],
+        "attributes_pit_override": null,
+        "benchmark": "DEMOIDX",
+        "commission": 0.001,
+        "continuous_futures": null,
+        "currency": "USD",
+        "data_quality_override": null,
+        "delisting_value": "last_price",
+        "end_date": "2024-12-31",
+        "event_knowledge_bases": null,
+        "execution": "next_open",
+        "extra_benchmarks": null,
+        "financing_spread": 0.0,
+        "fixed_fee": 0.0,
+        "fractional_shares": false,
+        "frequency": "1d",
+        "full_rebalance_on_change": true,
+        "initial_capital": 100000.0,
+        "interest_on_cash": true,
+        "maintenance_margin": null,
+        "max_leverage": 1.0,
+        "name": "DEMO (dados sintéticos): SMA_CROSSOVER 20/50 contra DEMOIDX",
+        "out_of_sample_start": null,
+        "parameters": {
+          "fast_period": 20,
+          "slow_period": 50
+        },
+        "portfolio": null,
+        "price_adjustment": "total_return",
+        "random_seed": null,
+        "rebalance_threshold": null,
+        "risk": null,
+        "risk_free": null,
+        "short_borrow_rate": 0.0,
+        "short_rebate": 0.0,
+        "slippage": 0.0005,
+        "start_date": "2023-01-02",
+        "strategy": "SMA_CROSSOVER",
+        "tax_model": null,
+        "universe": null
+      },
+      "config_hash": "237fbe3e05a0f186a7e60bd0743022399908aa37ef6db4bbc65d194b4005a599",
+      "data_tier": {
+        "crosschecked": {},
+        "derived": false,
+        "exploratory_providers": [],
+        "exploratory_symbols": [],
+        "policy": {
+          "decision": "2026-10-09",
+          "license_status": {}
+        },
+        "providers": [
+          "csv"
+        ],
+        "reasons": [],
+        "tier": "standard",
+        "unreviewed_providers": [],
+        "version": 1
+      },
+      "dataset_hash": "9af9b37416d866344667d37e3561a0c2c054519aa4427c45a892392f2a563e12",
+      "engine_version": "0.18.0",
+      "execution_model": "next_open",
+      "execution_rules_version": "rules_v12",
+      "headline": {
+        "annualized_volatility": 0.13097791664844408,
+        "cagr": 0.0416527622008811,
+        "calmar": 0.28785411705856345,
+        "max_drawdown": -0.1447009430558428,
+        "number_of_trades": 21,
+        "sharpe": 0.36599495061727727,
+        "sortino": 0.557551589106457,
+        "total_return": 0.08485864816015098
+      },
+      "metrics": {
+        "benchmark": {
+          "full": {
+            "annualized_return": 0.047950110555144754,
+            "annualized_volatility": 0.1810870439337465,
+            "average_drawdown": -0.054819375593724594,
+            "best_period": 0.037552742616033585,
+            "cagr": 0.04971152287349723,
+            "calmar": 0.2471269133225874,
+            "cvar_95": -0.021460208834772045,
+            "downside_volatility": 0.12329458040609177,
+            "end": "2024-12-31T00:00:00+00:00",
+            "excess_return": 0.04971152287349723,
+            "final_equity": 110167.47596868497,
+            "max_drawdown": -0.20115786745009934,
+            "max_drawdown_duration_days": 371,
+            "max_drawdown_peak": "2024-06-07T00:00:00+00:00",
+            "max_drawdown_recovery": "2024-11-13T00:00:00+00:00",
+            "max_drawdown_trough": "2024-08-27T00:00:00+00:00",
+            "observations": 521,
+            "omega": 1.0555684536788559,
+            "positive_periods": 0.4932821497120921,
+            "risk_free_annualized": 0.0,
+            "sharpe": 0.34892848353311884,
+            "sortino": 0.512483415079415,
+            "start": "2023-01-02T00:00:00+00:00",
+            "total_return": 0.10167475968684969,
+            "var_95": -0.016921673928462777,
+            "worst_period": -0.03231324843185701,
+            "years": 1.995893223819302
+          }
+        },
+        "relative": {
+          "full": {
+            "active_return": -0.0077677793286712316,
+            "alpha": 0.017301816702305486,
+            "benchmark_return": 0.10167475968684969,
+            "beta": 0.4848420868813402,
+            "correlation": 0.6703314767455767,
+            "information_ratio": -0.11319200363855471,
+            "observations": 521,
+            "strategy_return": 0.08485864816015098,
+            "tracking_error": 0.13471951199211937
+          }
+        },
+        "risk": {
+          "full": {
+            "correlation": {
+              "matrix": [
+                [
+                  1.0,
+                  0.6109409440559351,
+                  0.5325211284682716,
+                  0.6211190776119565,
+                  0.5489202407818384
+                ],
+                [
+                  0.6109409440559351,
+                  1.0,
+                  0.4680975559798748,
+                  0.49996038506537965,
+                  0.5057121898104558
+                ],
+                [
+                  0.5325211284682716,
+                  0.4680975559798748,
+                  1.0,
+                  0.4177676056155751,
+                  0.4397732197617378
+                ],
+                [
+                  0.6211190776119565,
+                  0.49996038506537965,
+                  0.4177676056155751,
+                  1.0,
+                  0.4279779000799956
+                ],
+                [
+                  0.5489202407818384,
+                  0.5057121898104558,
+                  0.4397732197617378,
+                  0.4279779000799956,
+                  1.0
+                ]
+              ],
+              "method": "pearson",
+              "min_overlap": 20,
+              "observations": [
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ]
+              ],
+              "returns": "simple returns between consecutive real bars of each series, in the backtest currency and price basis (pairwise: between consecutive bars where both series have a real price, so both legs cover the same interval; no price is filled)",
+              "series": [
+                {
+                  "key": "portfolio",
+                  "label": "Carteira"
+                },
+                {
+                  "key": "DEMOA",
+                  "label": "DEMOA"
+                },
+                {
+                  "key": "DEMOB",
+                  "label": "DEMOB"
+                },
+                {
+                  "key": "DEMOC",
+                  "label": "DEMOC"
+                },
+                {
+                  "key": "DEMOD",
+                  "label": "DEMOD"
+                }
+              ],
+              "status": "ok",
+              "window": {
+                "end": "2024-12-31T00:00:00+00:00",
+                "start": "2023-01-02T00:00:00+00:00"
+              }
+            },
+            "ex_ante": {
+              "assets": [
+                {
+                  "component_es_historical": -0.007210215304461179,
+                  "component_var": -0.006322937977807206,
+                  "ctr": 0.06102277249642614,
+                  "marginal_var": -0.025170607467358008,
+                  "mctr": 0.2429219230788834,
+                  "risk_share": 0.6762443999842062,
+                  "symbol": "DEMOA",
+                  "volatility": 0.2614856815490043,
+                  "weight": 0.2512032332158443
+                },
+                {
+                  "component_es_historical": -0.0032383136975022253,
+                  "component_var": -0.0030271401565993496,
+                  "ctr": 0.029214976604122936,
+                  "marginal_var": -0.012110108334241752,
+                  "mctr": 0.11687484336890348,
+                  "risk_share": 0.323755600015794,
+                  "symbol": "DEMOD",
+                  "volatility": 0.15204011826556377,
+                  "weight": 0.24996804925683494
+                }
+              ],
+              "cash_weight": 0.4988287175273207,
+              "confidence": 0.95,
+              "covariance": {
+                "halflife": null,
+                "method": "sample"
+              },
+              "covariance_estimate": {
+                "condition_number": 4.644323340830374,
+                "halflife": null,
+                "method": "sample",
+                "observations": 252,
+                "shrinkage": null
+              },
+              "date": "2024-12-31T00:00:00+00:00",
+              "es_historical": -0.010448529001963405,
+              "horizon": "1 bar",
+              "status": "ok",
+              "tail_scenarios": 13,
+              "var_historical": -0.008163832070299401,
+              "var_parametric": -0.009350078134406553,
+              "volatility": 0.09023774910054906,
+              "volatility_per_bar": 0.005684443880721315,
+              "window_bars": 252,
+              "z": 1.6448536269514715
+            },
+            "ex_post": {
+              "components": [
+                "DEMOA",
+                "DEMOB",
+                "DEMOC",
+                "DEMOD",
+                "cash_carry",
+                "trading_costs"
+              ],
+              "contributions": [
+                {
+                  "component": "DEMOA",
+                  "return_contribution": 0.08170695939676648,
+                  "standalone_volatility": 0.05145371589592857,
+                  "volatility_contribution": 0.03720220189790828,
+                  "volatility_share": 0.2840341551451162
+                },
+                {
+                  "component": "DEMOB",
+                  "return_contribution": -0.0541573973500753,
+                  "standalone_volatility": 0.037238349364758824,
+                  "volatility_contribution": 0.023482574475298907,
+                  "volatility_share": 0.1792865169655136
+                },
+                {
+                  "component": "DEMOC",
+                  "return_contribution": 0.08628620900194518,
+                  "standalone_volatility": 0.06621807307089038,
+                  "volatility_contribution": 0.051451113839789946,
+                  "volatility_share": 0.39282281438243594
+                },
+                {
+                  "component": "DEMOD",
+                  "return_contribution": 0.002213471000123028,
+                  "standalone_volatility": 0.029183612962853846,
+                  "volatility_contribution": 0.018868494424305046,
+                  "volatility_share": 0.14405859328904802
+                },
+                {
+                  "component": "cash_carry",
+                  "return_contribution": 0.0,
+                  "standalone_volatility": 0.0,
+                  "volatility_contribution": 0.0,
+                  "volatility_share": 0.0
+                },
+                {
+                  "component": "trading_costs",
+                  "return_contribution": -0.016940867260265502,
+                  "standalone_volatility": 0.0017810384457058563,
+                  "volatility_contribution": -2.6467988858026613e-05,
+                  "volatility_share": -0.0002020797821137203
+                }
+              ],
+              "drawdowns": [
+                {
+                  "contributions": {
+                    "DEMOA": -0.037698289004348504,
+                    "DEMOB": -0.0676363770192635,
+                    "DEMOC": -0.02345825720496269,
+                    "DEMOD": -0.009656012632558018,
+                    "cash_carry": 0.0,
+                    "trading_costs": -0.006252007194710267
+                  },
+                  "depth": -0.1447009430558428,
+                  "peak": "2023-03-20T00:00:00+00:00",
+                  "sum_of_contributions": -0.144700943055843,
+                  "trough": "2023-11-30T00:00:00+00:00"
+                },
+                {
+                  "contributions": {
+                    "DEMOA": -0.050010543437717034,
+                    "DEMOB": -0.024532822485141926,
+                    "DEMOC": -0.05188302499180079,
+                    "DEMOD": -0.014015683622108173,
+                    "cash_carry": 0.0,
+                    "trading_costs": -0.004188130278262322
+                  },
+                  "depth": -0.1446302048150302,
+                  "peak": "2024-04-30T00:00:00+00:00",
+                  "sum_of_contributions": -0.14463020481503025,
+                  "trough": "2024-10-14T00:00:00+00:00"
+                },
+                {
+                  "contributions": {
+                    "DEMOA": -0.02696150445932868,
+                    "DEMOB": -0.02047443881725432,
+                    "DEMOC": -0.05689048189047317,
+                    "DEMOD": -0.01033179546808266,
+                    "cash_carry": 0.0,
+                    "trading_costs": 0.0
+                  },
+                  "depth": -0.11465822063513909,
+                  "peak": "2024-11-28T00:00:00+00:00",
+                  "sum_of_contributions": -0.11465822063513884,
+                  "trough": "2024-12-18T00:00:00+00:00"
+                }
+              ],
+              "observations": 521,
+              "portfolio_volatility": 0.13097791664844413,
+              "sum_of_returns": 0.09910837478849382
+            },
+            "factors": {
+              "note": "add factor series in risk.factors (the factor library is roadmap B3)",
+              "status": "not configured"
+            },
+            "settings": {
+              "confidence": 0.95,
+              "covariance": {
+                "halflife": null,
+                "method": "sample"
+              },
+              "drawdowns": 3,
+              "factors": [],
+              "lookback": 252
+            }
+          }
+        },
+        "strategy": {
+          "full": {
+            "annual_turnover": 5.658617869559515,
+            "annualized_return": 0.04018233122647352,
+            "annualized_volatility": 0.13097791664844408,
+            "average_drawdown": -0.05167185335515293,
+            "average_exposure": 0.4960227057551442,
+            "average_holding_bars": 42.714285714285715,
+            "average_loss": -1538.2982320671415,
+            "average_win": 3145.7148977571464,
+            "best_period": 0.036033511309193855,
+            "cagr": 0.0416527622008811,
+            "calmar": 0.28785411705856345,
+            "cvar_95": -0.01781687047446662,
+            "downside_volatility": 0.08597815354185669,
+            "drawdowns": [
+              {
+                "bars_to_recovery": 270,
+                "bars_to_trough": 183,
+                "depth": -0.1447009430558428,
+                "duration_days": 378,
+                "peak": "2023-03-20T00:00:00+00:00",
+                "recovery": "2024-04-01T00:00:00+00:00",
+                "trough": "2023-11-30T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 140,
+                "bars_to_trough": 119,
+                "depth": -0.1446302048150302,
+                "duration_days": 196,
+                "peak": "2024-04-30T00:00:00+00:00",
+                "recovery": "2024-11-12T00:00:00+00:00",
+                "trough": "2024-10-14T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": null,
+                "bars_to_trough": 14,
+                "depth": -0.11465822063513909,
+                "duration_days": 33,
+                "peak": "2024-11-28T00:00:00+00:00",
+                "recovery": null,
+                "trough": "2024-12-18T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 11,
+                "bars_to_trough": 3,
+                "depth": -0.02591828281725095,
+                "duration_days": 15,
+                "peak": "2024-04-11T00:00:00+00:00",
+                "recovery": "2024-04-26T00:00:00+00:00",
+                "trough": "2024-04-16T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 4,
+                "bars_to_trough": 2,
+                "depth": -0.019008898563518062,
+                "duration_days": 6,
+                "peak": "2024-11-13T00:00:00+00:00",
+                "recovery": "2024-11-19T00:00:00+00:00",
+                "trough": "2024-11-15T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 3,
+                "bars_to_trough": 1,
+                "depth": -0.016980075842344178,
+                "duration_days": 5,
+                "peak": "2024-11-21T00:00:00+00:00",
+                "recovery": "2024-11-26T00:00:00+00:00",
+                "trough": "2024-11-22T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 2,
+                "bars_to_trough": 1,
+                "depth": -0.01695230492823696,
+                "duration_days": 2,
+                "peak": "2024-11-26T00:00:00+00:00",
+                "recovery": "2024-11-28T00:00:00+00:00",
+                "trough": "2024-11-27T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 6,
+                "bars_to_trough": 1,
+                "depth": -0.016545202217499888,
+                "duration_days": 10,
+                "peak": "2023-03-10T00:00:00+00:00",
+                "recovery": "2023-03-20T00:00:00+00:00",
+                "trough": "2023-03-13T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 5,
+                "bars_to_trough": 3,
+                "depth": -0.00924776258110882,
+                "duration_days": 7,
+                "peak": "2024-04-02T00:00:00+00:00",
+                "recovery": "2024-04-09T00:00:00+00:00",
+                "trough": "2024-04-05T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 2,
+                "bars_to_trough": 1,
+                "depth": -0.008076638095558364,
+                "duration_days": 2,
+                "peak": "2024-04-09T00:00:00+00:00",
+                "recovery": "2024-04-11T00:00:00+00:00",
+                "trough": "2024-04-10T00:00:00+00:00"
+              }
+            ],
+            "end": "2024-12-31T00:00:00+00:00",
+            "excess_return": 0.0416527622008811,
+            "expectancy": 23.039477874288163,
+            "final_equity": 108485.8648160151,
+            "loss_rate": 0.6666666666666666,
+            "max_drawdown": -0.1447009430558428,
+            "max_drawdown_duration_days": 378,
+            "max_drawdown_peak": "2023-03-20T00:00:00+00:00",
+            "max_drawdown_recovery": "2024-04-01T00:00:00+00:00",
+            "max_drawdown_trough": "2023-11-30T00:00:00+00:00",
+            "number_of_orders": 92,
+            "number_of_trades": 21,
+            "observations": 521,
+            "omega": 1.0748476195163488,
+            "open_trades": 2,
+            "positive_periods": 0.3570057581573896,
+            "profit_factor": 1.022465875661179,
+            "risk_free_annualized": 0.0,
+            "sharpe": 0.36599495061727727,
+            "sortino": 0.557551589106457,
+            "start": "2023-01-02T00:00:00+00:00",
+            "time_in_market": 0.7203065134099617,
+            "total_commission": 1070.7841689850002,
+            "total_return": 0.08485864816015098,
+            "total_slippage": 535.381015,
+            "var_95": -0.013109071120106617,
+            "win_rate": 0.3333333333333333,
+            "worst_period": -0.026064908274116227,
+            "years": 1.995893223819302
+          }
+        }
+      },
+      "name": "DEMO (dados sintéticos): SMA_CROSSOVER 20/50 contra DEMOIDX",
+      "strategy": {
+        "code": "SMA_CROSSOVER",
+        "implementation_hash": "24a8945e144c9c0e6ebe347e92371f06cf9d06dc678be11a7ddf309922a661d0",
+        "version": "1.0.0"
+      },
+      "warnings": [
+        {
+          "code": "execution_model",
+          "level": "info",
+          "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+1 (next_open)."
+        },
+        {
+          "code": "survivorship",
+          "level": "info",
+          "message": "The asset list was chosen by the user, typically with present-day knowledge (e.g. assets that still trade); results may carry survivorship/selection bias. A universe over candidates that include delisted instruments reduces it."
+        },
+        {
+          "code": "few_trades",
+          "level": "warning",
+          "message": "Only 21 closed trade(s): trade statistics are not statistically meaningful (< 30)."
+        },
+        {
+          "code": "symbol_resolution_unbounded",
+          "level": "info",
+          "message": "4 symbol(s) matched a listing only through a validity of UNKNOWN start (no valid_from / listed_at) or a source alias without validity - not point-in-time evidence that the listing carried it in [2023-01-02, 2024-12-31]: DEMOA, DEMOB, DEMOC, DEMOD. Record listed_at or the ticker history to make the resolution point in time."
+        },
+        {
+          "code": "price_basis",
+          "level": "info",
+          "message": "4 assets (DEMOA, DEMOB, DEMOC, DEMOD): No dividend records in the selected period: total-return and price series coincide."
+        },
+        {
+          "code": "calendar_unavailable",
+          "level": "warning",
+          "message": "No supported trading calendar for 5 listing(s): DEMOA (unknown venue 'XDEM' (not in the platform venue table)), DEMOB (unknown venue 'XDEM' (not in the platform venue table)), DEMOC (unknown venue 'XDEM' (not in the platform venue table)), DEMOD (unknown venue 'XDEM' (not in the platform venue table)), benchmark:DEMOIDX (unknown venue 'XDEM' (not in the platform venue table)). No session schedule is generated for them; annualization assumes exchange sessions (252 1d bars/year) for them."
+        },
+        {
+          "code": "late_data_start",
+          "level": "warning",
+          "message": "4 asset(s) have data only from a date after the start of the backtest (or complete their own 50-bar warm-up after it). Late-entry rule renormalize_v1: until an asset is investable its weight is 0 and the allocation is renormalized among the investable assets; it enters at the next rebalance of the strategy / allocator after it becomes investable. DEMOA: first bar 2023-01-02, investable from 2023-03-10 (listing date unknown (listed_at not recorded): a later listing or a source starting later); DEMOB: first bar 2023-01-02, investable from 2023-03-10 (listing date unknown (listed_at not recorded): a later listing or a source starting later); DEMOC: first bar 2023-01-02, investable from 2023-03-10 (listing date unknown (listed_at not recorded): a later listing or a source starting later); DEMOD: first bar 2023-01-02, investable from 2023-03-10 (listing date unknown (listed_at not recorded): a later listing or a source starting later)"
+        },
+        {
+          "code": "warmup",
+          "level": "warning",
+          "message": "Only 0 bars before start for a 50-bar warm-up; the first signals may be delayed."
+        },
+        {
+          "code": "risk_free_zero",
+          "level": "info",
+          "message": "Risk-free rate assumed 0% for USD; set risk_free to override."
+        }
+      ]
+    },
+    {
+      "app_version": "0.1.0",
+      "config": {
+        "assets": [
+          "DEMOA",
+          "DEMOB",
+          "DEMOC",
+          "DEMOD"
+        ],
+        "attributes_pit_override": null,
+        "benchmark": "DEMOIDX",
+        "commission": 0.001,
+        "continuous_futures": null,
+        "currency": "USD",
+        "data_quality_override": null,
+        "delisting_value": "last_price",
+        "end_date": "2024-12-31",
+        "event_knowledge_bases": null,
+        "execution": "next_open",
+        "extra_benchmarks": null,
+        "financing_spread": 0.0,
+        "fixed_fee": 0.0,
+        "fractional_shares": false,
+        "frequency": "1d",
+        "full_rebalance_on_change": true,
+        "initial_capital": 100000.0,
+        "interest_on_cash": true,
+        "maintenance_margin": null,
+        "max_leverage": 1.0,
+        "name": "DEMO (dados sintéticos): BUY_AND_HOLD contra DEMOIDX",
+        "out_of_sample_start": null,
+        "parameters": {},
+        "portfolio": null,
+        "price_adjustment": "total_return",
+        "random_seed": null,
+        "rebalance_threshold": null,
+        "risk": null,
+        "risk_free": null,
+        "short_borrow_rate": 0.0,
+        "short_rebate": 0.0,
+        "slippage": 0.0005,
+        "start_date": "2023-01-02",
+        "strategy": "BUY_AND_HOLD",
+        "tax_model": null,
+        "universe": null
+      },
+      "config_hash": "68fc23307d91e66361ffc97a6be6696e60ff2633b731790401d1164265d7867c",
+      "data_tier": {
+        "crosschecked": {},
+        "derived": false,
+        "exploratory_providers": [],
+        "exploratory_symbols": [],
+        "policy": {
+          "decision": "2026-10-09",
+          "license_status": {}
+        },
+        "providers": [
+          "csv"
+        ],
+        "reasons": [],
+        "tier": "standard",
+        "unreviewed_providers": [],
+        "version": 1
+      },
+      "dataset_hash": "9af9b37416d866344667d37e3561a0c2c054519aa4427c45a892392f2a563e12",
+      "engine_version": "0.18.0",
+      "execution_model": "next_open",
+      "execution_rules_version": "rules_v12",
+      "headline": {
+        "annualized_volatility": 0.19589140610504494,
+        "cagr": 0.0893775514893993,
+        "calmar": 0.365033953200483,
+        "max_drawdown": -0.24484722778736034,
+        "number_of_trades": 0,
+        "sharpe": 0.5196884543549268,
+        "sortino": 0.7544697649523544,
+        "total_return": 0.18632630360080027
+      },
+      "metrics": {
+        "benchmark": {
+          "full": {
+            "annualized_return": 0.047950110555144754,
+            "annualized_volatility": 0.1810870439337465,
+            "average_drawdown": -0.054819375593724594,
+            "best_period": 0.037552742616033585,
+            "cagr": 0.04971152287349723,
+            "calmar": 0.2471269133225874,
+            "cvar_95": -0.021460208834772045,
+            "downside_volatility": 0.12329458040609177,
+            "end": "2024-12-31T00:00:00+00:00",
+            "excess_return": 0.04971152287349723,
+            "final_equity": 110167.47596868497,
+            "max_drawdown": -0.20115786745009934,
+            "max_drawdown_duration_days": 371,
+            "max_drawdown_peak": "2024-06-07T00:00:00+00:00",
+            "max_drawdown_recovery": "2024-11-13T00:00:00+00:00",
+            "max_drawdown_trough": "2024-08-27T00:00:00+00:00",
+            "observations": 521,
+            "omega": 1.0555684536788559,
+            "positive_periods": 0.4932821497120921,
+            "risk_free_annualized": 0.0,
+            "sharpe": 0.34892848353311884,
+            "sortino": 0.512483415079415,
+            "start": "2023-01-02T00:00:00+00:00",
+            "total_return": 0.10167475968684969,
+            "var_95": -0.016921673928462777,
+            "worst_period": -0.03231324843185701,
+            "years": 1.995893223819302
+          }
+        },
+        "relative": {
+          "full": {
+            "active_return": 0.03820401324037115,
+            "alpha": 0.04137590748690095,
+            "benchmark_return": 0.10167475968684969,
+            "beta": 0.9563223755846261,
+            "correlation": 0.8840489508225448,
+            "information_ratio": 0.4201988136776693,
+            "observations": 521,
+            "strategy_return": 0.18632630360080027,
+            "tracking_error": 0.09189953225919548
+          }
+        },
+        "risk": {
+          "full": {
+            "correlation": {
+              "matrix": [
+                [
+                  1.0,
+                  0.8356652066743677,
+                  0.7274968602594928,
+                  0.7886901353516457,
+                  0.7040920520475882
+                ],
+                [
+                  0.8356652066743677,
+                  1.0,
+                  0.4680975559798748,
+                  0.49996038506537965,
+                  0.5057121898104558
+                ],
+                [
+                  0.7274968602594928,
+                  0.4680975559798748,
+                  1.0,
+                  0.4177676056155751,
+                  0.4397732197617378
+                ],
+                [
+                  0.7886901353516457,
+                  0.49996038506537965,
+                  0.4177676056155751,
+                  1.0,
+                  0.4279779000799956
+                ],
+                [
+                  0.7040920520475882,
+                  0.5057121898104558,
+                  0.4397732197617378,
+                  0.4279779000799956,
+                  1.0
+                ]
+              ],
+              "method": "pearson",
+              "min_overlap": 20,
+              "observations": [
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ],
+                [
+                  521,
+                  521,
+                  521,
+                  521,
+                  521
+                ]
+              ],
+              "returns": "simple returns between consecutive real bars of each series, in the backtest currency and price basis (pairwise: between consecutive bars where both series have a real price, so both legs cover the same interval; no price is filled)",
+              "series": [
+                {
+                  "key": "portfolio",
+                  "label": "Carteira"
+                },
+                {
+                  "key": "DEMOA",
+                  "label": "DEMOA"
+                },
+                {
+                  "key": "DEMOB",
+                  "label": "DEMOB"
+                },
+                {
+                  "key": "DEMOC",
+                  "label": "DEMOC"
+                },
+                {
+                  "key": "DEMOD",
+                  "label": "DEMOD"
+                }
+              ],
+              "status": "ok",
+              "window": {
+                "end": "2024-12-31T00:00:00+00:00",
+                "start": "2023-01-02T00:00:00+00:00"
+              }
+            },
+            "ex_ante": {
+              "assets": [
+                {
+                  "component_es_historical": -0.008872127535931319,
+                  "component_var": -0.008796905356894112,
+                  "ctr": 0.08489907004473068,
+                  "marginal_var": -0.02351756677282984,
+                  "mctr": 0.22696840169632676,
+                  "risk_share": 0.44648120090362137,
+                  "symbol": "DEMOA",
+                  "volatility": 0.2614856815490043,
+                  "weight": 0.37405678239881923
+                },
+                {
+                  "component_es_historical": -0.004215805692240011,
+                  "component_var": -0.003345291668300496,
+                  "ctr": 0.032285461778273905,
+                  "marginal_var": -0.014294426960901946,
+                  "mctr": 0.13795573631490973,
+                  "risk_share": 0.16978809943261997,
+                  "symbol": "DEMOB",
+                  "volatility": 0.20705811714445144,
+                  "weight": 0.2340276862759538
+                },
+                {
+                  "component_es_historical": -0.005309412922585489,
+                  "component_var": -0.005173460937634579,
+                  "ctr": 0.049929151752632996,
+                  "marginal_var": -0.03104446333902634,
+                  "mctr": 0.29961059720342703,
+                  "risk_share": 0.26257563979051296,
+                  "symbol": "DEMOC",
+                  "volatility": 0.39611169751492625,
+                  "weight": 0.16664681496139647
+                },
+                {
+                  "component_es_historical": -0.002683047074956122,
+                  "component_var": -0.0023870872795019333,
+                  "ctr": 0.023037816359646857,
+                  "marginal_var": -0.010632616243165227,
+                  "mctr": 0.10261554428112414,
+                  "risk_share": 0.12115505987324567,
+                  "symbol": "DEMOD",
+                  "volatility": 0.15204011826556377,
+                  "weight": 0.22450610695522671
+                }
+              ],
+              "cash_weight": 0.0007626094086037316,
+              "confidence": 0.95,
+              "covariance": {
+                "halflife": null,
+                "method": "sample"
+              },
+              "covariance_estimate": {
+                "condition_number": 13.165666394715943,
+                "halflife": null,
+                "method": "sample",
+                "observations": 252,
+                "shrinkage": null
+              },
+              "date": "2024-12-31T00:00:00+00:00",
+              "es_historical": -0.02108039322571294,
+              "horizon": "1 bar",
+              "status": "ok",
+              "tail_scenarios": 13,
+              "var_historical": -0.017429886848400095,
+              "var_parametric": -0.01970274524233112,
+              "volatility": 0.19015149993528446,
+              "volatility_per_bar": 0.011978418577492315,
+              "window_bars": 252,
+              "z": 1.6448536269514715
+            },
+            "ex_post": {
+              "components": [
+                "DEMOA",
+                "DEMOB",
+                "DEMOC",
+                "DEMOD",
+                "cash_carry",
+                "trading_costs"
+              ],
+              "contributions": [
+                {
+                  "component": "DEMOA",
+                  "return_contribution": 0.20372954833910945,
+                  "standalone_volatility": 0.08039463104752735,
+                  "volatility_contribution": 0.06653953105101114,
+                  "volatility_share": 0.3396756007526435
+                },
+                {
+                  "component": "DEMOB",
+                  "return_contribution": 0.03758300932270378,
+                  "standalone_volatility": 0.05750117742038281,
+                  "volatility_contribution": 0.04187032657371814,
+                  "volatility_share": 0.21374253932949774
+                },
+                {
+                  "component": "DEMOC",
+                  "return_contribution": -0.053917724842005764,
+                  "standalone_volatility": 0.07487362459069972,
+                  "volatility_contribution": 0.05864541739390207,
+                  "volatility_share": 0.2993771833076438
+                },
+                {
+                  "component": "DEMOD",
+                  "return_contribution": 0.024574696806911597,
+                  "standalone_volatility": 0.04134844315598281,
+                  "volatility_contribution": 0.028937864645166945,
+                  "volatility_share": 0.14772401311800945
+                },
+                {
+                  "component": "cash_carry",
+                  "return_contribution": 0.0,
+                  "standalone_volatility": 0.0,
+                  "volatility_contribution": 0.0,
+                  "volatility_share": 0.0
+                },
+                {
+                  "component": "trading_costs",
+                  "return_contribution": -0.0014968963991999103,
+                  "standalone_volatility": 0.0010410537489229028,
+                  "volatility_contribution": -0.00010173355875352656,
+                  "volatility_share": -0.0005193365077943898
+                }
+              ],
+              "drawdowns": [
+                {
+                  "contributions": {
+                    "DEMOA": -0.05195651550959185,
+                    "DEMOB": -0.024877139976517203,
+                    "DEMOC": -0.1360403607450701,
+                    "DEMOD": -0.031973211556181214,
+                    "cash_carry": 0.0,
+                    "trading_costs": 0.0
+                  },
+                  "depth": -0.24484722778736034,
+                  "peak": "2023-02-20T00:00:00+00:00",
+                  "sum_of_contributions": -0.24484722778736034,
+                  "trough": "2023-10-23T00:00:00+00:00"
+                },
+                {
+                  "contributions": {
+                    "DEMOA": -0.0843805289345177,
+                    "DEMOB": -0.05596370019718211,
+                    "DEMOC": -0.05708821734858009,
+                    "DEMOD": -0.021781679776923923,
+                    "cash_carry": 0.0,
+                    "trading_costs": 0.0
+                  },
+                  "depth": -0.21921412625720382,
+                  "peak": "2024-06-12T00:00:00+00:00",
+                  "sum_of_contributions": -0.21921412625720382,
+                  "trough": "2024-08-27T00:00:00+00:00"
+                },
+                {
+                  "contributions": {
+                    "DEMOA": -0.03756466941403015,
+                    "DEMOB": -0.0217774149964148,
+                    "DEMOC": -0.03494997678915498,
+                    "DEMOD": -0.010396512082849897,
+                    "cash_carry": 0.0,
+                    "trading_costs": 0.0
+                  },
+                  "depth": -0.10468857328244963,
+                  "peak": "2024-11-28T00:00:00+00:00",
+                  "sum_of_contributions": -0.10468857328244982,
+                  "trough": "2024-12-18T00:00:00+00:00"
+                }
+              ],
+              "observations": 521,
+              "portfolio_volatility": 0.19589140610504474,
+              "sum_of_returns": 0.21047263322751922
+            },
+            "factors": {
+              "note": "add factor series in risk.factors (the factor library is roadmap B3)",
+              "status": "not configured"
+            },
+            "settings": {
+              "confidence": 0.95,
+              "covariance": {
+                "halflife": null,
+                "method": "sample"
+              },
+              "drawdowns": 3,
+              "factors": [],
+              "lookback": 252
+            }
+          }
+        },
+        "strategy": {
+          "full": {
+            "annual_turnover": 0.5000754485703702,
+            "annualized_return": 0.0861541237955159,
+            "annualized_volatility": 0.19589140610504494,
+            "average_drawdown": -0.07043291005522087,
+            "average_exposure": 0.9971467974425129,
+            "average_holding_bars": null,
+            "average_loss": null,
+            "average_win": null,
+            "best_period": 0.037838885864575955,
+            "cagr": 0.0893775514893993,
+            "calmar": 0.365033953200483,
+            "cvar_95": -0.0243096122980742,
+            "downside_volatility": 0.13493251391800043,
+            "drawdowns": [
+              {
+                "bars_to_recovery": 310,
+                "bars_to_trough": 175,
+                "depth": -0.24484722778736034,
+                "duration_days": 434,
+                "peak": "2023-02-20T00:00:00+00:00",
+                "recovery": "2024-04-29T00:00:00+00:00",
+                "trough": "2023-10-23T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 109,
+                "bars_to_trough": 54,
+                "depth": -0.21921412625720382,
+                "duration_days": 153,
+                "peak": "2024-06-12T00:00:00+00:00",
+                "recovery": "2024-11-12T00:00:00+00:00",
+                "trough": "2024-08-27T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": null,
+                "bars_to_trough": 14,
+                "depth": -0.10468857328244963,
+                "duration_days": 33,
+                "peak": "2024-11-28T00:00:00+00:00",
+                "recovery": null,
+                "trough": "2024-12-18T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 27,
+                "bars_to_trough": 15,
+                "depth": -0.06962430438802958,
+                "duration_days": 39,
+                "peak": "2023-01-05T00:00:00+00:00",
+                "recovery": "2023-02-13T00:00:00+00:00",
+                "trough": "2023-01-26T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 24,
+                "bars_to_trough": 12,
+                "depth": -0.06052698545733082,
+                "duration_days": 34,
+                "peak": "2024-04-30T00:00:00+00:00",
+                "recovery": "2024-06-03T00:00:00+00:00",
+                "trough": "2024-05-16T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 4,
+                "bars_to_trough": 2,
+                "depth": -0.02274320868313906,
+                "duration_days": 6,
+                "peak": "2023-02-14T00:00:00+00:00",
+                "recovery": "2023-02-20T00:00:00+00:00",
+                "trough": "2023-02-16T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 4,
+                "bars_to_trough": 2,
+                "depth": -0.014835083092139434,
+                "duration_days": 6,
+                "peak": "2024-11-13T00:00:00+00:00",
+                "recovery": "2024-11-19T00:00:00+00:00",
+                "trough": "2024-11-15T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 2,
+                "bars_to_trough": 1,
+                "depth": -0.014430943087268666,
+                "duration_days": 2,
+                "peak": "2024-11-26T00:00:00+00:00",
+                "recovery": "2024-11-28T00:00:00+00:00",
+                "trough": "2024-11-27T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 3,
+                "bars_to_trough": 1,
+                "depth": -0.013371387754500419,
+                "duration_days": 5,
+                "peak": "2024-11-21T00:00:00+00:00",
+                "recovery": "2024-11-26T00:00:00+00:00",
+                "trough": "2024-11-22T00:00:00+00:00"
+              },
+              {
+                "bars_to_recovery": 2,
+                "bars_to_trough": 1,
+                "depth": -0.00862744589005593,
+                "duration_days": 4,
+                "peak": "2024-06-07T00:00:00+00:00",
+                "recovery": "2024-06-11T00:00:00+00:00",
+                "trough": "2024-06-10T00:00:00+00:00"
+              }
+            ],
+            "end": "2024-12-31T00:00:00+00:00",
+            "excess_return": 0.0893775514893993,
+            "expectancy": null,
+            "final_equity": 118632.63036008002,
+            "loss_rate": null,
+            "max_drawdown": -0.24484722778736034,
+            "max_drawdown_duration_days": 434,
+            "max_drawdown_peak": "2023-02-20T00:00:00+00:00",
+            "max_drawdown_recovery": "2024-04-29T00:00:00+00:00",
+            "max_drawdown_trough": "2023-10-23T00:00:00+00:00",
+            "number_of_orders": 4,
+            "number_of_trades": 0,
+            "observations": 521,
+            "omega": 1.084381729753453,
+            "open_trades": 4,
+            "positive_periods": 0.5163147792706334,
+            "profit_factor": null,
+            "risk_free_annualized": 0.0,
+            "sharpe": 0.5196884543549268,
+            "sortino": 0.7544697649523544,
+            "start": "2023-01-02T00:00:00+00:00",
+            "time_in_market": 0.9980842911877394,
+            "total_commission": 99.80971991999999,
+            "total_return": 0.18632630360080027,
+            "total_slippage": 49.87992,
+            "var_95": -0.01941350532342323,
+            "win_rate": null,
+            "worst_period": -0.033998043365066066,
+            "years": 1.995893223819302
+          }
+        }
+      },
+      "name": "DEMO (dados sintéticos): BUY_AND_HOLD contra DEMOIDX",
+      "strategy": {
+        "code": "BUY_AND_HOLD",
+        "implementation_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038",
+        "version": "1.0.0"
+      },
+      "warnings": [
+        {
+          "code": "execution_model",
+          "level": "info",
+          "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+1 (next_open)."
+        },
+        {
+          "code": "survivorship",
+          "level": "info",
+          "message": "The asset list was chosen by the user, typically with present-day knowledge (e.g. assets that still trade); results may carry survivorship/selection bias. A universe over candidates that include delisted instruments reduces it."
+        },
+        {
+          "code": "symbol_resolution_unbounded",
+          "level": "info",
+          "message": "4 symbol(s) matched a listing only through a validity of UNKNOWN start (no valid_from / listed_at) or a source alias without validity - not point-in-time evidence that the listing carried it in [2023-01-02, 2024-12-31]: DEMOA, DEMOB, DEMOC, DEMOD. Record listed_at or the ticker history to make the resolution point in time."
+        },
+        {
+          "code": "price_basis",
+          "level": "info",
+          "message": "4 assets (DEMOA, DEMOB, DEMOC, DEMOD): No dividend records in the selected period: total-return and price series coincide."
+        },
+        {
+          "code": "calendar_unavailable",
+          "level": "warning",
+          "message": "No supported trading calendar for 5 listing(s): DEMOA (unknown venue 'XDEM' (not in the platform venue table)), DEMOB (unknown venue 'XDEM' (not in the platform venue table)), DEMOC (unknown venue 'XDEM' (not in the platform venue table)), DEMOD (unknown venue 'XDEM' (not in the platform venue table)), benchmark:DEMOIDX (unknown venue 'XDEM' (not in the platform venue table)). No session schedule is generated for them; annualization assumes exchange sessions (252 1d bars/year) for them."
+        },
+        {
+          "code": "risk_free_zero",
+          "level": "info",
+          "message": "Risk-free rate assumed 0% for USD; set risk_free to override."
+        }
+      ]
+    }
+  ],
+  "gerado_por": "examples/demo/run_demo.py",
+  "importacao": {
+    "arquivos": [
+      {
+        "first": "2023-01-02",
+        "last": "2024-12-31",
+        "listing": "DEMOA:XDEM",
+        "rows_in_file": 522,
+        "sha256": "28f634c9858d9d58fe86ca322e0d32150f06d4dccfa750f228cdd4ea879abbed"
+      },
+      {
+        "first": "2023-01-02",
+        "last": "2024-12-31",
+        "listing": "DEMOB:XDEM",
+        "rows_in_file": 522,
+        "sha256": "07bf90d4de520c307a6ea7f65b02d289a7cc147195c2976a2222df5032dada4e"
+      },
+      {
+        "first": "2023-01-02",
+        "last": "2024-12-31",
+        "listing": "DEMOC:XDEM",
+        "rows_in_file": 522,
+        "sha256": "548d0073d9300ecb196fb475aacff56124625c6fedb80ee11ab36db9b37840bb"
+      },
+      {
+        "first": "2023-01-02",
+        "last": "2024-12-31",
+        "listing": "DEMOD:XDEM",
+        "rows_in_file": 522,
+        "sha256": "70ee87249bfb1d30a8ec147f7241ab2777795c34a0804e973e292491260c4145"
+      },
+      {
+        "first": "2023-01-02",
+        "last": "2024-12-31",
+        "listing": "DEMOIDX:XDEM",
+        "rows_in_file": 522,
+        "sha256": "0b32d7b5cb10196ebad3ac7f8ee9b9c03db82e30163100da8113d371017d4fc8"
+      }
+    ],
+    "fuso": "UTC",
+    "origem": "dados sintéticos de examples/demo (generate_demo_data.py, semente 20240101)",
+    "venue_ficticia": "XDEM"
+  }
+}

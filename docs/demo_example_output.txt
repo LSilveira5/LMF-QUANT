@@ -1,0 +1,27 @@
+API http://127.0.0.1:18000: app 0.1.0, motor 0.18.0
+Aviso: números de demonstração sobre dados SINTÉTICOS; não dizem nada sobre mercados reais.
+
+1) Importando os CSVs sintéticos (POST /data/import/structured)
+  DEMOA:XDEM     522 barras gravadas  sha256=28f634c9858d...
+  DEMOB:XDEM     522 barras gravadas  sha256=07bf90d4de52...
+  DEMOC:XDEM     522 barras gravadas  sha256=548d0073d930...
+  DEMOD:XDEM     522 barras gravadas  sha256=70ee87249bfb...
+  DEMOIDX:XDEM   522 barras gravadas  sha256=0b32d7b5cb10...
+
+2) Rodando os backtests (POST /backtests)
+  SMA_CROSSOVER 20/50    id=fea4d1d8-876f-4ce1-9933-3ee2ef61f866
+    config_hash=237fbe3e05a0f186a7e60bd0743022399908aa37ef6db4bbc65d194b4005a599
+    retorno total 8,49%, CAGR 4,17%, vol 13,10%, Sharpe 0,37, drawdown máx. -14,47%, trades 21
+  BUY_AND_HOLD           id=729750f4-8de8-4bfe-937f-bd95831bc52e
+    config_hash=68fc23307d91e66361ffc97a6be6696e60ff2633b731790401d1164265d7867c
+    retorno total 18,63%, CAGR 8,94%, vol 19,59%, Sharpe 0,52, drawdown máx. -24,48%, trades 0
+
+3) Escrevendo os resultados
+  docs/demo_results.json
+  docs/demo_results.md
+  docs/img/demo_buy_and_hold_drawdown.svg
+  docs/img/demo_buy_and_hold_equity.svg
+  docs/img/demo_sma_crossover_drawdown.svg
+  docs/img/demo_sma_crossover_equity.svg
+
+sha256 de docs/demo_results.json: fb2271f73bb9989ac75f01ce4bd34cffd0e52301f46482ebbebd699bc3961502
