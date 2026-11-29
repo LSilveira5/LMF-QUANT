@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "items[1] repeats items[0] (the same backtest): each run can be compared once"
+  }
+}

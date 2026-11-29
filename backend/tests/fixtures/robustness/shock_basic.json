@@ -1,0 +1,37 @@
+{
+  "backtest_id": "<id-1>",
+  "requested_date": "2020-03-31",
+  "move": -0.2,
+  "overrides": {
+    "RBXB": -0.35
+  },
+  "method": "Choque instantâneo e LINEAR sobre as posições gravadas na barra: variação do patrimônio = soma de peso x choque de cada posição (peso = exposição com sinal / patrimônio; futuros pelo nocional). O choque é um retorno de PREÇO aplicado igualmente a cada posição - inclusive títulos de renda fixa e o nocional de futuros -, não um choque de taxa de juros. Não é uma nova simulação: sem trajetória, sem rebalanceamento, sem convexidade, sem efeito cambial de segunda ordem, sem liquidez, sem chamada de margem.",
+  "status": "ok",
+  "reason": null,
+  "date": "2020-03-31T00:00:00+00:00",
+  "cash_weight": -5.499750742515653e-17,
+  "equity": 66148.06701999111,
+  "pnl": -17474.8709290014,
+  "pnl_fraction": -0.26417810400597475,
+  "equity_after": 48673.19609098971,
+  "ruin": false,
+  "ruin_note": null,
+  "gross_exposure": 1.0,
+  "net_exposure": 1.0,
+  "positions": [
+    {
+      "symbol": "RBXB",
+      "weight": 0.4278540267064985,
+      "move": -0.35,
+      "pnl_fraction": -0.14974890934727447,
+      "pnl": -9905.600891674085
+    },
+    {
+      "symbol": "RBXA",
+      "weight": 0.5721459732935015,
+      "move": -0.2,
+      "pnl_fraction": -0.1144291946587003,
+      "pnl": -7569.2700373273165
+    }
+  ]
+}

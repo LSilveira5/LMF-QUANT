@@ -1,0 +1,31 @@
+{
+  "backtest_id": "<id-1>",
+  "dimension": "asset_class",
+  "period": "M",
+  "linking": {
+    "method": "carino",
+    "definition": "Carino: k_t = ln(1+r_t)/r_t (1 quando r_t = 0), k = ln(1+R)/R; encadeado = soma_t c_t x k_t / k. Os valores encadeados de todos os componentes somam exatamente o retorno composto R; 'arithmetic' = soma_t c_t (somam a soma dos retornos das barras)."
+  },
+  "classification": {
+    "knowledge_instant": "<knowledge_instant>",
+    "knowledge_instant_source": "created_at",
+    "knowledge_instant_fallback": true,
+    "knowledge_instant_note": "Instante de conhecimento substituto: este backtest não gravou event_knowledge.as_of nem universe.attributes_pit.as_of (acontece com qualquer run sem conhecimento de eventos corporativos e sem critério de atributo no universo, não só com runs antigos). Usa-se o created_at do backtest, um limite superior: linhas do livro importadas durante os segundos da execução podem contar.",
+    "visibility": "A ledger version counts at a bar only if it is valid on the bar's date AND known at the bar's stored timestamp (known-at = available_at for an evidenced row, imported_at otherwise) AND was imported by the run's knowledge instant. A daily bar's timestamp is 00:00 UTC of the session, before the close: the reading never looks ahead.",
+    "rule": "future for a listing the run margined as a future (data_snapshot.futures); otherwise only the point-in-time rows of the ledger attribute asset_class (asset_attribute_versions), valid on the bar's date and known at the bar's timestamp, as of the run's knowledge instant. The register (assets.asset_class) has no history and is never read; no row = unknown."
+  },
+  "brinson": {
+    "status": "not_available",
+    "reason": "este backtest não tem benchmark"
+  },
+  "note": "Contribuição de cada grupo para o retorno da carteira, barra a barra (valor de mercado gravado e fluxos das ordens), encadeada no tempo pelo método de Carino; custos e caixa ficam à parte e a soma é o retorno da carteira. Só entram nos grupos os ativos cuja contribuição é exatamente o P&L do motor; os demais ficam em 'Caixa e outros' com o motivo.",
+  "status": "not_recorded",
+  "reason": "this backtest has no stored positions / timeseries",
+  "dimension_status": null,
+  "dimension_reason": null,
+  "partial": null,
+  "non_separable": [],
+  "total": null,
+  "periods": [],
+  "reconciliation": null
+}

@@ -1,0 +1,43 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, liquidity (participation cap) is defined on daily bars (frequency 1d): the ADV is a mean of daily financial volumes",
+        "input": {
+          "assets": [
+            "CPXA",
+            "CPXB",
+            "CPXC"
+          ],
+          "start_date": "2021-01-04",
+          "end_date": "2021-04-30",
+          "initial_capital": 100000.0,
+          "commission": 0.001,
+          "slippage": 0.0005,
+          "risk_free": 0.0,
+          "strategy": "BUY_AND_HOLD",
+          "parameters": {},
+          "portfolio": {
+            "method": "inverse_vol",
+            "rebalance": "M",
+            "lookback": 21
+          },
+          "name": "pesos iguais com limite de participação",
+          "liquidity": {
+            "max_participation": 0.02,
+            "adv_lookback": 10
+          },
+          "frequency": "1w"
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

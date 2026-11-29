@@ -1,0 +1,92 @@
+{
+  "backtest_id": "<id-1>",
+  "total": 34,
+  "offset": 0,
+  "limit": 5,
+  "sort": "cost",
+  "order": "desc",
+  "symbol": "PFXB",
+  "symbol_requested": "pfxb",
+  "symbols": [
+    "PFXA",
+    "PFXB",
+    "PFXC"
+  ],
+  "items": [
+    {
+      "seq": 11,
+      "exec_ts": "2021-02-03T00:00:00+00:00",
+      "signal_ts": "2021-02-02T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 4705.744205445359,
+      "ref_price": 21.843427155882836,
+      "fill_price": 21.854348869460775,
+      "commission": 103.84097555624638,
+      "slippage_cost": 51.394790382931724,
+      "cost": 155.2357659391781
+    },
+    {
+      "seq": 12,
+      "exec_ts": "2021-02-09T00:00:00+00:00",
+      "signal_ts": "2021-02-08T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "sell",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 4697.600262389378,
+      "ref_price": 20.953487437768853,
+      "fill_price": 20.94301069404997,
+      "commission": 99.3818925315927,
+      "slippage_cost": 49.21555404281776,
+      "cost": 148.59744657441047
+    },
+    {
+      "seq": 29,
+      "exec_ts": "2021-04-27T00:00:00+00:00",
+      "signal_ts": "2021-04-26T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 5045.117589392175,
+      "ref_price": 18.978434300342812,
+      "fill_price": 18.987923517492984,
+      "commission": 96.7963069241372,
+      "slippage_cost": 47.874216353891654,
+      "cost": 144.67052327802884
+    },
+    {
+      "seq": 86,
+      "exec_ts": "2021-10-15T00:00:00+00:00",
+      "signal_ts": "2021-10-14T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 3651.2933031725966,
+      "ref_price": 23.228886591246496,
+      "fill_price": 23.240501034542117,
+      "commission": 85.85788578979944,
+      "slippage_cost": 42.40773902538702,
+      "cost": 128.26562481518647
+    },
+    {
+      "seq": 74,
+      "exec_ts": "2021-09-10T00:00:00+00:00",
+      "signal_ts": "2021-09-09T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 3926.7573062809624,
+      "ref_price": 21.368647890951753,
+      "fill_price": 21.37933221489723,
+      "commission": 84.95144897825566,
+      "slippage_cost": 41.954747115570036,
+      "cost": 126.90619609382568
+    }
+  ]
+}

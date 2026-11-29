@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [
+    {
+      "path": "sizing.max_positions",
+      "code": "schema.value_error",
+      "message": "must be between 1 and 10000, got -3"
+    }
+  ],
+  "warnings": [],
+  "warmup": null,
+  "warmup_max": null,
+  "definition_hash": null,
+  "canonical": null,
+  "free_parameters": [],
+  "indicator_calls": null
+}

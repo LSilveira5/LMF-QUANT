@@ -1,0 +1,10 @@
+{
+  "backtest_id": "<id-1>",
+  "status": "not_recorded",
+  "reason_code": "rules_before_v11",
+  "reason": "Este backtest não gravou a capacidade (regras de execução anteriores a rules_v11, motor anterior a 0.17.0). Ela não é reconstruída com o volume armazenado hoje: o volume que o run leu, a janela de aquecimento e as isenções daquele run não foram gravados, então a reconstrução não seria exatamente reprodutível.",
+  "execution_rules": "rules_v10",
+  "engine_version": "0.18.0",
+  "capacity": null,
+  "warnings": []
+}

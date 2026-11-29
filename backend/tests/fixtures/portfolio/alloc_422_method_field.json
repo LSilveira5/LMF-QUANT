@@ -1,0 +1,22 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "greater_than_equal",
+        "loc": [
+          "body",
+          "methods",
+          1,
+          "portfolio",
+          "lookback"
+        ],
+        "msg": "Input should be greater than or equal to 5",
+        "input": 1,
+        "ctx": {
+          "ge": 5
+        }
+      }
+    ]
+  }
+}

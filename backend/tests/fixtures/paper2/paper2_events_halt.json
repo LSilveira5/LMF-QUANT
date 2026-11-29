@@ -1,0 +1,15 @@
+[
+  {
+    "seq": 128,
+    "bar_ts": "2023-10-03T00:00:00+00:00",
+    "type": "halted",
+    "payload": {
+      "ts": "2023-10-03T00:00:00+00:00",
+      "type": "halted",
+      "equity": 9857094.879819047,
+      "reason": "equity 9,857,094.88 below maintenance margin 100% of gross exposure 9,960,680.81",
+      "gross_exposure": 9960680.805189123
+    },
+    "recorded_at": "<recorded_at>"
+  }
+]

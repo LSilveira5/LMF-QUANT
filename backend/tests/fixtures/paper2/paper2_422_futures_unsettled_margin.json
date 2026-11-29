@@ -1,0 +1,4 @@
+{
+  "error": "ValidationError",
+  "detail": "paper_futures_unsettled_margin: TCLF2025 expires on 2024-12-19 and the register does not record it as delisted: the backtest would keep its notional in the maintenance-margin test after it expires (it never settles it), paper settles it. Remove maintenance_margin, or register the contract's delisting first."
+}

@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "name must have 1 to 120 characters (got 0)."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "liquidity",
+          "lot"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": 100
+      }
+    ]
+  }
+}

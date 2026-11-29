@@ -1,0 +1,35 @@
+{
+  "object_type": "backtest",
+  "object_id": "<id-1>",
+  "tags": [
+    "candidato",
+    "juros"
+  ],
+  "favorite": true,
+  "notes": [
+    {
+      "id": 1,
+      "object_type": "backtest",
+      "object_id": "<id-1>",
+      "kind": "note",
+      "body": "Robusto a custos até 0,3%.",
+      "created_at": "<created_at>",
+      "updated_at": "<updated_at>"
+    },
+    {
+      "id": 2,
+      "object_type": "backtest",
+      "object_id": "<id-1>",
+      "kind": "decision",
+      "body": "Seguir para paper trading.",
+      "created_at": "<created_at>",
+      "updated_at": "<updated_at>"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Tese de juros"
+    }
+  ]
+}

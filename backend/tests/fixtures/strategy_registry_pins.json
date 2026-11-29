@@ -1,0 +1,77 @@
+{
+  "_comment": "Snapshot of the live strategy registry (table strategies) on 2026-11-13 against the frozen identity pins (main @ dfca39c, engine 0.16.2). Code, version and hashes only: no configurations, assets, parameters or ids. live_registry: 'implementation' = the row holds implementation_hash; 'class_source' = legacy row holding the class-text hash (source_hash); null = never run live (no row). live_row_hash: the value of the row's source_hash column (null when no row).",
+  "strategies": {
+    "BREAKOUT": {
+      "version": "1.0.0",
+      "implementation_hash": "427726389654271f7809ec1f017f3c8491151a3c67d108b7c6996e16200a7ae8",
+      "source_hash": "80f974a47f465685d4fbe475e8132949164c902173ff4ec0d274a1f851117bf6",
+      "param_schema_hash": "64981413c5cef112805b4f07152934f08973594a97fdea643850fe51703d0a69",
+      "live_registry": "class_source",
+      "live_row_hash": "80f974a47f465685d4fbe475e8132949164c902173ff4ec0d274a1f851117bf6"
+    },
+    "BUY_AND_HOLD": {
+      "version": "1.0.0",
+      "implementation_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038",
+      "source_hash": "62ef1ff7055857e1b463c6afc6f2cc5225b2ea4ac214ee233c050be0a5d30ac1",
+      "param_schema_hash": "a2737228663d97f3dc0cc0709b4d30f5bee8214a569cfeaea96cbef31b88f43b",
+      "live_registry": "implementation",
+      "live_row_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038"
+    },
+    "DUAL_MOMENTUM": {
+      "version": "1.0.0",
+      "implementation_hash": "e6e4e79bab09ea6262f63b473808494a3b328601ebbfce226ed66a996a442c4c",
+      "source_hash": "5ec8f7d18a95fb1eb21be2c9c82eae026016692d98797412fce082a15c087193",
+      "param_schema_hash": "b685d0069623277aa7e25b6eec26e038f35fe2cc3b293efedd8b0af675ae3fb0",
+      "live_registry": null,
+      "live_row_hash": null
+    },
+    "FUNDAMENTAL_FILTER": {
+      "version": "1.0.0",
+      "implementation_hash": "302fbfbb0b36d3db48d2865638b0f39792d87a3aa4d4841cc0e51b849f6ff791",
+      "source_hash": "06315c822e6a4edaf29f91654de9e577a09cc04962c10106edadd49cb7ec31e2",
+      "param_schema_hash": "540523175cf431e8b107e33d2b8c802cc08b6fdbd63ea7874667802e4911752f",
+      "live_registry": null,
+      "live_row_hash": null
+    },
+    "MEAN_REVERSION": {
+      "version": "1.0.0",
+      "implementation_hash": "68d201b224aaae4ea17a2506821b18c9976628e8f2a6707b8e3f86d2627014ad",
+      "source_hash": "9e9441168465da600b35097b11f097075804ee14ec44832103ad20567561014a",
+      "param_schema_hash": "6149e9b5dcd61656c027c3a61be92ea36366137a7a31b90669c818dc7df0ea0c",
+      "live_registry": "class_source",
+      "live_row_hash": "9e9441168465da600b35097b11f097075804ee14ec44832103ad20567561014a"
+    },
+    "MOMENTUM": {
+      "version": "1.0.0",
+      "implementation_hash": "f1fe1e3faf9cc75cc6b3bf8599a403122ba79b44241dfc3ac23660a8c892e7ed",
+      "source_hash": "168a46159a694842087a2cb36f656f64d24ad6766be975f8e17f85c0ba6f4219",
+      "param_schema_hash": "2edaa3d41f867d09240650ec3a03950a7019c7bf1a15e3d75bc71c2b052a6fc6",
+      "live_registry": null,
+      "live_row_hash": null
+    },
+    "RSI": {
+      "version": "1.0.0",
+      "implementation_hash": "977c4ceb2e4a8c8fd7af74f9f8508e930feeb16d0b71b4f763114940792b76dd",
+      "source_hash": "a54fca8fbd2d067d372907294b0b1baf57712727658b488c75d017053ed25fe4",
+      "param_schema_hash": "ee6c0036305ddab683916adf33b16288ae31207c2abbf8c3b50316e822f544af",
+      "live_registry": "class_source",
+      "live_row_hash": "a54fca8fbd2d067d372907294b0b1baf57712727658b488c75d017053ed25fe4"
+    },
+    "SMA_CROSSOVER": {
+      "version": "1.0.0",
+      "implementation_hash": "24a8945e144c9c0e6ebe347e92371f06cf9d06dc678be11a7ddf309922a661d0",
+      "source_hash": "4c5845ac40add9ae3aeac09d00186b2022f670b7ea93c7ee554bf4bfa607947c",
+      "param_schema_hash": "380da6a187082b13261fc8e08abb481aa49e8f1c9d275c2dd302d7f2e272e9d2",
+      "live_registry": "class_source",
+      "live_row_hash": "4c5845ac40add9ae3aeac09d00186b2022f670b7ea93c7ee554bf4bfa607947c"
+    },
+    "VOL_TARGET": {
+      "version": "1.0.0",
+      "implementation_hash": "a6326948acc188c47e6885af2716e9977f0352c006107563eb6f98283079b4d4",
+      "source_hash": "23866d9642aabcad7765bd83c6ed9b2df1f2010554933edab9b41ef45c0fd521",
+      "param_schema_hash": "74c94be16e82ef5dfd6dd82ec162d4b52a6c2a3acacf556ffaf54c32d3a242dd",
+      "live_registry": "class_source",
+      "live_row_hash": "23866d9642aabcad7765bd83c6ed9b2df1f2010554933edab9b41ef45c0fd521"
+    }
+  }
+}

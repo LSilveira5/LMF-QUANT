@@ -1,0 +1,22 @@
+{
+  "key": "<key-1>",
+  "archived": false,
+  "versions": [
+    {
+      "version": 2,
+      "name": "Cruzamento de médias",
+      "description": "SMA rápida cruza a lenta (curta 5)",
+      "definition_hash": "88203a16810056d613e6db47face10c5abf6a5e8a2d5d9592f70e660bc3ea7be",
+      "created_at": "<created_at>",
+      "parent_version": 1
+    },
+    {
+      "version": 1,
+      "name": "Cruzamento de médias",
+      "description": "SMA rápida cruza a lenta",
+      "definition_hash": "1d7118c7824836f34d8007b8e8f0946a50b009f38abeec0139ce399b11ef1d33",
+      "created_at": "<created_at>",
+      "parent_version": null
+    }
+  ]
+}

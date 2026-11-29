@@ -1,0 +1,26 @@
+{
+ "refRates": [
+  {
+   "effectiveDate": "2024-12-31",
+   "type": "SOFR",
+   "percentRate": 4.49,
+   "percentPercentile1": 4.36,
+   "percentPercentile25": 4.45,
+   "percentPercentile75": 4.65,
+   "percentPercentile99": 4.75,
+   "volumeInBillions": 2474,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2024-12-30",
+   "type": "SOFR",
+   "percentRate": 4.37,
+   "percentPercentile1": 4.3,
+   "percentPercentile25": 4.35,
+   "percentPercentile75": 4.48,
+   "percentPercentile99": 4.55,
+   "volumeInBillions": 2290,
+   "revisionIndicator": ""
+  }
+ ]
+}

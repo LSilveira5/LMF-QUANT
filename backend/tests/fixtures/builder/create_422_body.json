@@ -1,0 +1,91 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "missing",
+        "loc": [
+          "body",
+          "name"
+        ],
+        "msg": "Field required",
+        "input": {
+          "tree": {
+            "grammar_version": 1,
+            "parameters": {
+              "fast": {
+                "type": "int",
+                "default": 10,
+                "min": 2,
+                "max": 50
+              },
+              "slow": {
+                "type": "int",
+                "default": 30,
+                "min": 20,
+                "max": 200
+              }
+            },
+            "entry": {
+              "kind": "compare",
+              "op": "crosses_above",
+              "left": {
+                "kind": "indicator",
+                "code": "SMA",
+                "params": {
+                  "period": "$fast"
+                },
+                "output": "value",
+                "lag": 0
+              },
+              "right": {
+                "kind": "indicator",
+                "code": "SMA",
+                "params": {
+                  "period": "$slow"
+                },
+                "output": "value",
+                "lag": 0
+              }
+            },
+            "exit": {
+              "kind": "compare",
+              "op": "crosses_below",
+              "left": {
+                "kind": "indicator",
+                "code": "SMA",
+                "params": {
+                  "period": "$fast"
+                },
+                "output": "value",
+                "lag": 0
+              },
+              "right": {
+                "kind": "indicator",
+                "code": "SMA",
+                "params": {
+                  "period": "$slow"
+                },
+                "output": "value",
+                "lag": 0
+              }
+            },
+            "position": {
+              "side": "long",
+              "on_conflict": "exit",
+              "cooldown_bars": 0
+            },
+            "exits": [],
+            "sizing": {
+              "kind": "equal_weight",
+              "basis": "active",
+              "max_positions": null,
+              "selection": "held_then_symbol"
+            },
+            "rebalance": "D"
+          }
+        }
+      }
+    ]
+  }
+}

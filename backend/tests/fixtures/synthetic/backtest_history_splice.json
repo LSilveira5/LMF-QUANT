@@ -1,0 +1,239 @@
+{
+  "id": "<id-1>",
+  "name": "histórico emendado",
+  "status": "completed",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "FUND"
+  ],
+  "start_date": "2020-01-02",
+  "end_date": "2022-12-30",
+  "frequency": "1d",
+  "config": {
+    "name": "histórico emendado",
+    "assets": [
+      "FUND"
+    ],
+    "strategy": "BUY_AND_HOLD",
+    "parameters": {},
+    "start_date": "2020-01-02",
+    "end_date": "2022-12-30",
+    "frequency": "1d",
+    "initial_capital": 100000.0,
+    "currency": "BRL",
+    "commission": 0.0,
+    "slippage": 0.0,
+    "fixed_fee": 0.0,
+    "execution": "next_open",
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "max_leverage": 1.0,
+    "rebalance_threshold": null,
+    "interest_on_cash": false,
+    "financing_spread": 0.0,
+    "short_borrow_rate": 0.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "maintenance_margin": null,
+    "full_rebalance_on_change": true,
+    "portfolio": null,
+    "benchmark": null,
+    "extra_benchmarks": null,
+    "risk_free": 0.0,
+    "out_of_sample_start": null,
+    "random_seed": null,
+    "tax_model": null,
+    "universe": null,
+    "risk": null,
+    "data_quality_override": null,
+    "attributes_pit_override": null,
+    "event_knowledge_bases": null,
+    "continuous_futures": null,
+    "history_splices": {
+      "FUND": {
+        "proxy": "IDX",
+        "cut_date": "2021-03-01",
+        "annual_drag": 0.005
+      }
+    }
+  },
+  "config_hash": "fe495c324d1cf32e1554274509546c330c98ffebce4b4e19824ed5667e84b458",
+  "dataset_hash": "<dataset_hash>",
+  "warnings": [
+    {
+      "level": "info",
+      "code": "execution_model",
+      "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+1 (next_open)."
+    },
+    {
+      "level": "info",
+      "code": "survivorship",
+      "message": "The asset list was chosen by the user, typically with present-day knowledge (e.g. assets that still trade); results may carry survivorship/selection bias. A universe over candidates that include delisted instruments reduces it."
+    },
+    {
+      "level": "warning",
+      "code": "zero_costs",
+      "message": "Transaction costs and slippage are zero: results are optimistic."
+    },
+    {
+      "level": "info",
+      "code": "symbol_resolution_unbounded",
+      "message": "1 symbol(s) matched a listing only through a validity of UNKNOWN start (no valid_from / listed_at) or a source alias without validity - not point-in-time evidence that the listing carried it in [2020-01-02, 2022-12-30]: FUND. Record listed_at or the ticker history to make the resolution point in time."
+    },
+    {
+      "level": "warning",
+      "code": "history_splice",
+      "message": "STRONG WARNING - FUND: history SPLICED with the declared proxy IDX before the cut bar 2021-03-01 (cut_date 2021-03-01): 302 bar(s) 2020-01-02..2021-02-26 are the proxy's returns, scaled to be level-continuous at the cut; an annual drag of 0.50% (ACT/365) is removed from the proxy's returns. Price LEVELS before the cut are the proxy's rescaled to the asset's price at the cut (returns are the proxy's): a rule on absolute price levels or whole-share rounding reads rescaled values there. Results before the cut are NOT the asset's own history (its liquidity, costs and events are not modelled there).",
+      "symbol": "FUND",
+      "proxy": "IDX",
+      "cut_date": "2021-03-01",
+      "cut_bar": "2021-03-01T00:00:00+00:00",
+      "annual_drag": 0.005
+    },
+    {
+      "level": "info",
+      "code": "data_quality",
+      "message": "FUND: 20 bar(s) fall on non-session days of the BVMF exchange calendar."
+    },
+    {
+      "level": "info",
+      "code": "price_basis",
+      "message": "FUND: No dividend records in the selected period: total-return and price series coincide."
+    },
+    {
+      "level": "warning",
+      "code": "no_dividends",
+      "message": "FUND: the provider reports no dividends in 3.0 years. If the stock pays dividends, the total return is understated; consider importing a CSV with a Dividends column."
+    }
+  ],
+  "data_tier": {
+    "version": 1,
+    "tier": "standard",
+    "providers": [
+      "csv"
+    ],
+    "exploratory_providers": [],
+    "exploratory_symbols": [],
+    "reasons": [],
+    "crosschecked": {},
+    "unreviewed_providers": [],
+    "policy": {
+      "decision": "2026-10-09",
+      "license_status": {}
+    },
+    "derived": false,
+    "spliced_symbols": [
+      "FUND"
+    ]
+  },
+  "data_tier_level": "standard",
+  "data_snapshot": {
+    "assets": [
+      {
+        "symbol": "FUND",
+        "provider": "csv",
+        "provider_symbol": "FUND",
+        "currency": "BRL",
+        "listing": {
+          "listing_id": "<listing_id>",
+          "venue": "BVMF",
+          "instrument_type": "STOCK",
+          "price_scale": 1.0,
+          "calendar": "BVMF"
+        },
+        "resolution": {
+          "mode": "historical",
+          "status": "UNBOUNDED",
+          "identifier_type": "ticker",
+          "resolution_source": "assets.symbol",
+          "period": [
+            "2020-01-02",
+            "2022-12-30"
+          ]
+        },
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "last_bar": "2022-12-30T00:00:00+00:00",
+        "bars": 782,
+        "quality_score": 100.0,
+        "missing_sessions": 0,
+        "dividend_events": 0,
+        "source": {
+          "provider": "csv",
+          "role": "primary"
+        },
+        "complemented": [],
+        "crosscheck": [],
+        "history_splice": {
+          "symbol": "FUND",
+          "proxy": "IDX",
+          "cut_date": "2021-03-01",
+          "cut_bar": "2021-03-01T00:00:00+00:00",
+          "anchor_bar": "2021-03-01T00:00:00+00:00",
+          "level_ratio": 0.0001758915934151878,
+          "proxy_bars_used": 302,
+          "first_proxy_bar": "2020-01-02T00:00:00+00:00",
+          "last_proxy_bar": "2021-02-26T00:00:00+00:00",
+          "annual_drag": 0.005,
+          "drag_modelled": true,
+          "drag_convention": "ACT/365 calendar days, multiplicative: (1 - annual_drag)^(days/365)",
+          "asset_dividend_at_cut_dropped": null,
+          "method": "returns of the declared proxy before the cut bar (every price column and dividend scaled to the asset's level at the cut, minus the annual drag when given), the asset's own bars from the cut bar on; level-continuous at the cut",
+          "proxy_listing_id": "<proxy_listing_id>",
+          "proxy_provider": "csv",
+          "proxy_currency": "BRL",
+          "calendar": {
+            "asset": "BVMF",
+            "proxy": "BVMF"
+          }
+        }
+      }
+    ],
+    "benchmark": null,
+    "history_splices": {
+      "FUND": {
+        "symbol": "FUND",
+        "proxy": "IDX",
+        "cut_date": "2021-03-01",
+        "cut_bar": "2021-03-01T00:00:00+00:00",
+        "anchor_bar": "2021-03-01T00:00:00+00:00",
+        "level_ratio": 0.0001758915934151878,
+        "proxy_bars_used": 302,
+        "first_proxy_bar": "2020-01-02T00:00:00+00:00",
+        "last_proxy_bar": "2021-02-26T00:00:00+00:00",
+        "annual_drag": 0.005,
+        "drag_modelled": true,
+        "drag_convention": "ACT/365 calendar days, multiplicative: (1 - annual_drag)^(days/365)",
+        "asset_dividend_at_cut_dropped": null,
+        "method": "returns of the declared proxy before the cut bar (every price column and dividend scaled to the asset's level at the cut, minus the annual drag when given), the asset's own bars from the cut bar on; level-continuous at the cut",
+        "proxy_listing_id": "<proxy_listing_id>",
+        "proxy_provider": "csv",
+        "proxy_currency": "BRL",
+        "calendar": {
+          "asset": "BVMF",
+          "proxy": "BVMF"
+        }
+      }
+    },
+    "data_tier": {
+      "version": 1,
+      "tier": "standard",
+      "providers": [
+        "csv"
+      ],
+      "exploratory_providers": [],
+      "exploratory_symbols": [],
+      "reasons": [],
+      "crosschecked": {},
+      "unreviewed_providers": [],
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "spliced_symbols": [
+        "FUND"
+      ]
+    },
+    "price_adjustment": "total_return"
+  }
+}

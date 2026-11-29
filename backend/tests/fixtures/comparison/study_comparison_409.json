@@ -1,0 +1,12 @@
+{
+  "status_code": 409,
+  "body": {
+    "error": "StudyBacktestsDeleted",
+    "research_run_id": "<id-1>",
+    "missing_backtest_ids": [
+      "<id-2>",
+      "<id-3>"
+    ],
+    "detail": "Only 1 of the 3 backtests of this study still exist; a comparison needs at least 2. The per-cell metrics stored with the study remain in GET /research/{id}."
+  }
+}

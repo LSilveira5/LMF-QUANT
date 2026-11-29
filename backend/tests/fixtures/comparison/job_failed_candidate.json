@@ -1,0 +1,39 @@
+{
+  "id": "<id-1>",
+  "kind": "strategy_comparison",
+  "name": null,
+  "status": "failed",
+  "progress": 0.6166666666666667,
+  "message": "backtest 2 of 3: MOMENTUM",
+  "stage": null,
+  "result": {
+    "error": "ValidationError",
+    "detail": "strategies[1] (MOMENTUM): synthetic failure",
+    "candidate": {
+      "index": 1,
+      "label": null,
+      "strategy": "MOMENTUM"
+    },
+    "error_type": "ValidationError",
+    "http_status": 422
+  },
+  "error": "strategies[1] (MOMENTUM): synthetic failure",
+  "error_detail": {
+    "error": "ValidationError",
+    "detail": "strategies[1] (MOMENTUM): synthetic failure",
+    "candidate": {
+      "index": 1,
+      "label": null,
+      "strategy": "MOMENTUM"
+    },
+    "error_type": "ValidationError",
+    "http_status": 422
+  },
+  "cancel_requested": false,
+  "origin": "manual",
+  "worker": "w",
+  "created_at": "<created_at>",
+  "started_at": "<started_at>",
+  "finished_at": "<finished_at>",
+  "heartbeat_at": "<heartbeat_at>"
+}

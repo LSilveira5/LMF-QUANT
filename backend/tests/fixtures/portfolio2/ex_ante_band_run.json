@@ -1,0 +1,182 @@
+{
+  "backtest_id": "<id-1>",
+  "settings": {
+    "lookback": 40,
+    "confidence": 0.95,
+    "covariance": {
+      "method": "sample",
+      "halflife": null
+    },
+    "periods_per_year": 252.0,
+    "source": "query"
+  },
+  "estimator": "risk.attribution.ex_ante (the risk report's): covariance of the run's risk settings (portfolio/covariance.py) over 'lookback' bar returns ending at the forecast date (inclusive), weights held at that close; beta / tracking error from ONE joint estimate on [held assets | benchmark] (same estimator and window; with ledoit_wolf its asset block differs slightly from the assets-only matrix of the volatility). Only returns up to the forecast date are read.",
+  "price_source": "per-unit total return of each HELD position from the stored rows: market value / quantity, corrected for quantity changes without an order (stock dividends); returns only where the asset was held on both bars; on a futures roll bar the old contract. Assets whose stored price is not a total return (future in another currency, cash income, coupons, redemption) are excluded and the points holding them say so. The warm-up before the start is not stored.",
+  "note": "Risco previsto em cada rebalanceamento (só com retornos até aquela data e os pesos daquele fechamento) ao lado do risco realizado até o rebalanceamento seguinte.",
+  "status": "ok",
+  "reason": null,
+  "benchmark": {
+    "code": "P2XI",
+    "status": "ok",
+    "reason": null
+  },
+  "points": [
+    {
+      "date": "2021-01-05T00:00:00+00:00",
+      "window_bars": 1,
+      "predicted": null,
+      "status": "DATA NOT AVAILABLE",
+      "reason": "no complete return window for held assets: P2XA, P2XB, P2XC",
+      "realized": {
+        "start": "2021-01-06T00:00:00+00:00",
+        "end": "2021-07-02T00:00:00+00:00",
+        "bars": 128,
+        "volatility": 0.13233668855162672,
+        "tracking_error": 0.1981509519233836,
+        "return": 0.0584663833258765
+      }
+    },
+    {
+      "date": "2021-07-02T00:00:00+00:00",
+      "window_bars": 40,
+      "predicted": {
+        "volatility": 0.1282559733078231,
+        "var_parametric": -0.013289375938403262,
+        "var_historical": -0.007233631981650763,
+        "es_historical": -0.014805535581026338,
+        "cash_weight": 0.01591967073543976,
+        "assets": [
+          {
+            "symbol": "P2XA",
+            "weight": 0.5838982626569343,
+            "volatility": 0.18145677976259184,
+            "ctr": 0.07135099155845279,
+            "risk_share": 0.5563171033539743
+          },
+          {
+            "symbol": "P2XB",
+            "weight": 0.20322291694325853,
+            "volatility": 0.31475644997847985,
+            "ctr": 0.025876516455217123,
+            "risk_share": 0.20175681325275757
+          },
+          {
+            "symbol": "P2XC",
+            "weight": 0.19695914966436737,
+            "volatility": 0.36052471243899986,
+            "ctr": 0.031028465294153148,
+            "risk_share": 0.24192608339326788
+          }
+        ],
+        "beta": -0.04816531102146433,
+        "tracking_error": 0.22000498291321047,
+        "benchmark_reason": null
+      },
+      "status": "ok",
+      "reason": null,
+      "realized": {
+        "start": "2021-07-05T00:00:00+00:00",
+        "end": "2021-11-04T00:00:00+00:00",
+        "bars": 89,
+        "volatility": 0.13002586629710727,
+        "tracking_error": 0.2072653778336959,
+        "return": 0.024058691517717445
+      }
+    },
+    {
+      "date": "2021-11-04T00:00:00+00:00",
+      "window_bars": 40,
+      "predicted": {
+        "volatility": 0.12637197662608135,
+        "var_parametric": -0.013094163664661599,
+        "var_historical": -0.013851879019245677,
+        "es_historical": -0.01455012935685573,
+        "cash_weight": 0.0,
+        "assets": [
+          {
+            "symbol": "P2XA",
+            "weight": 0.5946645546816531,
+            "volatility": 0.16328450833580213,
+            "ctr": 0.0637202459485669,
+            "risk_share": 0.5042276590885891
+          },
+          {
+            "symbol": "P2XB",
+            "weight": 0.20701862411675068,
+            "volatility": 0.2432167636160535,
+            "ctr": 0.017244330786737143,
+            "risk_share": 0.13645692064911616
+          },
+          {
+            "symbol": "P2XC",
+            "weight": 0.19831682120159622,
+            "volatility": 0.37745846411765394,
+            "ctr": 0.045407399890777335,
+            "risk_share": 0.3593154202622949
+          }
+        ],
+        "beta": -0.07805543045861096,
+        "tracking_error": 0.22004287395572017,
+        "benchmark_reason": null
+      },
+      "status": "ok",
+      "reason": null,
+      "realized": {
+        "start": "2021-11-05T00:00:00+00:00",
+        "end": "2021-12-21T00:00:00+00:00",
+        "bars": 33,
+        "volatility": 0.12246813936149802,
+        "tracking_error": 0.18434702183083443,
+        "return": 0.08240323557633178
+      }
+    },
+    {
+      "date": "2021-12-21T00:00:00+00:00",
+      "window_bars": 40,
+      "predicted": {
+        "volatility": 0.11938372162276598,
+        "var_parametric": -0.012370068361360658,
+        "var_historical": -0.009086309582480249,
+        "es_historical": -0.014035804954610785,
+        "cash_weight": 0.0018379866439381942,
+        "assets": [
+          {
+            "symbol": "P2XA",
+            "weight": 0.5922300108847921,
+            "volatility": 0.15585846130986628,
+            "ctr": 0.06562570361906951,
+            "risk_share": 0.5497039523230525
+          },
+          {
+            "symbol": "P2XB",
+            "weight": 0.20600901837593982,
+            "volatility": 0.2639210344557329,
+            "ctr": 0.015658726590735996,
+            "risk_share": 0.13116299590839647
+          },
+          {
+            "symbol": "P2XC",
+            "weight": 0.19992298409532988,
+            "volatility": 0.35379521166368916,
+            "ctr": 0.03809929141296047,
+            "risk_share": 0.3191330517685511
+          }
+        ],
+        "beta": 0.02298813962644709,
+        "tracking_error": 0.18262969424072556,
+        "benchmark_reason": null
+      },
+      "status": "ok",
+      "reason": null,
+      "realized": {
+        "start": "2021-12-22T00:00:00+00:00",
+        "end": "2021-12-30T00:00:00+00:00",
+        "bars": 7,
+        "volatility": 0.20216583760746704,
+        "tracking_error": 0.31151639214397003,
+        "return": -0.0024698670571101644
+      }
+    }
+  ],
+  "excluded_assets": []
+}

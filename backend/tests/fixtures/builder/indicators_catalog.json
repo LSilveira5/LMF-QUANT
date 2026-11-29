@@ -1,0 +1,824 @@
+[
+  {
+    "code": "SMA",
+    "name": "Simple moving average",
+    "description": "SMA_t = (C_{t-n+1} + ... + C_t) / n: the plain mean of the last n closes, current bar included.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars)",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "PeriodParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Textbook definition; independent loop reference tests/indicator_reference.py::sma (no published table)."
+  },
+  {
+    "code": "EMA",
+    "name": "Exponential moving average",
+    "description": "EMA_t = EMA_{t-1} + alpha (C_t - EMA_{t-1}), alpha = 2 / (n + 1), seeded with the SMA of the first n closes (first value at bar n-1).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars)",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "PeriodParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "SMA seed as in Appel / StockCharts ChartSchool (NOT pandas ewm(adjust=False), which seeds with the first close); loop reference tests/indicator_reference.py::ema(seed='sma')."
+  },
+  {
+    "code": "WMA",
+    "name": "Linearly weighted moving average",
+    "description": "WMA_t = (1 C_{t-n+1} + 2 C_{t-n+2} + ... + n C_t) / (n (n + 1) / 2): weights 1..n, the current bar weighs n.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars)",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "PeriodParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Textbook definition; loop reference tests/indicator_reference.py::wma (no published table)."
+  },
+  {
+    "code": "ROC",
+    "name": "Rate of change (momentum)",
+    "description": "ROC_t = 100 (C_t / C_{t-n} - 1), in percent. NaN when C_t or C_{t-n} <= 0 (a ratio of non-positive prices is undefined).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 12,
+          "description": "Look-back (bars)",
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "RocParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "ratio",
+        "additive": "unsafe",
+        "additive_safe": false,
+        "history_dependent": false,
+        "warmup": 12
+      }
+    ],
+    "warmup": 12,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded). ROC needs all n + 1 bars t-n..t present, not only the two end points.",
+    "reference": "StockCharts ChartSchool ROC (written C_t / C_{t-n} - 1 instead of (C_t - C_{t-n}) / C_{t-n}); equals 100 x strategies.helpers.trailing_return(lookback=n, skip=0) bit for bit; loop reference tests/indicator_reference.py::roc."
+  },
+  {
+    "code": "RSI",
+    "name": "Relative Strength Index (Wilder)",
+    "description": "Changes d_t = C_t - C_{t-1}; gains max(d, 0) and losses max(-d, 0) each smoothed by Wilder's method (seed: plain mean of the first n changes; then S_t = (S_{t-1} (n-1) + x_t) / n); RSI = 100 - 100 / (1 + avg_gain / avg_loss). avg_loss = 0 < avg_gain -> 100; both 0 -> NaN (undefined).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 14,
+          "description": "Wilder smoothing length (bars)",
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "RsiParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 14
+      }
+    ],
+    "warmup": 14,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Wilder (1978) seed; matches the StockCharts ChartSchool RSI worked example (QQQQ, 14-day, Dec 2009 - Feb 2010) to its 2 printed decimals. Differs from strategies.helpers.wilder_rsi (first-change seed, both-zero -> 50), see docs/INDICATORS.md."
+  },
+  {
+    "code": "MACD",
+    "name": "Moving Average Convergence/Divergence",
+    "description": "line = EMA_fast(C) - EMA_slow(C); signal = EMA_signal(line); hist = line - signal. Every EMA seeded with the SMA of its first n defined inputs.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "fast": {
+          "default": 12,
+          "description": "Fast EMA length (bars)",
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Fast",
+          "type": "integer"
+        },
+        "slow": {
+          "default": 26,
+          "description": "Slow EMA length (bars)",
+          "maximum": 1000,
+          "minimum": 2,
+          "title": "Slow",
+          "type": "integer"
+        },
+        "signal": {
+          "default": 9,
+          "description": "EMA length of the signal line (bars)",
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Signal",
+          "type": "integer"
+        }
+      },
+      "title": "MacdParams",
+      "type": "object"
+    },
+    "constraints": [
+      {
+        "kind": "less_than",
+        "left": "fast",
+        "right": "slow",
+        "message": "fast must be smaller than slow"
+      }
+    ],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "line",
+        "invariance": "price",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 25
+      },
+      {
+        "name": "signal",
+        "invariance": "price",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 33
+      },
+      {
+        "name": "hist",
+        "invariance": "price",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 33
+      }
+    ],
+    "warmup": 33,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Appel; StockCharts ChartSchool convention (SMA seeds); loop reference tests/indicator_reference.py::macd."
+  },
+  {
+    "code": "STOCHASTIC",
+    "name": "Stochastic oscillator (fast %K, %D)",
+    "description": "%K_t = 100 (C_t - LL) / (HH - LL), HH / LL the highest high / lowest low of the last k bars (current included); %D = SMA_d(%K). HH = LL -> %K NaN (and every %D window containing it).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "k_period": {
+          "default": 14,
+          "description": "Look-back of the highest high / lowest low (bars)",
+          "maximum": 500,
+          "minimum": 1,
+          "title": "K Period",
+          "type": "integer"
+        },
+        "d_period": {
+          "default": 3,
+          "description": "SMA length of %D over %K (bars)",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "D Period",
+          "type": "integer"
+        }
+      },
+      "title": "StochasticParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "high",
+      "low",
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "k",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 13
+      },
+      {
+        "name": "d",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 15
+      }
+    ],
+    "warmup": 15,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Lane; loop reference tests/indicator_reference.py::stochastic (no published table)."
+  },
+  {
+    "code": "BOLLINGER",
+    "name": "Bollinger Bands",
+    "description": "mid = SMA_n(C); upper / lower = mid +/- k x std_n(C) (population std by default); percent_b = (C - lower) / (upper - lower), NaN when the bands touch (std 0); bandwidth = (upper - lower) / mid, a fraction, NaN when mid <= 0.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window of the middle band and of the standard deviation (bars)",
+          "maximum": 1000,
+          "minimum": 2,
+          "title": "Period",
+          "type": "integer"
+        },
+        "num_std": {
+          "default": 2.0,
+          "description": "Width of the bands in standard deviations",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Num Std",
+          "type": "number"
+        },
+        "ddof": {
+          "default": 0,
+          "description": "0: population std (Bollinger's definition); 1: sample std",
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Ddof",
+          "type": "integer"
+        }
+      },
+      "title": "BollingerParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "mid",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "upper",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "lower",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "percent_b",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "bandwidth",
+        "invariance": "ratio",
+        "additive": "unsafe",
+        "additive_safe": false,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded). A window of equal closes has std exactly 0.",
+    "reference": "Bollinger, 'Bollinger on Bollinger Bands' (2001): population std; loop reference tests/indicator_reference.py::bollinger (no published table)."
+  },
+  {
+    "code": "TRUE_RANGE",
+    "name": "True Range",
+    "description": "TR_t = max(H_t - L_t, |H_t - C_{t-1}|, |L_t - C_{t-1}|). Needs the previous close: NaN on the first bar (and on the first bar after a missing bar).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "NoParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "high",
+      "low",
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 1
+      }
+    ],
+    "warmup": 1,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Wilder (1978); his tables start at the second bar (no H - L substitute on the first bar, unlike StockCharts); loop reference tests/indicator_reference.py::true_range(first='none')."
+  },
+  {
+    "code": "ATR",
+    "name": "Average True Range (Wilder)",
+    "description": "Wilder smoothing of TRUE_RANGE: seed = plain mean of the first n true ranges (bars 1..n), then ATR_t = (ATR_{t-1} (n - 1) + TR_t) / n; first value at bar n.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 14,
+          "description": "Wilder smoothing length (bars)",
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "AtrParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "high",
+      "low",
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 14
+      }
+    ],
+    "warmup": 14,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Wilder (1978); loop reference tests/indicator_reference.py::atr(first='none'). StockCharts uses H - L for the first bar's TR (first ATR one bar earlier): not followed."
+  },
+  {
+    "code": "VOLATILITY",
+    "name": "Rolling volatility of returns",
+    "description": "std (ddof 1 by default) of the last n per-bar returns, simple C_t / C_{t-1} - 1 or log; per bar unless periods_per_year is given (then x sqrt(periods_per_year)). A return needs C_t > 0 and C_{t-1} > 0.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Number of per-bar returns in the window",
+          "maximum": 2000,
+          "minimum": 2,
+          "title": "Period",
+          "type": "integer"
+        },
+        "returns": {
+          "default": "simple",
+          "description": "simple: C_t / C_{t-1} - 1; log: ln(C_t / C_{t-1})",
+          "enum": [
+            "simple",
+            "log"
+          ],
+          "title": "Returns",
+          "type": "string"
+        },
+        "ddof": {
+          "default": 1,
+          "description": "1: sample std (as VOL_TARGET); 0: population std",
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Ddof",
+          "type": "integer"
+        },
+        "periods_per_year": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 527040,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None: per-bar std (no annualization). A number: std x sqrt(periods_per_year), stated explicitly (252 for an exchange calendar, 365 for 24/7 markets; never assumed)",
+          "title": "Periods Per Year"
+        }
+      },
+      "title": "VolatilityParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "ratio",
+        "additive": "unsafe",
+        "additive_safe": false,
+        "history_dependent": false,
+        "warmup": 20
+      }
+    ],
+    "warmup": 20,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Historical volatility (close-to-close); loop reference tests/indicator_reference.py::historical_volatility (no published table)."
+  },
+  {
+    "code": "ZSCORE",
+    "name": "Z-score of the close",
+    "description": "z_t = (C_t - SMA_n(C)) / std_n(C) (sample std by default); std 0 -> NaN.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window of the mean and the standard deviation (bars)",
+          "maximum": 1000,
+          "minimum": 2,
+          "title": "Period",
+          "type": "integer"
+        },
+        "ddof": {
+          "default": 1,
+          "description": "1: sample std (as MEAN_REVERSION); 0: population std",
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Ddof",
+          "type": "integer"
+        }
+      },
+      "title": "ZScoreParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Loop reference tests/indicator_reference.py::zscore (no published table)."
+  },
+  {
+    "code": "DONCHIAN",
+    "name": "Donchian channel",
+    "description": "upper = highest high of the last n bars, lower = lowest low of the last n bars (current bar INCLUDED), mid = (upper + lower) / 2. A breakout rule compares C_t with the channel of t-1.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars), current bar included",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "WindowParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "high",
+      "low"
+    ],
+    "outputs": [
+      {
+        "name": "upper",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "lower",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      },
+      {
+        "name": "mid",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Donchian; loop reference tests/indicator_reference.py::donchian(include_current=True). BREAKOUT's channels are this channel shifted by one bar."
+  },
+  {
+    "code": "ROLLING_MAX",
+    "name": "Rolling maximum of the close",
+    "description": "max(C_{t-n+1}, ..., C_t).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars), current bar included",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "WindowParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Definition; loop reference max over the window (no published table)."
+  },
+  {
+    "code": "ROLLING_MIN",
+    "name": "Rolling minimum of the close",
+    "description": "min(C_{t-n+1}, ..., C_t).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars), current bar included",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "WindowParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "price",
+        "additive": "shift",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded).",
+    "reference": "Definition; loop reference min over the window (no published table)."
+  },
+  {
+    "code": "OBV",
+    "name": "On-Balance Volume",
+    "description": "OBV = 0 on the first bar; then OBV_t = OBV_{t-1} + V_t if C_t > C_{t-1}, - V_t if lower, unchanged if equal. Zero volume adds nothing. The level is arbitrary (anchored at 0 at the start of the run).",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "NoParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "close",
+      "volume"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "volume",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": true,
+        "warmup": 0
+      }
+    ],
+    "warmup": 0,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded). For OBV the restart re-anchors the running sum at 0 on the first bar after the hole: compare OBV levels only inside one unbroken run.",
+    "reference": "Granville (1963); loop reference tests/indicator_reference.py::obv (no published table)."
+  },
+  {
+    "code": "VOLUME_SMA",
+    "name": "Simple moving average of volume",
+    "description": "(V_{t-n+1} + ... + V_t) / n.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars)",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "VolumeWindowParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "volume"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "volume",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 19
+      }
+    ],
+    "warmup": 19,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded). A NaN volume on a bar with a price is a missing bar for this indicator.",
+    "reference": "Definition; loop reference tests/indicator_reference.py::sma on volume."
+  },
+  {
+    "code": "RELATIVE_VOLUME",
+    "name": "Relative volume",
+    "description": "RVOL_t = V_t / mean(V_{t-n}, ..., V_{t-1}): the current volume over the average of the n PREVIOUS bars (current bar excluded). Average 0 -> NaN.",
+    "param_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "default": 20,
+          "description": "Window length (bars)",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        }
+      },
+      "title": "VolumeWindowParams",
+      "type": "object"
+    },
+    "constraints": [],
+    "inputs": [
+      "volume"
+    ],
+    "outputs": [
+      {
+        "name": "value",
+        "invariance": "ratio",
+        "additive": "invariant",
+        "additive_safe": true,
+        "history_dependent": false,
+        "warmup": 20
+      }
+    ],
+    "warmup": 20,
+    "missing_data": "Restart rule: a row where the listing has no bar (present False) is skipped; a present row where an input is NaN is a missing bar, and the indicator restarts after it - no value until its full warm-up has elapsed on the bars after the hole, exactly as if the series started on the bar after the hole (a window that contains a missing bar is NaN; recursive states are discarded and re-seeded). A NaN volume on a bar with a price is a missing bar for this indicator.",
+    "reference": "Common 'RVOL' definition (previous-n average); independent loop reference in the tests."
+  }
+]

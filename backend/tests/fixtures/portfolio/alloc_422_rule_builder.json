@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "RULE_BUILDER sizes its own positions (the tree's 'sizing'): a portfolio method other than 'strategy' would size them again, so an allocator comparison cannot run it (methods other than 'strategy' are refused with RULE_BUILDER); compare allocators with a coded strategy"
+  }
+}

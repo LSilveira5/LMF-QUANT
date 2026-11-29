@@ -1,0 +1,18 @@
+{
+  "key": "<key-1>",
+  "version": 1,
+  "versions": 1,
+  "name": "IFR com banda",
+  "description": "",
+  "definition_hash": "16d871639b05cb0af0f9622aa558fa1b0fe61bd843e6449d96757b6f6a87d13c",
+  "created_at": "<created_at>",
+  "archived": false,
+  "free_parameters": [
+    {
+      "name": "low",
+      "type": "float",
+      "default": 35
+    }
+  ],
+  "warnings_count": 0
+}

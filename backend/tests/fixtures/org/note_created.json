@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "object_type": "backtest",
+  "object_id": "<id-1>",
+  "kind": "note",
+  "body": "Robusto a custos até 0,3%.",
+  "created_at": "<created_at>",
+  "updated_at": "<updated_at>"
+}

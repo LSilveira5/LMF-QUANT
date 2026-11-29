@@ -1,0 +1,85 @@
+{
+  "key": "<key-1>",
+  "version": 2,
+  "name": "Cruzamento de médias",
+  "description": "SMA rápida cruza a lenta (curta 5)",
+  "definition_hash": "88203a16810056d613e6db47face10c5abf6a5e8a2d5d9592f70e660bc3ea7be",
+  "grammar_version": 1,
+  "created_at": "<created_at>",
+  "parent_version": 1,
+  "archived": false,
+  "tree": {
+    "exit": {
+      "op": "crosses_below",
+      "kind": "compare",
+      "left": {
+        "lag": 0,
+        "code": "SMA",
+        "kind": "indicator",
+        "output": "value",
+        "params": {
+          "period": "$fast"
+        }
+      },
+      "right": {
+        "lag": 0,
+        "code": "SMA",
+        "kind": "indicator",
+        "output": "value",
+        "params": {
+          "period": "$slow"
+        }
+      }
+    },
+    "entry": {
+      "op": "crosses_above",
+      "kind": "compare",
+      "left": {
+        "lag": 0,
+        "code": "SMA",
+        "kind": "indicator",
+        "output": "value",
+        "params": {
+          "period": "$fast"
+        }
+      },
+      "right": {
+        "lag": 0,
+        "code": "SMA",
+        "kind": "indicator",
+        "output": "value",
+        "params": {
+          "period": "$slow"
+        }
+      }
+    },
+    "exits": [],
+    "sizing": {
+      "kind": "equal_weight",
+      "basis": "active",
+      "selection": "held_then_symbol",
+      "max_positions": null
+    },
+    "position": {
+      "side": "long",
+      "on_conflict": "exit",
+      "cooldown_bars": 0
+    },
+    "rebalance": "D",
+    "parameters": {
+      "fast": {
+        "max": 50,
+        "min": 2,
+        "type": "int",
+        "default": 5
+      },
+      "slow": {
+        "max": 200,
+        "min": 20,
+        "type": "int",
+        "default": 30
+      }
+    },
+    "grammar_version": 1
+  }
+}

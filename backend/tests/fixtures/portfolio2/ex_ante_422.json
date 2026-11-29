@@ -1,0 +1,19 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "greater_than_equal",
+        "loc": [
+          "query",
+          "lookback"
+        ],
+        "msg": "Input should be greater than or equal to 20",
+        "input": "5",
+        "ctx": {
+          "ge": 20
+        }
+      }
+    ]
+  }
+}

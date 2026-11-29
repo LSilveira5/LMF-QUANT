@@ -1,0 +1,19 @@
+{
+  "_about": "Cross-check of api/jwt_verify RSA verification: tokens SIGNED BY OPENSSL 3.5 (openssl dgst -sign, PKCS#1 v1.5) with a throwaway 2048-bit key generated for this fixture (private key NOT kept). Clock for the claims: 1999999000. openssl -verify of RS256: Verified OK",
+  "public_key_spki_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1wH4xkeHSPAs2s60GL9\nd3Gsg7ccT+DEoxfmuTkZtSnY8lRz7o/8u6r5jLRuu2Eps/9LEGba3RBK/tK119Tm\nZHqRwcMaTYbgUwOBdcp1q1NYehEZCvl1T9fgmKz5PihJfAR67FTajyi5H0ycAbUF\nP+ndvr2GUQcql1WoZgmhxHds+MHdo8KaIOJlfP/QV1SbaYzAdSg6867ecK/Vfyiv\nss/fkgM7bZeFJaKCXDTpq6lfQUoEqhPDidVZ88H+Ya8RmPozPWeluJtpCH1mfmmU\nGi4pOg7/IbNDFe30tEGE2QKzGM71ObX559mKoVrGIGjxcjMsRGBsdCohBFc9sZx0\nlwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "public_key_pkcs1_pem": "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAo1wH4xkeHSPAs2s60GL9d3Gsg7ccT+DEoxfmuTkZtSnY8lRz7o/8\nu6r5jLRuu2Eps/9LEGba3RBK/tK119TmZHqRwcMaTYbgUwOBdcp1q1NYehEZCvl1\nT9fgmKz5PihJfAR67FTajyi5H0ycAbUFP+ndvr2GUQcql1WoZgmhxHds+MHdo8Ka\nIOJlfP/QV1SbaYzAdSg6867ecK/Vfyivss/fkgM7bZeFJaKCXDTpq6lfQUoEqhPD\nidVZ88H+Ya8RmPozPWeluJtpCH1mfmmUGi4pOg7/IbNDFe30tEGE2QKzGM71ObX5\n59mKoVrGIGjxcjMsRGBsdCohBFc9sZx0lwIDAQAB\n-----END RSA PUBLIC KEY-----\n",
+  "public_key_1024_pem": "-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCtCeHxXmrfmSAC5fiwuTlcahtC\ngu9+esL+nMRf0bc77UkkzdvHdApp67HOcbTu7ruIoUSG7CMXubFBMnW0LM8gVSfk\nzO+BO0qyRNLtBTk+Br932JXpgoxLAz8UWfSilgz9NTDZq2YZHbDv021Psz1iBvnD\nkaFunGoY9XwbrHhZkwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "claims": {
+    "iss": "https://issuer.example",
+    "aud": "lmf-api",
+    "sub": "acct-openssl",
+    "exp": 2000000000,
+    "iat": 1999990000
+  },
+  "tokens": {
+    "RS256": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im9zc2wtMSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiYXVkIjoibG1mLWFwaSIsInN1YiI6ImFjY3Qtb3BlbnNzbCIsImV4cCI6MjAwMDAwMDAwMCwiaWF0IjoxOTk5OTkwMDAwfQ.gkDQLZxPzwvWeovm_UF2_mHXwnZbIrncE70QiWUXBlqv2S1gd2yGGObcz2RatMH3mD-grFbMbhv4C6JAN4gg34cEu1IJYfmEJcT_Y8wV2hY7RUZhvxpUV5uyydexk5N3Su_nIijHaPAADjveJj_UWCgWZMiRFAJokX6FBeHRUO4_ZdPrRm3uvSob12T5f27-aJicaIc2q9wXyk4HGUOVMGu-E2_VjhuEZeshOlDctlNL-lU-vd0sSANWVqFBjNzJ9jBMf9gCHxh1DmI_z6dKHeKzbyROMEO_BO8O_zpgmYjd3DqH0PPueBVXl_YkVJrA_ZE-AdcEZDDIXKWkWrHuFQ",
+    "RS384": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6Im9zc2wtMSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiYXVkIjoibG1mLWFwaSIsInN1YiI6ImFjY3Qtb3BlbnNzbCIsImV4cCI6MjAwMDAwMDAwMCwiaWF0IjoxOTk5OTkwMDAwfQ.FiKOksVYD-Kut_AJoCGAc0rEMjXCOiamBxpPZ6IuRLw1FE24ootlSTucuMDW2_E3KqVHHi24swrT5eNuFxjgNPDY7MAkwp5e_SxeXGWR-e23YhBGKwyafIbSKej9T0OgXpFWpDU6um05Y_9AA_dWPTk_GF6SCgE-0kVLlCNvZMY0EK8xRLoPWZrHof1XNfAK2h8YfxZ-GPUwI34DIGUU2n2ql8jgUu3YJQLMpuaw5INEvkeBKatls6trXrkgcZ9vM2KSsqbc4WNlRWI1t0xCIcfHLqYbSCzlYbBV1MLb3zSDreoInRYIKEw8ttEIA2fKF0At1L5LLFbS_c2eFQYAfQ",
+    "RS512": "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6Im9zc2wtMSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiYXVkIjoibG1mLWFwaSIsInN1YiI6ImFjY3Qtb3BlbnNzbCIsImV4cCI6MjAwMDAwMDAwMCwiaWF0IjoxOTk5OTkwMDAwfQ.SvaHSRAj4BdJWSo93Tk4wiuFJflw-p6-WbsS0PKODIONgl2YEqEf6qRMee88L3AzDrRM0wo8-qLKq5PMjzeH9mPT0zc9r8wyqrN6rgMYSDRFJ07hhasr5maxHbU-6mnKJcZ9K2keZ-dqCw6Xen8tfE5OIC2_Wmd_0XbIY_T4VxOTQcNTNaAioK2QQSf4TyioMRajd99jq1t1RxZ8GXC_QlPRQSEX7p0Qq3h5Z6s3WpwcbpggVEEIkOBBXinqHOBk7dNECsjA2je9vtXXf_gt2059vdxAWCpUr3ocwiIUeTfg4C1URnqP0O_fXPcMiJ0o3ZfOs8xUDJu-5nY4DMYibw",
+    "RS256_1024": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwiYXVkIjoibG1mLWFwaSIsInN1YiI6ImFjY3Qtb3BlbnNzbCIsImV4cCI6MjAwMDAwMDAwMCwiaWF0IjoxOTk5OTkwMDAwfQ.DggHIeF98aKawNkHcM08CfFvrrNRR1x9gaka8SUlo5XF7Y3-wyKCLsABsSckRvl5rAj5g-pFxss6puOtvbFVa7qBNb9bXEU_QG1Llw3wfZ6LuUxssVsnfJkJQkgsjvOwDDqCh3CuzCnuz11w2NT1IftTF-Rs_-Bb3pq56bpU2l0"
+  }
+}

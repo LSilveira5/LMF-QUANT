@@ -1,0 +1,16 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "commissions"
+        ],
+        "input": 1,
+        "msg": "the grid has 1 cells; it must have 2 to 25"
+      }
+    ]
+  }
+}

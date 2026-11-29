@@ -1,0 +1,4 @@
+{
+  "error": "ValidationError",
+  "detail": "paper_futures_delisting_zero: TCLH2024 is a futures contract and delisting_value is 'zero': the backtest would settle the contract at price 0 when it expires, paper at its last close. Use delisting_value 'last_price'."
+}

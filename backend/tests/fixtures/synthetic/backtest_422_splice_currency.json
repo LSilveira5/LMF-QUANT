@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "history_splices[FUND]: the proxy USDX trades in USD, the asset in BRL; a splice joins returns of the same currency only."
+  }
+}

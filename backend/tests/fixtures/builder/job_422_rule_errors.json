@@ -1,0 +1,50 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "RuleValidationError",
+    "detail": "Invalid rule tree: entry.left.params.period: free parameter $undeclared is not declared in 'parameters'; entry.left.code: unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE; entry.right.params.period: SMA: Input should be greater than or equal to 1; exit.left.params.period: free parameter $undeclared is not declared in 'parameters'; exit.left.code: unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE; exit.right.params.period: SMA: Input should be greater than or equal to 1; parameters.fast: free parameter $fast is declared but never used; parameters.slow: free parameter $slow is declared but never used",
+    "rule_errors": [
+      {
+        "path": "entry.left.params.period",
+        "code": "param_undeclared",
+        "message": "free parameter $undeclared is not declared in 'parameters'"
+      },
+      {
+        "path": "entry.left.code",
+        "code": "unknown_indicator",
+        "message": "unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE"
+      },
+      {
+        "path": "entry.right.params.period",
+        "code": "invalid_params",
+        "message": "SMA: Input should be greater than or equal to 1"
+      },
+      {
+        "path": "exit.left.params.period",
+        "code": "param_undeclared",
+        "message": "free parameter $undeclared is not declared in 'parameters'"
+      },
+      {
+        "path": "exit.left.code",
+        "code": "unknown_indicator",
+        "message": "unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE"
+      },
+      {
+        "path": "exit.right.params.period",
+        "code": "invalid_params",
+        "message": "SMA: Input should be greater than or equal to 1"
+      },
+      {
+        "path": "parameters.fast",
+        "code": "param_unused",
+        "message": "free parameter $fast is declared but never used"
+      },
+      {
+        "path": "parameters.slow",
+        "code": "param_unused",
+        "message": "free parameter $slow is declared but never used"
+      }
+    ],
+    "location": "parameters"
+  }
+}

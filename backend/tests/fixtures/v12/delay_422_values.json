@@ -1,0 +1,23 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "delays"
+        ],
+        "msg": "Value error, every delay must be in [1, 10] bars",
+        "input": [
+          2,
+          2,
+          11
+        ],
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

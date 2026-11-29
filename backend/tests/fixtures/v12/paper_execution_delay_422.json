@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "paper_execution_delay: execution_delay is not supported by the paper broker: a paper account executes its orders at the next bar (T+1), so it would not reproduce the delayed backtest - remove it."
+  }
+}

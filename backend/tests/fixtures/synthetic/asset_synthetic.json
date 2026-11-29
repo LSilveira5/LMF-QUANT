@@ -1,0 +1,40 @@
+{
+  "id": "<id>",
+  "symbol": "CDI3",
+  "name": "CDI + 3% a.a.",
+  "asset_class": "fixed_income",
+  "market": "BR",
+  "currency": "BRL",
+  "exchange": "OTC",
+  "timezone": "America/Sao_Paulo",
+  "provider_symbol": "CDI3",
+  "provider_code": "model",
+  "listed_at": null,
+  "delisted_at": null,
+  "is_active": true,
+  "security_id": null,
+  "instrument_type": "BOND",
+  "instrument_type_source": "default of asset_class 'fixed_income'",
+  "listing_country": null,
+  "settlement_currency": null,
+  "price_scale": 1.0,
+  "calendar": null,
+  "is_benchmark": false,
+  "sources": [
+    {
+      "provider": "model",
+      "provider_symbol": "CDI3",
+      "role": "primary",
+      "price_basis": "model",
+      "alias": null
+    }
+  ],
+  "merged": false,
+  "synthetic": {
+    "kind": "synthetic_accrual",
+    "indexer": "CDI",
+    "rate_label": "CDI + 3,00% a.a.",
+    "issue_date": "2019-01-02",
+    "maturity": "2030-01-02"
+  }
+}

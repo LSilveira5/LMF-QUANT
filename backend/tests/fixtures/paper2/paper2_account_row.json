@@ -1,0 +1,24 @@
+{
+  "id": "<id-1>",
+  "name": "misto em etapas",
+  "status": "active",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "TSTB3:BVMF",
+    "TSTUS:XNYS",
+    "NTNB-20240815",
+    "TCLH2024"
+  ],
+  "start_date": "2023-09-01",
+  "currency": "BRL",
+  "initial_cash": 10000000.0,
+  "cash": 5510009.4956364995,
+  "equity": 10718918.253584702,
+  "return": 0.07189182535847016,
+  "last_bar": "2024-12-31T00:00:00+00:00",
+  "pending_orders": 0,
+  "created_at": "<created_at>",
+  "engine_version": "0.18.0",
+  "data_tier_level": "standard",
+  "paper_model": "multi_asset_v1"
+}

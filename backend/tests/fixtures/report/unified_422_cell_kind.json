@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "Research run <id-1> is a 'monte_carlo' study; only sensitivity, walk_forward, strategy_comparison, allocator_comparison, cost_sensitivity, delay_sensitivity studies have cells to compare."
+  }
+}

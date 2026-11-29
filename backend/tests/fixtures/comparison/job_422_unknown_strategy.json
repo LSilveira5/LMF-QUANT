@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "strategies[1] (NO_SUCH): Unknown strategy 'NO_SUCH'. Available: ['BREAKOUT', 'BUY_AND_HOLD', 'DUAL_MOMENTUM', 'FUNDAMENTAL_FILTER', 'MEAN_REVERSION', 'MOMENTUM', 'RSI', 'RULE_BUILDER', 'SMA_CROSSOVER', 'VOL_TARGET']"
+  }
+}

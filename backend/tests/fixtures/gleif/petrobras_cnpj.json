@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-10-07T08:00:00Z"
+  },
+  "pagination": {
+   "currentPage": 1,
+   "perPage": 15,
+   "from": 1,
+   "to": 1,
+   "total": 1,
+   "lastPage": 1
+  }
+ },
+ "data": [
+  {
+   "type": "lei-records",
+   "id": "5493000J801JZRCMFE49",
+   "attributes": {
+    "lei": "5493000J801JZRCMFE49",
+    "entity": {
+     "legalName": {
+      "name": "PETROLEO BRASILEIRO S A PETROBRAS",
+      "language": "pt"
+     },
+     "registeredAt": {
+      "id": "RA000681",
+      "other": null
+     },
+     "registeredAs": "33.000.167/0001-01",
+     "jurisdiction": "BR",
+     "category": "GENERAL",
+     "status": "ACTIVE"
+    },
+    "registration": {
+     "initialRegistrationDate": "2013-05-27T21:07:00Z",
+     "lastUpdateDate": "2026-03-12T07:16:41Z",
+     "status": "ISSUED",
+     "nextRenewalDate": "2027-05-07T00:00:00Z",
+     "managingLou": "213800WAVVOPS85N2205",
+     "corroborationLevel": "FULLY_CORROBORATED",
+     "validatedAt": {
+      "id": "RA000681",
+      "other": null
+     },
+     "validatedAs": "33.000.167/0001-01",
+     "otherValidationAuthorities": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "research_run_id": "<id-1>",
+  "kind": "sensitivity",
+  "name": "grade SMA",
+  "count": 2,
+  "cells": [
+    {
+      "index": 0,
+      "fold": null,
+      "strategy": "SMA_CROSSOVER",
+      "params": {
+        "fast_period": 5
+      },
+      "valid": true,
+      "error": null,
+      "config_hash": "1939b121a972b8b3fe02551f2503ade35c583b7b8644ba9f7f7ac55399ebe35b",
+      "dataset_hash": "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4",
+      "metrics": {
+        "cagr": -0.03776492634552453,
+        "calmar": -0.7407527379565007,
+        "sharpe": -0.3008645323994465,
+        "sortino": -0.4540922395984508,
+        "max_drawdown": -0.05098182485252212,
+        "total_return": -0.01246399557538247,
+        "time_in_market": 0.8837209302325582,
+        "annual_turnover": 14.550839974000318,
+        "number_of_trades": 7,
+        "annualized_volatility": 0.1053778850883494
+      },
+      "backtest_id": null,
+      "comparable": true,
+      "comparable_reason": null
+    },
+    {
+      "index": 1,
+      "fold": null,
+      "strategy": "SMA_CROSSOVER",
+      "params": {
+        "fast_period": 10
+      },
+      "valid": true,
+      "error": null,
+      "config_hash": "a1649a813e667aa4fb95e9f648ca6c9c812a740e85bd57a37c2ebf031bb8d2ff",
+      "dataset_hash": "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4",
+      "metrics": {
+        "cagr": -0.11299494673646926,
+        "calmar": -1.8499443054347444,
+        "sharpe": -1.030056990065379,
+        "sortino": -1.4311287593482036,
+        "max_drawdown": -0.06108018841676155,
+        "total_return": -0.03831221364832482,
+        "time_in_market": 0.9186046511627907,
+        "annual_turnover": 12.367816431458904,
+        "number_of_trades": 6,
+        "annualized_volatility": 0.10692722067460297
+      },
+      "backtest_id": null,
+      "comparable": true,
+      "comparable_reason": null
+    }
+  ]
+}

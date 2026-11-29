@@ -1,0 +1,92 @@
+{
+  "backtest_id": "<id-1>",
+  "total": 101,
+  "offset": 0,
+  "limit": 5,
+  "sort": "exec_ts",
+  "order": "asc",
+  "symbol": null,
+  "symbol_requested": null,
+  "symbols": [
+    "PFXA",
+    "PFXB",
+    "PFXC"
+  ],
+  "items": [
+    {
+      "seq": 1,
+      "exec_ts": "2021-01-05T00:00:00+00:00",
+      "signal_ts": "2021-01-04T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "sell",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 1977.3618564207534,
+      "ref_price": 22.001445839214846,
+      "fill_price": 21.990445116295238,
+      "commission": 44.483067378676246,
+      "slippage_cost": 21.752409894285265,
+      "cost": 66.2354772729615
+    },
+    {
+      "seq": 2,
+      "exec_ts": "2021-01-05T00:00:00+00:00",
+      "signal_ts": "2021-01-04T00:00:00+00:00",
+      "symbol": "PFXC",
+      "side": "sell",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 382.25550549296725,
+      "ref_price": 30.835707917446282,
+      "fill_price": 30.820290063487562,
+      "commission": 12.781225557658313,
+      "slippage_cost": 5.893559558608461,
+      "cost": 18.674785116266776
+    },
+    {
+      "seq": 3,
+      "exec_ts": "2021-01-05T00:00:00+00:00",
+      "signal_ts": "2021-01-04T00:00:00+00:00",
+      "symbol": "PFXA",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 2412.717926464083,
+      "ref_price": 39.245517200165494,
+      "fill_price": 39.26513995876557,
+      "commission": 95.73570706363489,
+      "slippage_cost": 47.3441814410969,
+      "cost": 143.0798885047318
+    },
+    {
+      "seq": 4,
+      "exec_ts": "2021-01-06T00:00:00+00:00",
+      "signal_ts": "2021-01-05T00:00:00+00:00",
+      "symbol": "PFXB",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 15.243710947101135,
+      "ref_price": 22.191481620769625,
+      "fill_price": 22.20257736158001,
+      "commission": 1.338449671580577,
+      "slippage_cost": 0.1691402656574598,
+      "cost": 1.5075899372380368
+    },
+    {
+      "seq": 5,
+      "exec_ts": "2021-01-06T00:00:00+00:00",
+      "signal_ts": "2021-01-05T00:00:00+00:00",
+      "symbol": "PFXA",
+      "side": "buy",
+      "reason": "rebalance",
+      "status": "filled",
+      "quantity": 52.21705806012005,
+      "ref_price": 38.48571086168297,
+      "fill_price": 38.50495371711381,
+      "commission": 3.010615403848767,
+      "slippage_cost": 1.0048052992747463,
+      "cost": 4.015420703123513
+    }
+  ]
+}

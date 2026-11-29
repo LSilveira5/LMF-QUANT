@@ -1,0 +1,169 @@
+{
+  "backtest_id": "<id-1>",
+  "dimension": "asset_class",
+  "period": "Q",
+  "linking": {
+    "method": "carino",
+    "definition": "Carino: k_t = ln(1+r_t)/r_t (1 quando r_t = 0), k = ln(1+R)/R; encadeado = soma_t c_t x k_t / k. Os valores encadeados de todos os componentes somam exatamente o retorno composto R; 'arithmetic' = soma_t c_t (somam a soma dos retornos das barras)."
+  },
+  "classification": {
+    "knowledge_instant": "<knowledge_instant>",
+    "knowledge_instant_source": "created_at",
+    "knowledge_instant_fallback": true,
+    "knowledge_instant_note": "Instante de conhecimento substituto: este backtest não gravou event_knowledge.as_of nem universe.attributes_pit.as_of (acontece com qualquer run sem conhecimento de eventos corporativos e sem critério de atributo no universo, não só com runs antigos). Usa-se o created_at do backtest, um limite superior: linhas do livro importadas durante os segundos da execução podem contar.",
+    "visibility": "A ledger version counts at a bar only if it is valid on the bar's date AND known at the bar's stored timestamp (known-at = available_at for an evidenced row, imported_at otherwise) AND was imported by the run's knowledge instant. A daily bar's timestamp is 00:00 UTC of the session, before the close: the reading never looks ahead.",
+    "rule": "future for a listing the run margined as a future (data_snapshot.futures); otherwise only the point-in-time rows of the ledger attribute asset_class (asset_attribute_versions), valid on the bar's date and known at the bar's timestamp, as of the run's knowledge instant. The register (assets.asset_class) has no history and is never read; no row = unknown."
+  },
+  "brinson": {
+    "status": "not_available",
+    "reason": "o benchmark P2XI é uma série única (índice / ativo / taxa): o run não registra constituintes nem pesos por grupo, e eles não são inventados"
+  },
+  "note": "Contribuição de cada grupo para o retorno da carteira, barra a barra (valor de mercado gravado e fluxos das ordens), encadeada no tempo pelo método de Carino; custos e caixa ficam à parte e a soma é o retorno da carteira. Só entram nos grupos os ativos cuja contribuição é exatamente o P&L do motor; os demais ficam em 'Caixa e outros' com o motivo.",
+  "status": "ok",
+  "reason": null,
+  "dimension_status": "ok",
+  "dimension_reason": null,
+  "partial": false,
+  "non_separable": [],
+  "total": {
+    "start": "2021-01-05T00:00:00+00:00",
+    "end": "2021-12-30T00:00:00+00:00",
+    "portfolio_return": 0.17045948792203092,
+    "sum_of_returns": 0.16630969700395815,
+    "groups": [
+      {
+        "key": "equity",
+        "linked": 0.1522994495460615,
+        "arithmetic": 0.14553434911978527,
+        "symbols": [
+          "P2XA"
+        ]
+      },
+      {
+        "key": "etf",
+        "linked": -0.0020394387196883434,
+        "arithmetic": -0.0006145793757733192,
+        "symbols": [
+          "P2XB"
+        ]
+      },
+      {
+        "key": "unknown",
+        "linked": 0.022458088091422274,
+        "arithmetic": 0.023477597541497766,
+        "symbols": [
+          "P2XC"
+        ]
+      }
+    ],
+    "costs": {
+      "linked": -0.0022586109957639577,
+      "arithmetic": -0.0020876702815503497
+    },
+    "other": {
+      "linked": -1.3156654316532528e-15,
+      "arithmetic": -1.2082891111264704e-15,
+      "includes_non_separable": false
+    },
+    "check": {
+      "sum_linked": 0.17045948792203017,
+      "difference": -7.494005416219807e-16,
+      "sum_arithmetic": 0.16630969700395817,
+      "linking_reason": null
+    }
+  },
+  "periods": [
+    {
+      "label": "2021-Q1",
+      "start": "2021-01-05T00:00:00+00:00",
+      "end": "2021-03-31T00:00:00+00:00",
+      "portfolio_return": -0.07222113851410084,
+      "groups": {
+        "equity": -0.014707628667049182,
+        "etf": -0.021562414972080342,
+        "unknown": -0.034478828485381495
+      },
+      "costs": -0.0014722663895890345,
+      "other": -5.106880465360946e-16
+    },
+    {
+      "label": "2021-Q2",
+      "start": "2021-04-01T00:00:00+00:00",
+      "end": "2021-06-30T00:00:00+00:00",
+      "portfolio_return": 0.11585633396965056,
+      "groups": {
+        "equity": 0.0875698267392741,
+        "etf": 0.005681154083946253,
+        "unknown": 0.02260535314642935
+      },
+      "costs": 0.0,
+      "other": 5.136055603268925e-16
+    },
+    {
+      "label": "2021-Q3",
+      "start": "2021-07-01T00:00:00+00:00",
+      "end": "2021-09-30T00:00:00+00:00",
+      "portfolio_return": 0.038360100169999134,
+      "groups": {
+        "equity": 0.0709619069393105,
+        "etf": -0.00565625070988276,
+        "unknown": -0.0266975438366819
+      },
+      "costs": -0.00024801222274643397,
+      "other": -5.215902062568885e-16
+    },
+    {
+      "label": "2021-Q4",
+      "start": "2021-10-01T00:00:00+00:00",
+      "end": "2021-12-30T00:00:00+00:00",
+      "portfolio_return": 0.08881886897975999,
+      "groups": {
+        "equity": 0.0035503317877809784,
+        "etf": 0.021577589639284755,
+        "unknown": 0.06401870692866216
+      },
+      "costs": -0.00032775937596714685,
+      "other": -6.877521520467037e-16
+    }
+  ],
+  "unknown_reasons": {
+    "P2XC": "no 'asset_class' row in the attribute ledger as of the run's knowledge instant"
+  },
+  "reconciliation": {
+    "tolerance": "abs(diff) <= 1e-9 x max(1, |stored|)",
+    "assets": {
+      "P2XA": {
+        "reconstructed": 0.14553434911978527,
+        "stored": 0.14553434911978524,
+        "difference": 2.7755575615628914e-17,
+        "status": "ok"
+      },
+      "P2XB": {
+        "reconstructed": -0.0006145793757733192,
+        "stored": -0.0006145793757733227,
+        "difference": 3.469446951953614e-18,
+        "status": "ok"
+      },
+      "P2XC": {
+        "reconstructed": 0.023477597541497766,
+        "stored": 0.02347759754149776,
+        "difference": 6.938893903907228e-18,
+        "status": "ok"
+      }
+    },
+    "other": {
+      "reconstructed": -1.2082891111264704e-15,
+      "stored": 0.0,
+      "difference": -1.2082891111264704e-15,
+      "status": "ok"
+    },
+    "costs": {
+      "reconstructed": -0.0020876702815503497,
+      "stored": -0.0020876702815503497,
+      "difference": 0.0,
+      "status": "ok"
+    },
+    "ok": true,
+    "notes": []
+  }
+}

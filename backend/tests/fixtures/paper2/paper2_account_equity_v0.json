@@ -1,0 +1,108 @@
+{
+  "id": "<id-1>",
+  "name": "só ações",
+  "status": "active",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "TSTB3:BVMF"
+  ],
+  "start_date": "2023-09-01",
+  "currency": "BRL",
+  "initial_cash": 10000000.0,
+  "cash": 10000000.0,
+  "equity": 10000000.0,
+  "return": 0.0,
+  "last_bar": null,
+  "pending_orders": 0,
+  "created_at": "<created_at>",
+  "engine_version": "0.18.0",
+  "data_tier_level": "standard",
+  "paper_model": "equity_v0",
+  "config": {
+    "name": null,
+    "risk": null,
+    "assets": [
+      "TSTB3:BVMF"
+    ],
+    "currency": "BRL",
+    "end_date": "2024-12-30",
+    "slippage": 0.0007,
+    "strategy": "BUY_AND_HOLD",
+    "universe": null,
+    "benchmark": null,
+    "execution": "next_open",
+    "fixed_fee": 2.0,
+    "frequency": "1d",
+    "portfolio": {
+      "method": "equal_weight",
+      "weights": null,
+      "lookback": 63,
+      "rebalance": "M",
+      "covariance": null,
+      "target_vol": 0.1,
+      "constraints": null,
+      "expected_returns": null
+    },
+    "risk_free": "CDI",
+    "tax_model": null,
+    "commission": 0.0005,
+    "parameters": {},
+    "start_date": "2023-09-01",
+    "random_seed": null,
+    "max_leverage": 1.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "initial_capital": 10000000.0,
+    "extra_benchmarks": null,
+    "financing_spread": 0.0,
+    "interest_on_cash": true,
+    "price_adjustment": "cash_income",
+    "fractional_shares": false,
+    "short_borrow_rate": 0.0,
+    "continuous_futures": null,
+    "maintenance_margin": null,
+    "out_of_sample_start": null,
+    "rebalance_threshold": null,
+    "data_quality_override": null,
+    "event_knowledge_bases": null,
+    "attributes_pit_override": null,
+    "full_rebalance_on_change": true
+  },
+  "positions": [],
+  "pending": [],
+  "data_tier": {
+    "version": 1,
+    "tier": "standard",
+    "providers": [
+      "b3_cotahist"
+    ],
+    "exploratory_providers": [],
+    "exploratory_symbols": [],
+    "reasons": [],
+    "crosschecked": {},
+    "unreviewed_providers": [],
+    "policy": {
+      "decision": "2026-10-09",
+      "license_status": {}
+    },
+    "derived": true
+  },
+  "instruments": {
+    "TSTB3:BVMF": {
+      "symbol": "TSTB3:BVMF",
+      "name": null,
+      "kind": "equity",
+      "unit": "shares",
+      "currency": "BRL",
+      "multiplier": 1.0,
+      "margined": false,
+      "executable_quotes": false,
+      "maturity": null,
+      "last_trade_date": null,
+      "label": null,
+      "settlement": null,
+      "redeemed_on": null,
+      "matured_unredeemed": null
+    }
+  }
+}

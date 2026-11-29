@@ -1,0 +1,4 @@
+{
+  "error": "ValidationError",
+  "detail": "paper_forced_order: order 8 is a forced liquidation of a halted account (trading stopped): it cannot be cancelled."
+}

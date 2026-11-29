@@ -1,0 +1,292 @@
+{
+  "id": "<id-1>",
+  "name": "sintético como benchmark",
+  "status": "completed",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "IDX",
+    "IPCA5"
+  ],
+  "start_date": "2020-01-02",
+  "end_date": "2022-12-30",
+  "frequency": "1d",
+  "config": {
+    "name": "sintético como benchmark",
+    "assets": [
+      "IDX",
+      "IPCA5"
+    ],
+    "strategy": "BUY_AND_HOLD",
+    "parameters": {},
+    "start_date": "2020-01-02",
+    "end_date": "2022-12-30",
+    "frequency": "1d",
+    "initial_capital": 100000.0,
+    "currency": "BRL",
+    "commission": 0.0,
+    "slippage": 0.0,
+    "fixed_fee": 0.0,
+    "execution": "next_open",
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "max_leverage": 1.0,
+    "rebalance_threshold": null,
+    "interest_on_cash": false,
+    "financing_spread": 0.0,
+    "short_borrow_rate": 0.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "maintenance_margin": null,
+    "full_rebalance_on_change": true,
+    "portfolio": null,
+    "benchmark": "CDI3",
+    "extra_benchmarks": [
+      "PRE10"
+    ],
+    "risk_free": 0.0,
+    "out_of_sample_start": null,
+    "random_seed": null,
+    "tax_model": null,
+    "universe": null,
+    "risk": null,
+    "data_quality_override": null,
+    "attributes_pit_override": null,
+    "event_knowledge_bases": null,
+    "continuous_futures": null
+  },
+  "config_hash": "f15f301654ad2daf23cb8348c5112b89e65ca77ce05808e202be7d59d01eac9a",
+  "dataset_hash": "<dataset_hash>",
+  "warnings": [
+    {
+      "level": "info",
+      "code": "execution_model",
+      "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+1 (next_open)."
+    },
+    {
+      "level": "info",
+      "code": "survivorship",
+      "message": "The asset list was chosen by the user, typically with present-day knowledge (e.g. assets that still trade); results may carry survivorship/selection bias. A universe over candidates that include delisted instruments reduces it."
+    },
+    {
+      "level": "warning",
+      "code": "zero_costs",
+      "message": "Transaction costs and slippage are zero: results are optimistic."
+    },
+    {
+      "level": "info",
+      "code": "symbol_resolution_unbounded",
+      "message": "2 symbol(s) matched a listing only through a validity of UNKNOWN start (no valid_from / listed_at) or a source alias without validity - not point-in-time evidence that the listing carried it in [2020-01-02, 2022-12-30]: IDX, IPCA5. Record listed_at or the ticker history to make the resolution point in time."
+    },
+    {
+      "level": "info",
+      "code": "data_quality",
+      "message": "IDX: 36 bar(s) fall on non-session days of the BVMF exchange calendar."
+    },
+    {
+      "level": "info",
+      "code": "price_basis",
+      "message": "IDX: No dividend records in the selected period: total-return and price series coincide."
+    },
+    {
+      "level": "info",
+      "code": "price_basis",
+      "message": "IPCA5: No dividend records in the selected period: total-return and price series coincide."
+    },
+    {
+      "level": "warning",
+      "code": "no_dividends",
+      "message": "IDX: the provider reports no dividends in 3.0 years. If the stock pays dividends, the total return is understated; consider importing a CSV with a Dividends column."
+    },
+    {
+      "level": "info",
+      "code": "data_quality",
+      "message": "IPCA5: 29 expected session(s) have no data. They are NOT interpolated."
+    },
+    {
+      "level": "info",
+      "code": "data_quality",
+      "message": "IPCA5: 753 bar(s) with missing or zero volume."
+    },
+    {
+      "level": "warning",
+      "code": "synthetic_fixed_income",
+      "message": "IPCA5: SYNTHETIC instrument IPCA + 5,00% a.a. - values are the contractual accrual of IPCA as published at each bar (BCB SGS 433; an index value not yet published is projected with the last published one), not a traded security: no taxes or fees unless modelled (tax_model, commission), infinite liquidity at the accrual value, no credit event, no mark-to-market of rate changes. Its volatility, Sharpe, Sortino and drawdown are ARTIFICIAL (an accrual series has almost no variance): risk-based allocators and optimizers (inverse vol, risk parity, vol target, min variance, max Sharpe, HRP) will tend to concentrate in it."
+    },
+    {
+      "level": "warning",
+      "code": "calendar_unavailable",
+      "message": "No supported trading calendar for 3 listing(s): IPCA5 (unknown venue 'OTC' (not in the platform venue table)), benchmark:CDI3 (unknown venue 'OTC' (not in the platform venue table)), benchmark:PRE10 (unknown venue 'OTC' (not in the platform venue table)). No session schedule is generated for them; annualization assumes exchange sessions (252 1d bars/year) for them."
+    },
+    {
+      "level": "warning",
+      "code": "synthetic_benchmark",
+      "message": "Benchmark CDI3 is a SYNTHETIC instrument (CDI + 3,00% a.a.): the contractual accrual of the index as published at each bar (a value not yet published is projected with the last published one), not an investable series - no bid/ask, no taxes or fees, no credit risk. Beta, alpha, tracking error and the other relative metrics are measured against a near-riskless accrual."
+    },
+    {
+      "level": "warning",
+      "code": "synthetic_benchmark",
+      "message": "Benchmark PRE10 is a SYNTHETIC instrument (10,00% a.a.): the contractual accrual of a prefixed rate (no index), not an investable series - no bid/ask, no taxes or fees, no credit risk. Beta, alpha, tracking error and the other relative metrics are measured against a near-riskless accrual."
+    }
+  ],
+  "data_tier": {
+    "version": 1,
+    "tier": "standard",
+    "providers": [
+      "csv",
+      "model"
+    ],
+    "exploratory_providers": [],
+    "exploratory_symbols": [],
+    "reasons": [],
+    "crosschecked": {},
+    "unreviewed_providers": [],
+    "policy": {
+      "decision": "2026-10-09",
+      "license_status": {}
+    },
+    "derived": false,
+    "synthetic_symbols": [
+      "IPCA5",
+      "benchmark:CDI3",
+      "benchmark:PRE10"
+    ]
+  },
+  "data_tier_level": "standard",
+  "data_snapshot": {
+    "assets": [
+      {
+        "symbol": "IDX",
+        "provider": "csv",
+        "provider_symbol": "IDX",
+        "currency": "BRL",
+        "listing": {
+          "listing_id": "<listing_id>",
+          "venue": "BVMF",
+          "instrument_type": "STOCK",
+          "price_scale": 1.0,
+          "calendar": "BVMF"
+        },
+        "resolution": {
+          "mode": "historical",
+          "status": "UNBOUNDED",
+          "identifier_type": "ticker",
+          "resolution_source": "assets.symbol",
+          "period": [
+            "2020-01-02",
+            "2022-12-30"
+          ]
+        },
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "last_bar": "2022-12-30T00:00:00+00:00",
+        "bars": 782,
+        "quality_score": 100.0,
+        "missing_sessions": 0,
+        "dividend_events": 0,
+        "source": {
+          "provider": "csv",
+          "role": "primary"
+        },
+        "complemented": [],
+        "crosscheck": []
+      },
+      {
+        "symbol": "IPCA5",
+        "provider": "model",
+        "provider_symbol": "IPCA5",
+        "currency": "BRL",
+        "listing": {
+          "listing_id": "<listing_id>",
+          "venue": "OTC",
+          "instrument_type": "BOND",
+          "price_scale": 1.0,
+          "calendar": null
+        },
+        "resolution": {
+          "mode": "historical",
+          "status": "UNBOUNDED",
+          "identifier_type": "ticker",
+          "resolution_source": "assets.symbol",
+          "period": [
+            "2020-01-02",
+            "2022-12-30"
+          ]
+        },
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "last_bar": "2022-12-30T00:00:00+00:00",
+        "bars": 753,
+        "quality_score": 96.29,
+        "missing_sessions": 29,
+        "dividend_events": 0,
+        "source": {
+          "provider": "model",
+          "role": "primary"
+        },
+        "complemented": [],
+        "crosscheck": [],
+        "synthetic": {
+          "kind": "synthetic_accrual",
+          "indexer": "IPCA",
+          "rate_label": "IPCA + 5,00% a.a.",
+          "issue_date": "2019-01-15",
+          "maturity": "2030-01-15"
+        }
+      }
+    ],
+    "benchmark": {
+      "type": "asset",
+      "symbol": "CDI3",
+      "provider_symbol": "CDI3",
+      "venue": "OTC",
+      "provider": "model",
+      "currency": "BRL",
+      "fx": null,
+      "synthetic": {
+        "kind": "synthetic_accrual",
+        "indexer": "CDI",
+        "rate_label": "CDI + 3,00% a.a.",
+        "issue_date": "2019-01-02"
+      }
+    },
+    "extra_benchmarks": {
+      "PRE10": {
+        "type": "asset",
+        "symbol": "PRE10",
+        "provider_symbol": "PRE10",
+        "venue": "OTC",
+        "provider": "model",
+        "currency": "BRL",
+        "fx": null,
+        "synthetic": {
+          "kind": "synthetic_accrual",
+          "indexer": "PRE",
+          "rate_label": "10,00% a.a.",
+          "issue_date": "2019-01-02"
+        }
+      }
+    },
+    "data_tier": {
+      "version": 1,
+      "tier": "standard",
+      "providers": [
+        "csv",
+        "model"
+      ],
+      "exploratory_providers": [],
+      "exploratory_symbols": [],
+      "reasons": [],
+      "crosschecked": {},
+      "unreviewed_providers": [],
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "synthetic_symbols": [
+        "IPCA5",
+        "benchmark:CDI3",
+        "benchmark:PRE10"
+      ]
+    },
+    "price_adjustment": "total_return"
+  }
+}

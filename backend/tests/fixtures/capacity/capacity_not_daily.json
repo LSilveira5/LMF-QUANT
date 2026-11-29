@@ -1,0 +1,10 @@
+{
+  "backtest_id": "<id-1>",
+  "status": "not_recorded",
+  "reason_code": "not_daily",
+  "reason": "A participação no volume só é definida em barras diárias (1d); este backtest usa barras 1w, então a capacidade não foi medida.",
+  "execution_rules": "rules_v12",
+  "engine_version": "0.18.0",
+  "capacity": null,
+  "warnings": []
+}

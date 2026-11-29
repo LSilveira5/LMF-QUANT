@@ -1,0 +1,4 @@
+{
+  "error": "ValidationError",
+  "detail": "paper_bands_redeemable: Drift bands cannot be combined with NTNB-20240815 (redeemed on 2024-08-15) in a paper account: the backtest leaves an asset redeemed at the next bar out of the band test, and a paper account does not know its next bar in advance. Remove the drift band or the asset."
+}

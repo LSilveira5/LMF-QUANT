@@ -1,0 +1,30 @@
+{
+ "refRates": [
+  {
+   "effectiveDate": "2024-12-24",
+   "type": "EFFR",
+   "percentRate": 4.33,
+   "percentPercentile1": 4.31,
+   "percentPercentile25": 4.33,
+   "percentPercentile75": 4.33,
+   "percentPercentile99": 4.35,
+   "targetRateFrom": 4.25,
+   "targetRateTo": 4.5,
+   "volumeInBillions": 118,
+   "revisionIndicator": ""
+  },
+  {
+   "effectiveDate": "2024-12-23",
+   "type": "EFFR",
+   "percentRate": 4.33,
+   "percentPercentile1": 4.31,
+   "percentPercentile25": 4.33,
+   "percentPercentile75": 4.33,
+   "percentPercentile99": 4.35,
+   "targetRateFrom": 4.25,
+   "targetRateTo": 4.5,
+   "volumeInBillions": 119,
+   "revisionIndicator": ""
+  }
+ ]
+}

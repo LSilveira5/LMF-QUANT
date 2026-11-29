@@ -1,0 +1,7 @@
+{
+  "status_code": 413,
+  "body": {
+    "error": "PayloadTooLargeError",
+    "detail": "The request body is larger than the 1024 bytes limit (LMF_ACCOUNT_REQUEST_MAX_BYTES)."
+  }
+}

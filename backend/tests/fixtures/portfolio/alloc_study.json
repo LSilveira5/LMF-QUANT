@@ -1,0 +1,1201 @@
+{
+  "id": "<id-1>",
+  "kind": "allocator_comparison",
+  "name": "três alocações",
+  "created_at": "<created_at>",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "PFXA",
+    "PFXB",
+    "PFXC"
+  ],
+  "study_params": {
+    "methods": [
+      {
+        "label": "Pesos iguais",
+        "portfolio": {
+          "method": "equal_weight",
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": null,
+        "portfolio": {
+          "method": "inverse_vol",
+          "lookback": 63,
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": "Mínima variância",
+        "portfolio": {
+          "method": "min_variance",
+          "lookback": 126,
+          "rebalance": "Q",
+          "constraints": {
+            "max_weight": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "data_tier_level": "standard",
+  "base_config": {
+    "risk": null,
+    "assets": [
+      "PFXA",
+      "PFXB",
+      "PFXC"
+    ],
+    "currency": "BRL",
+    "end_date": "2021-12-30",
+    "slippage": 0.0005,
+    "strategy": "BUY_AND_HOLD",
+    "universe": null,
+    "benchmark": null,
+    "execution": "next_open",
+    "fixed_fee": 1.0,
+    "frequency": "1d",
+    "risk_free": 0.0,
+    "tax_model": null,
+    "commission": 0.001,
+    "parameters": {},
+    "start_date": "2021-01-04",
+    "random_seed": null,
+    "max_leverage": 1.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "initial_capital": 100000.0,
+    "extra_benchmarks": null,
+    "financing_spread": 0.0,
+    "interest_on_cash": true,
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "short_borrow_rate": 0.0,
+    "continuous_futures": null,
+    "maintenance_margin": null,
+    "out_of_sample_start": null,
+    "rebalance_threshold": null,
+    "data_quality_override": null,
+    "event_knowledge_bases": null,
+    "attributes_pit_override": null,
+    "full_rebalance_on_change": true
+  },
+  "result": {
+    "note": "Values side by side; no ranking or score is computed.",
+    "cells": [
+      {
+        "error": null,
+        "index": 0,
+        "label": "Pesos iguais",
+        "valid": true,
+        "method": "equal_weight",
+        "params": {},
+        "metrics": {
+          "cagr": 0.17488892807780254,
+          "calmar": 1.79442988745743,
+          "sharpe": 0.9637567258350606,
+          "sortino": 1.4166857767156935,
+          "max_drawdown": -0.09746211278592043,
+          "total_return": 0.1721702557067475,
+          "time_in_market": 0.9961389961389961,
+          "annual_turnover": 1.6639966465001326,
+          "number_of_trades": 0,
+          "annualized_volatility": 0.17729708634155356
+        },
+        "strategy": "BUY_AND_HOLD",
+        "in_sample": null,
+        "portfolio": {
+          "method": "equal_weight",
+          "weights": null,
+          "lookback": 63,
+          "rebalance": "M",
+          "covariance": null,
+          "target_vol": 0.1,
+          "constraints": null,
+          "expected_returns": null
+        },
+        "backtest_id": "<id-2>",
+        "config_hash": "f2204822f30c1f21ce7d8dfa0ca53f04935f564be4b15196017afd28403ddd06",
+        "dataset_hash": "d4c7f6d90ed5969ba641606227febfa89d6f6da4a22084f8921b9da9240e541e",
+        "out_of_sample": null
+      },
+      {
+        "error": null,
+        "index": 1,
+        "label": null,
+        "valid": true,
+        "method": "inverse_vol",
+        "params": {},
+        "metrics": {
+          "cagr": 0.15258789895417335,
+          "calmar": 1.5540452388597024,
+          "sharpe": 0.9574251665545712,
+          "sortino": 1.3910881053826574,
+          "max_drawdown": -0.09818755280646552,
+          "total_return": 0.15023762675319663,
+          "time_in_market": 0.9961389961389961,
+          "annual_turnover": 1.87311114040984,
+          "number_of_trades": 0,
+          "annualized_volatility": 0.15540398964737157
+        },
+        "strategy": "BUY_AND_HOLD",
+        "in_sample": null,
+        "portfolio": {
+          "method": "inverse_vol",
+          "weights": null,
+          "lookback": 63,
+          "rebalance": "M",
+          "covariance": null,
+          "target_vol": 0.1,
+          "constraints": null,
+          "expected_returns": null
+        },
+        "backtest_id": "<id-3>",
+        "config_hash": "1d27739ae657d9b164c17c223e03830c0601e2b16ca9f5a799882c373e072879",
+        "dataset_hash": "2d7d7977b4a50ef657b5358b6bd7c8d1fdf668b82312aefbe5e3e2c712368968",
+        "out_of_sample": null
+      },
+      {
+        "error": null,
+        "index": 2,
+        "label": "Mínima variância",
+        "valid": true,
+        "method": "min_variance",
+        "params": {},
+        "metrics": {
+          "cagr": 0.16370617537782817,
+          "calmar": 1.6691249611669847,
+          "sharpe": 1.0486306289590552,
+          "sortino": 1.512924081184648,
+          "max_drawdown": -0.09807904092655317,
+          "total_return": 0.16117299082029635,
+          "time_in_market": 0.9961389961389961,
+          "annual_turnover": 1.5635084868430542,
+          "number_of_trades": 0,
+          "annualized_volatility": 0.14991273348908085
+        },
+        "strategy": "BUY_AND_HOLD",
+        "in_sample": null,
+        "portfolio": {
+          "method": "min_variance",
+          "weights": null,
+          "lookback": 126,
+          "rebalance": "Q",
+          "covariance": {
+            "method": "sample",
+            "halflife": null
+          },
+          "target_vol": 0.1,
+          "constraints": {
+            "groups": null,
+            "invested": 1.0,
+            "long_only": true,
+            "max_gross": null,
+            "max_weight": 0.6,
+            "min_weight": 0.0,
+            "asset_bounds": null,
+            "max_turnover": null
+          },
+          "expected_returns": null
+        },
+        "backtest_id": "<id-4>",
+        "config_hash": "080093e1b2e2a447c82a741119e637344caffb0a55e690573ad1cc5ffb1aadca",
+        "dataset_hash": "30098dc4def497b12173f61090e3124566d275020c00e9c13acef7999c3cd63f",
+        "out_of_sample": null
+      }
+    ],
+    "methods": [
+      {
+        "label": "Pesos iguais",
+        "portfolio": {
+          "method": "equal_weight",
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": null,
+        "portfolio": {
+          "method": "inverse_vol",
+          "lookback": 63,
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": "Mínima variância",
+        "portfolio": {
+          "method": "min_variance",
+          "lookback": 126,
+          "rebalance": "Q",
+          "constraints": {
+            "max_weight": 0.6
+          }
+        }
+      }
+    ],
+    "data_tier": {
+      "tier": "standard",
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "reasons": [],
+      "version": 1,
+      "providers": [
+        "csv"
+      ],
+      "crosschecked": {},
+      "exploratory_symbols": [],
+      "unreviewed_providers": [],
+      "exploratory_providers": []
+    },
+    "duration_ms": "<duration_ms>",
+    "backtest_ids": [
+      "<id-2>",
+      "<id-3>",
+      "<id-4>"
+    ],
+    "common_config": {
+      "risk": null,
+      "assets": [
+        "PFXA",
+        "PFXB",
+        "PFXC"
+      ],
+      "currency": "BRL",
+      "end_date": "2021-12-30",
+      "slippage": 0.0005,
+      "strategy": "BUY_AND_HOLD",
+      "universe": null,
+      "benchmark": null,
+      "execution": "next_open",
+      "fixed_fee": 1.0,
+      "frequency": "1d",
+      "risk_free": 0.0,
+      "tax_model": null,
+      "commission": 0.001,
+      "parameters": {},
+      "start_date": "2021-01-04",
+      "random_seed": null,
+      "max_leverage": 1.0,
+      "short_rebate": 0.0,
+      "delisting_value": "last_price",
+      "initial_capital": 100000.0,
+      "extra_benchmarks": null,
+      "financing_spread": 0.0,
+      "interest_on_cash": true,
+      "price_adjustment": "total_return",
+      "fractional_shares": true,
+      "short_borrow_rate": 0.0,
+      "continuous_futures": null,
+      "maintenance_margin": null,
+      "out_of_sample_start": null,
+      "rebalance_threshold": null,
+      "data_quality_override": null,
+      "event_knowledge_bases": null,
+      "attributes_pit_override": null,
+      "full_rebalance_on_change": true
+    },
+    "comparability": {
+      "ids": [
+        "<id-2>",
+        "<id-3>",
+        "<id-4>"
+      ],
+      "caveats": [],
+      "reasons": [
+        "portfolio differs (constraints, covariance, lookback, method, rebalance); follows from allocator",
+        "warmup_history differs; follows from allocator",
+        "dataset differs; follows from warmup_history",
+        "allocator differs (constraints, covariance, lookback, method, rebalance)"
+      ],
+      "verdict": "comparable",
+      "blocking": [],
+      "reference": "<id-2>",
+      "comparable": true,
+      "dimensions": [
+        {
+          "key": "strategy",
+          "class": "strategy",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "strategy": "BUY_AND_HOLD",
+              "parameters": {}
+            },
+            {
+              "strategy": "BUY_AND_HOLD",
+              "parameters": {}
+            },
+            {
+              "strategy": "BUY_AND_HOLD",
+              "parameters": {}
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "strategy_implementation",
+          "class": "strategy",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "code": "BUY_AND_HOLD",
+              "version": "1.0.0",
+              "implementation_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038"
+            },
+            {
+              "code": "BUY_AND_HOLD",
+              "version": "1.0.0",
+              "implementation_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038"
+            },
+            {
+              "code": "BUY_AND_HOLD",
+              "version": "1.0.0",
+              "implementation_hash": "bbe75a55884033b85d59adc755f8a6efd37de234746be847898c471067d4a038"
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "portfolio",
+          "class": "strategy",
+          "effect": "info",
+          "reason": "portfolio differs (constraints, covariance, lookback, method, rebalance); follows from allocator",
+          "status": "different",
+          "values": [
+            {
+              "method": "equal_weight",
+              "weights": null,
+              "lookback": 63,
+              "rebalance": "M",
+              "covariance": null,
+              "target_vol": 0.1,
+              "constraints": null,
+              "expected_returns": null
+            },
+            {
+              "method": "inverse_vol",
+              "weights": null,
+              "lookback": 63,
+              "rebalance": "M",
+              "covariance": null,
+              "target_vol": 0.1,
+              "constraints": null,
+              "expected_returns": null
+            },
+            {
+              "method": "min_variance",
+              "weights": null,
+              "lookback": 126,
+              "rebalance": "Q",
+              "covariance": {
+                "method": "sample",
+                "halflife": null
+              },
+              "target_vol": 0.1,
+              "constraints": {
+                "groups": null,
+                "invested": 1.0,
+                "long_only": true,
+                "max_gross": null,
+                "max_weight": 0.6,
+                "min_weight": 0.0,
+                "asset_bounds": null,
+                "max_turnover": null
+              },
+              "expected_returns": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [
+            "allocator"
+          ],
+          "unattributed": [],
+          "differing_fields": [
+            "constraints",
+            "covariance",
+            "lookback",
+            "method",
+            "rebalance"
+          ]
+        },
+        {
+          "key": "warmup",
+          "class": "strategy",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "warmup_history",
+          "class": "data",
+          "effect": "blocking",
+          "reason": "warmup_history differs; follows from allocator",
+          "status": "different",
+          "values": [
+            0,
+            80,
+            152
+          ],
+          "missing": [],
+          "explained_by": [
+            "allocator"
+          ],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "window_requested",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "end_date": "2021-12-30",
+              "start_date": "2021-01-04"
+            },
+            {
+              "end_date": "2021-12-30",
+              "start_date": "2021-01-04"
+            },
+            {
+              "end_date": "2021-12-30",
+              "start_date": "2021-01-04"
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "window_actual",
+          "class": "data",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "bars": 259,
+              "last_bar": "2021-12-30T00:00:00+00:00",
+              "first_bar": "2021-01-04T00:00:00+00:00"
+            },
+            {
+              "bars": 259,
+              "last_bar": "2021-12-30T00:00:00+00:00",
+              "first_bar": "2021-01-04T00:00:00+00:00"
+            },
+            {
+              "bars": 259,
+              "last_bar": "2021-12-30T00:00:00+00:00",
+              "first_bar": "2021-01-04T00:00:00+00:00"
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "assets",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "assets": [
+                "PFXA",
+                "PFXB",
+                "PFXC"
+              ],
+              "universe": null
+            },
+            {
+              "assets": [
+                "PFXA",
+                "PFXB",
+                "PFXC"
+              ],
+              "universe": null
+            },
+            {
+              "assets": [
+                "PFXA",
+                "PFXB",
+                "PFXC"
+              ],
+              "universe": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "costs",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "slippage": 0.0005,
+              "fixed_fee": 1.0,
+              "commission": 0.001
+            },
+            {
+              "slippage": 0.0005,
+              "fixed_fee": 1.0,
+              "commission": 0.001
+            },
+            {
+              "slippage": 0.0005,
+              "fixed_fee": 1.0,
+              "commission": 0.001
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "financing",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "short_rebate": 0.0,
+              "financing_spread": 0.0,
+              "interest_on_cash": true,
+              "short_borrow_rate": 0.0,
+              "maintenance_margin": null
+            },
+            {
+              "short_rebate": 0.0,
+              "financing_spread": 0.0,
+              "interest_on_cash": true,
+              "short_borrow_rate": 0.0,
+              "maintenance_margin": null
+            },
+            {
+              "short_rebate": 0.0,
+              "financing_spread": 0.0,
+              "interest_on_cash": true,
+              "short_borrow_rate": 0.0,
+              "maintenance_margin": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "tax_model",
+          "class": "execution",
+          "effect": "caveat",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "currency",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "BRL",
+            "BRL",
+            "BRL"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "price_basis",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "total_return",
+            "total_return",
+            "total_return"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "frequency",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "1d",
+            "1d",
+            "1d"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "annualization",
+          "class": "data",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            252.0,
+            252.0,
+            252.0
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "execution_timing",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "next_open",
+            "next_open",
+            "next_open"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "trading_rules",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "max_leverage": 1.0,
+              "delisting_value": "last_price",
+              "fractional_shares": true,
+              "rebalance_threshold": null,
+              "full_rebalance_on_change": true
+            },
+            {
+              "max_leverage": 1.0,
+              "delisting_value": "last_price",
+              "fractional_shares": true,
+              "rebalance_threshold": null,
+              "full_rebalance_on_change": true
+            },
+            {
+              "max_leverage": 1.0,
+              "delisting_value": "last_price",
+              "fractional_shares": true,
+              "rebalance_threshold": null,
+              "full_rebalance_on_change": true
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "execution_rules",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "version": "rules_v12",
+              "closures": "evidenced_v3",
+              "late_entry": "renormalize_v1",
+              "country_pit": "listing_country_known_only_v1",
+              "calendar_pin": "xc_4.13.2",
+              "whole_shares": "base_price_v1",
+              "attribute_pit": "available_at_v2",
+              "roll_deadline": "exchange_calendar_v1",
+              "slippage_side": "sized_side_v1",
+              "asset_class_pit": "known_only_v1",
+              "br_event_values": "br_values_v3",
+              "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+              "event_knowledge": "knowledge_v2",
+              "execution_delay": "decision_bar_v1",
+              "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+              "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+              "calendar_library": "exchange_calendars 4.13.2",
+              "history_backfill": "source_backfill_v1",
+              "nonfinite_inputs": "excluded_v1",
+              "br_disputes_table": "br_event_disputes_v1",
+              "corporate_actions": "ledger_v1",
+              "participation_cap": "adv_participation_v1",
+              "universe_delisted": "excluded_after_v1",
+              "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+              "br_jcp_withholding": "0.15",
+              "futures_settlement": "last_trade_date_v1",
+              "maturity_redemption": "next_bar_v1",
+              "secondary_complement": "no_alias_v1",
+              "br_reconciliation_rule": "br_reconcile_v4",
+              "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+              "event_knowledge_revision": "3",
+              "calendar_sessions_through": "2027-12-31"
+            },
+            {
+              "version": "rules_v12",
+              "closures": "evidenced_v3",
+              "late_entry": "renormalize_v1",
+              "country_pit": "listing_country_known_only_v1",
+              "calendar_pin": "xc_4.13.2",
+              "whole_shares": "base_price_v1",
+              "attribute_pit": "available_at_v2",
+              "roll_deadline": "exchange_calendar_v1",
+              "slippage_side": "sized_side_v1",
+              "asset_class_pit": "known_only_v1",
+              "br_event_values": "br_values_v3",
+              "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+              "event_knowledge": "knowledge_v2",
+              "execution_delay": "decision_bar_v1",
+              "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+              "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+              "calendar_library": "exchange_calendars 4.13.2",
+              "history_backfill": "source_backfill_v1",
+              "nonfinite_inputs": "excluded_v1",
+              "br_disputes_table": "br_event_disputes_v1",
+              "corporate_actions": "ledger_v1",
+              "participation_cap": "adv_participation_v1",
+              "universe_delisted": "excluded_after_v1",
+              "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+              "br_jcp_withholding": "0.15",
+              "futures_settlement": "last_trade_date_v1",
+              "maturity_redemption": "next_bar_v1",
+              "secondary_complement": "no_alias_v1",
+              "br_reconciliation_rule": "br_reconcile_v4",
+              "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+              "event_knowledge_revision": "3",
+              "calendar_sessions_through": "2027-12-31"
+            },
+            {
+              "version": "rules_v12",
+              "closures": "evidenced_v3",
+              "late_entry": "renormalize_v1",
+              "country_pit": "listing_country_known_only_v1",
+              "calendar_pin": "xc_4.13.2",
+              "whole_shares": "base_price_v1",
+              "attribute_pit": "available_at_v2",
+              "roll_deadline": "exchange_calendar_v1",
+              "slippage_side": "sized_side_v1",
+              "asset_class_pit": "known_only_v1",
+              "br_event_values": "br_values_v3",
+              "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+              "event_knowledge": "knowledge_v2",
+              "execution_delay": "decision_bar_v1",
+              "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+              "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+              "calendar_library": "exchange_calendars 4.13.2",
+              "history_backfill": "source_backfill_v1",
+              "nonfinite_inputs": "excluded_v1",
+              "br_disputes_table": "br_event_disputes_v1",
+              "corporate_actions": "ledger_v1",
+              "participation_cap": "adv_participation_v1",
+              "universe_delisted": "excluded_after_v1",
+              "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+              "br_jcp_withholding": "0.15",
+              "futures_settlement": "last_trade_date_v1",
+              "maturity_redemption": "next_bar_v1",
+              "secondary_complement": "no_alias_v1",
+              "br_reconciliation_rule": "br_reconcile_v4",
+              "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+              "event_knowledge_revision": "3",
+              "calendar_sessions_through": "2027-12-31"
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "availability_rule",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "instant_v1",
+            "instant_v1",
+            "instant_v1"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "initial_capital",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            100000.0,
+            100000.0,
+            100000.0
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "benchmark",
+          "class": "execution",
+          "effect": "caveat",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "benchmark": null,
+              "extra_benchmarks": null
+            },
+            {
+              "benchmark": null,
+              "extra_benchmarks": null
+            },
+            {
+              "benchmark": null,
+              "extra_benchmarks": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "risk_free",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "period_data",
+          "class": "data",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "digest": "ec04dd09ef92afb3",
+              "inputs": 3
+            },
+            {
+              "digest": "ec04dd09ef92afb3",
+              "inputs": 3
+            },
+            {
+              "digest": "ec04dd09ef92afb3",
+              "inputs": 3
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "dataset",
+          "class": "data",
+          "effect": "blocking",
+          "reason": "dataset differs; follows from warmup_history",
+          "status": "different",
+          "values": [
+            "d4c7f6d90ed5969ba641606227febfa89d6f6da4a22084f8921b9da9240e541e",
+            "2d7d7977b4a50ef657b5358b6bd7c8d1fdf668b82312aefbe5e3e2c712368968",
+            "30098dc4def497b12173f61090e3124566d275020c00e9c13acef7999c3cd63f"
+          ],
+          "missing": [],
+          "explained_by": [
+            "warmup_history"
+          ],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "data_evidence",
+          "class": "data",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "assets": 3,
+              "digest": "<digest>"
+            },
+            {
+              "assets": 3,
+              "digest": "<digest>"
+            },
+            {
+              "assets": 3,
+              "digest": "<digest>"
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "knowledge",
+          "class": "data",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "read": null,
+              "event_knowledge_bases": null
+            },
+            {
+              "read": null,
+              "event_knowledge_bases": null
+            },
+            {
+              "read": null,
+              "event_knowledge_bases": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "knowledge_instant",
+          "class": "data",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "engine_version",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            "0.18.0",
+            "0.18.0",
+            "0.18.0"
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "samples",
+          "class": "execution",
+          "effect": "caveat",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "risk_report",
+          "class": "execution",
+          "effect": "info",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "other_config",
+          "class": "execution",
+          "effect": "blocking",
+          "reason": null,
+          "status": "equal",
+          "values": [
+            {
+              "random_seed": null,
+              "continuous_futures": null
+            },
+            {
+              "random_seed": null,
+              "continuous_futures": null
+            },
+            {
+              "random_seed": null,
+              "continuous_futures": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": []
+        },
+        {
+          "key": "allocator",
+          "class": "allocation",
+          "effect": "info",
+          "reason": "allocator differs (constraints, covariance, lookback, method, rebalance)",
+          "status": "different",
+          "values": [
+            {
+              "method": "equal_weight",
+              "weights": null,
+              "lookback": 63,
+              "rebalance": "M",
+              "covariance": null,
+              "target_vol": 0.1,
+              "constraints": null,
+              "expected_returns": null
+            },
+            {
+              "method": "inverse_vol",
+              "weights": null,
+              "lookback": 63,
+              "rebalance": "M",
+              "covariance": null,
+              "target_vol": 0.1,
+              "constraints": null,
+              "expected_returns": null
+            },
+            {
+              "method": "min_variance",
+              "weights": null,
+              "lookback": 126,
+              "rebalance": "Q",
+              "covariance": {
+                "method": "sample",
+                "halflife": null
+              },
+              "target_vol": 0.1,
+              "constraints": {
+                "groups": null,
+                "invested": 1.0,
+                "long_only": true,
+                "max_gross": null,
+                "max_weight": 0.6,
+                "min_weight": 0.0,
+                "asset_bounds": null,
+                "max_turnover": null
+              },
+              "expected_returns": null
+            }
+          ],
+          "missing": [],
+          "explained_by": [],
+          "unattributed": [],
+          "differing_fields": [
+            "constraints",
+            "covariance",
+            "lookback",
+            "method",
+            "rebalance"
+          ]
+        }
+      ],
+      "differences": {
+        "data": [
+          "warmup_history",
+          "dataset"
+        ],
+        "strategy": [
+          "portfolio"
+        ],
+        "execution": [],
+        "allocation": [
+          "allocator"
+        ]
+      }
+    },
+    "engine_version": "0.18.0",
+    "knowledge_as_of": "<knowledge_as_of>"
+  }
+}

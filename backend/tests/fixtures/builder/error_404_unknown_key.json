@@ -1,0 +1,7 @@
+{
+  "status_code": 404,
+  "body": {
+    "error": "NotFoundError",
+    "detail": "Strategy '<key-1>' not found in the library."
+  }
+}

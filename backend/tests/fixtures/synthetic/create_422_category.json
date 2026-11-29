@@ -1,0 +1,28 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, the SYNTHETIC_* rate-index types need category 'synthetic', and category 'synthetic' is only for them",
+        "input": {
+          "symbol": "X1",
+          "name": "CDI + 3% a.a.",
+          "instrument_type": "SYNTHETIC_CDI",
+          "category": "bank",
+          "issue_date": "2019-01-02",
+          "maturity": "2030-01-02",
+          "indexer": "CDI",
+          "cdi_mode": "spread",
+          "spread_pct": 3.0
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

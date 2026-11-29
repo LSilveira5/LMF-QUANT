@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "path": "entry",
+      "code": "scale_dependent_constant",
+      "message": "close (price) compared with a constant: not invariant under a back-adjustment by dividends or splits (the past level depends on later events)"
+    },
+    {
+      "path": "entry",
+      "code": "additive_dependent",
+      "message": "close vs constant (price): the two sides do not move together under an additive futures adjustment (a price level vs a quantity that does not shift, or a level scaled by a different factor)"
+    }
+  ],
+  "warmup": 14,
+  "warmup_max": 14,
+  "definition_hash": "e35b52573c8c3d2fdf4bb1190fffc776e4727fc0f2f0e18418634e789946cdce",
+  "canonical": {
+    "entry": {
+      "kind": "compare",
+      "left": {
+        "field": "close",
+        "kind": "price",
+        "lag": 0
+      },
+      "op": ">",
+      "right": {
+        "kind": "constant",
+        "unit": "price",
+        "value": 20
+      }
+    },
+    "exit": {
+      "kind": "compare",
+      "left": {
+        "code": "RSI",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": 14
+        }
+      },
+      "op": ">",
+      "right": {
+        "kind": "constant",
+        "unit": "ratio",
+        "value": 70
+      }
+    },
+    "exits": [],
+    "grammar_version": 1,
+    "parameters": {},
+    "position": {
+      "cooldown_bars": 0,
+      "on_conflict": "exit",
+      "side": "long"
+    },
+    "rebalance": "D",
+    "sizing": {
+      "basis": "active",
+      "kind": "equal_weight",
+      "max_positions": null,
+      "selection": "held_then_symbol"
+    }
+  },
+  "free_parameters": [],
+  "indicator_calls": 1
+}

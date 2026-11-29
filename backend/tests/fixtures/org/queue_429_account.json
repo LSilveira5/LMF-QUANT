@@ -1,0 +1,7 @@
+{
+  "status_code": 429,
+  "body": {
+    "error": "QueueFullError",
+    "detail": "Your job queue is full (1 queued, limit 1 per account, LMF_ACCOUNT_JOB_QUEUE_MAX_PENDING); wait for some to finish or cancel queued ones."
+  }
+}

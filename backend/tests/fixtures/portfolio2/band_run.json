@@ -1,0 +1,90 @@
+{
+  "config": {
+    "portfolio": {
+      "method": "min_variance",
+      "weights": null,
+      "lookback": 63,
+      "rebalance": "S",
+      "covariance": {
+        "method": "sample",
+        "halflife": null
+      },
+      "drift_band": {
+        "groups": {
+          "Núcleo": 0.1
+        },
+        "relative": 0.25
+      },
+      "target_vol": 0.1,
+      "constraints": {
+        "groups": [
+          {
+            "max": 0.8,
+            "min": null,
+            "name": "Núcleo",
+            "assets": [
+              "P2XA",
+              "P2XB"
+            ]
+          }
+        ],
+        "invested": 1.0,
+        "long_only": true,
+        "max_gross": null,
+        "max_weight": 1.0,
+        "min_weight": 0.0,
+        "asset_bounds": null,
+        "max_turnover": null
+      },
+      "expected_returns": null
+    }
+  },
+  "config_hash": "7125636901669a881729dec37f5f79414c1b0fe9eb3f02cab47ff8930f9c96e2",
+  "data_snapshot": {
+    "portfolio": {
+      "method": "min_variance",
+      "weights": null,
+      "lookback": 63,
+      "rebalance": "S",
+      "covariance": {
+        "method": "sample",
+        "halflife": null
+      },
+      "drift_band": {
+        "groups": {
+          "Núcleo": 0.1
+        },
+        "relative": 0.25
+      },
+      "target_vol": 0.1,
+      "constraints": {
+        "groups": [
+          {
+            "max": 0.8,
+            "min": null,
+            "name": "Núcleo",
+            "assets": [
+              "P2XA",
+              "P2XB"
+            ]
+          }
+        ],
+        "invested": 1.0,
+        "long_only": true,
+        "max_gross": null,
+        "max_weight": 1.0,
+        "min_weight": 0.0,
+        "asset_bounds": null,
+        "max_turnover": null
+      },
+      "expected_returns": null
+    },
+    "drift_band": {
+      "decision_dates": [
+        "2021-11-03T00:00:00+00:00",
+        "2021-12-20T00:00:00+00:00"
+      ],
+      "band_rebalances": 2
+    }
+  }
+}
