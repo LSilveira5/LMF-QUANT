@@ -1,0 +1,2382 @@
+{
+  "backtest_id": "<id-1>",
+  "currency": "BRL",
+  "initial_capital": 1000000.0,
+  "status": "ok",
+  "reason": null,
+  "totals": {
+    "commission": 34574.06132330776,
+    "slippage": 17042.83847785439,
+    "roll": 1826.9431026870036,
+    "trading_costs": 53443.84290384915,
+    "orders": 248,
+    "rebalances": 121,
+    "turnover": 31.959679097704136,
+    "annual_turnover": 24.068603691621515
+  },
+  "effective": {
+    "slippage": 17042.838477852394,
+    "trading_costs": 53443.84290384715,
+    "orders_filled_better_than_reference": 0,
+    "note": "Slippage efetivo = quantidade com sinal x (preço executado - preço de referência) x multiplicador, o que a execução custou ao patrimônio. Difere do slippage registrado (|quantidade| x referência x taxa) só nas ordens executadas do lado favorável da referência: o motor escolhe o lado do slippage pelo preço de referência e a quantidade pelo preço com slippage; quando os sinais divergem (ordem muito pequena perto do alvo) o patrimônio ganha o slippage em vez de pagá-lo, mas o registro conta o valor positivo."
+  },
+  "recorded": {
+    "total_commission": 36401.00442599476,
+    "total_slippage": 17042.83847785439,
+    "number_of_orders": 248,
+    "annual_turnover": 24.068603691621515
+  },
+  "reconciliation": {
+    "tolerance": "abs(diff) <= 1e-9 x max(1, |recorded|)",
+    "commission": {
+      "detailed": 36401.00442599476,
+      "recorded": 36401.00442599476,
+      "difference": 0.0,
+      "status": "ok"
+    },
+    "slippage": {
+      "detailed": 17042.83847785439,
+      "recorded": 17042.83847785439,
+      "difference": 0.0,
+      "status": "ok"
+    },
+    "orders": {
+      "detailed": 248,
+      "recorded": 248,
+      "difference": 0,
+      "status": "ok"
+    },
+    "ok": true
+  },
+  "carry": {
+    "status": "ok",
+    "interest": 103793.6839920504,
+    "financing": 0.0,
+    "borrow_fee": 0.0,
+    "note": "Totais do período (+ recebido, - pago); o motor não grava estes valores por barra."
+  },
+  "tax": {
+    "status": "none",
+    "tax_on_gains": null,
+    "tax_on_income": null,
+    "note": "Nenhum modelo de imposto configurado: todos os resultados são antes de impostos."
+  },
+  "fx": {
+    "status": "not_modelled",
+    "note": "Conversões de moeda à taxa de fixing, sem spread: nenhum custo de câmbio é modelado ou registrado."
+  },
+  "cost_drag": {
+    "value": 0.04839078911531334,
+    "annualized": 0.03644275407086226,
+    "years": 1.3278576317590691,
+    "of_initial_capital": 0.05344384290384715,
+    "bars_excluded": 0,
+    "definition": "Cost drag = soma, em cada barra, dos custos de negociação que reduziram o patrimônio (comissão + slippage efetivo + rolagem) divididos pelo patrimônio do fechamento anterior: a perda de retorno aritmético atribuída aos custos.",
+    "limits": "Decomposição contábil dos custos registrados; NÃO é um backtest refeito sem custos (sem custos o caixa e o tamanho das ordens seguintes seriam outros, então não existe contrafactual exato barato).",
+    "cross_check": {
+      "risk_report": -0.04839078911531332,
+      "difference": 2.0816681711721685e-17
+    }
+  },
+  "rebalances": [
+    {
+      "date": "2023-03-02T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-01T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 504.0,
+      "slippage": 249.87506246876563,
+      "roll": 0.0,
+      "total": 753.8750624687657,
+      "slippage_effective": 249.87506246874386,
+      "total_effective": 753.8750624687439,
+      "turnover": 0.5,
+      "equity_before": 1000000.0,
+      "cost_fraction": 0.0007538750624687438
+    },
+    {
+      "date": "2023-03-06T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-05T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 283.76466280647657,
+      "slippage": 138.82080612397704,
+      "roll": 0.0,
+      "total": 422.58546893045366,
+      "slippage_effective": 138.82080612396172,
+      "total_effective": 422.5854689304383,
+      "turnover": 0.27424691187908884,
+      "equity_before": 1012826.9481806916,
+      "cost_fraction": 0.0004172336347186605
+    },
+    {
+      "date": "2023-03-10T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-09T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 3,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 287.5058156114942,
+      "slippage": 139.6873705089738,
+      "roll": 0.0,
+      "total": 427.19318612046794,
+      "slippage_effective": 139.68737050897462,
+      "total_effective": 427.19318612046885,
+      "turnover": 0.2702787096619971,
+      "equity_before": 1034139.2259902242,
+      "cost_fraction": 0.000413090593011223
+    },
+    {
+      "date": "2023-03-17T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-16T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 1,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 267.12414504705134,
+      "slippage": 129.62402217220225,
+      "roll": 0.0,
+      "total": 396.74816721925356,
+      "slippage_effective": 129.6240221722009,
+      "total_effective": 396.74816721925225,
+      "turnover": 0.2552801271577553,
+      "equity_before": 1015058.0381328334,
+      "cost_fraction": 0.0003908625441251199
+    },
+    {
+      "date": "2023-03-20T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-18T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 267.274084594382,
+      "slippage": 130.70239349393796,
+      "roll": 0.0,
+      "total": 397.97647808831994,
+      "slippage_effective": 130.7023934939143,
+      "total_effective": 397.97647808829623,
+      "turnover": 0.2615588737790227,
+      "equity_before": 998911.1851548904,
+      "cost_fraction": 0.0003984102731081005
+    },
+    {
+      "date": "2023-03-23T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-22T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 263.945056896328,
+      "slippage": 130.03754722177487,
+      "roll": 0.0,
+      "total": 393.98260411810287,
+      "slippage_effective": 130.03754722174835,
+      "total_effective": 393.9826041180764,
+      "turnover": 0.2581882130056765,
+      "equity_before": 1006804.5085025353,
+      "cost_fraction": 0.00039131986477103093
+    },
+    {
+      "date": "2023-03-27T00:00:00+00:00",
+      "signal_dates": [
+        "2023-03-25T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 261.5987548922312,
+      "slippage": 128.73500994114505,
+      "roll": 0.0,
+      "total": 390.3337648333763,
+      "slippage_effective": 128.73500994112604,
+      "total_effective": 390.3337648333573,
+      "turnover": 0.25480884678709836,
+      "equity_before": 1010949.0237105619,
+      "cost_fraction": 0.00038610627804029727
+    },
+    {
+      "date": "2023-04-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-07T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 252.23056940613816,
+      "slippage": 125.05275832390713,
+      "roll": 0.0,
+      "total": 377.2833277300453,
+      "slippage_effective": 125.05275832389879,
+      "total_effective": 377.28332773003694,
+      "turnover": 0.25,
+      "equity_before": 1000922.2776245526,
+      "cost_fraction": 0.0003769356883787499
+    },
+    {
+      "date": "2023-04-10T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-07T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 495.2256138784507,
+      "slippage": 245.73567477661365,
+      "roll": 0.0,
+      "total": 740.9612886550644,
+      "slippage_effective": 245.73567477656974,
+      "total_effective": 740.9612886550204,
+      "turnover": 0.49235705901114174,
+      "equity_before": 997701.9825104906,
+      "cost_fraction": 0.000742667952598991
+    },
+    {
+      "date": "2023-04-15T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-14T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 19.30689687935589,
+      "slippage": 8.657777328342116,
+      "roll": 0.0,
+      "total": 27.964674207698003,
+      "slippage_effective": 8.657777328341291,
+      "total_effective": 27.96467420769718,
+      "turnover": 0.01731286958739928,
+      "equity_before": 999655.0133983716,
+      "cost_fraction": 2.7974324975003152e-05
+    },
+    {
+      "date": "2023-04-16T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-15T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 18.877859260823186,
+      "slippage": 8.4431512060146,
+      "roll": 0.0,
+      "total": 27.321010466837784,
+      "slippage_effective": 8.443151206014424,
+      "total_effective": 27.32101046683761,
+      "turnover": 0.01665672866769493,
+      "equity_before": 1013275.7516520713,
+      "cost_fraction": 2.696305563642742e-05
+    },
+    {
+      "date": "2023-04-17T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-16T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 267.3665453966006,
+      "slippage": 131.61746396631716,
+      "roll": 0.0,
+      "total": 398.9840093629178,
+      "slippage_effective": 131.6174639662951,
+      "total_effective": 398.98400936289573,
+      "turnover": 0.2548194867336076,
+      "equity_before": 1033541.6210610622,
+      "cost_fraction": 0.0003860357446982036
+    },
+    {
+      "date": "2023-04-24T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-23T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 276.6594098790153,
+      "slippage": 136.26157415243145,
+      "roll": 0.0,
+      "total": 412.9209840314468,
+      "slippage_effective": 136.26157415243074,
+      "total_effective": 412.92098403144604,
+      "turnover": 0.2694484550280111,
+      "equity_before": 1011916.7684619694,
+      "cost_fraction": 0.0004080582483666637
+    },
+    {
+      "date": "2023-04-27T00:00:00+00:00",
+      "signal_dates": [
+        "2023-04-26T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 255.42993635722644,
+      "slippage": 124.77735685704174,
+      "roll": 0.0,
+      "total": 380.2072932142682,
+      "slippage_effective": 124.77735685703333,
+      "total_effective": 380.2072932142598,
+      "turnover": 0.24619208618861863,
+      "equity_before": 1013151.7231879141,
+      "cost_fraction": 0.00037527182208990916
+    },
+    {
+      "date": "2023-05-02T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-01T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 264.77543217687264,
+      "slippage": 130.45294255971618,
+      "roll": 0.0,
+      "total": 395.2283747365888,
+      "slippage_effective": 130.45294255970532,
+      "total_effective": 395.22837473657796,
+      "turnover": 0.2618679329812295,
+      "equity_before": 995828.0466343499,
+      "cost_fraction": 0.0003968841569308589
+    },
+    {
+      "date": "2023-05-04T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-03T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 252.56049998287864,
+      "slippage": 125.2176411708539,
+      "roll": 0.0,
+      "total": 377.7781411537325,
+      "slippage_effective": 125.21764117083393,
+      "total_effective": 377.77814115371257,
+      "turnover": 0.25,
+      "equity_before": 1002241.9999315145,
+      "cost_fraction": 0.00037693305726513857
+    },
+    {
+      "date": "2023-05-12T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-11T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 285.1530272801234,
+      "slippage": 139.51480393675547,
+      "roll": 0.0,
+      "total": 424.6678312168789,
+      "slippage_effective": 139.5148039367246,
+      "total_effective": 424.66783121684807,
+      "turnover": 0.26982541988173714,
+      "equity_before": 1034569.0461724268,
+      "cost_fraction": 0.0004104779983394851
+    },
+    {
+      "date": "2023-05-13T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-12T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 260.00453383126825,
+      "slippage": 128.93779801662583,
+      "roll": 0.0,
+      "total": 388.9423318478941,
+      "slippage_effective": 128.93779801661023,
+      "total_effective": 388.94233184787845,
+      "turnover": 0.24999999999999997,
+      "equity_before": 1032018.1353250731,
+      "cost_fraction": 0.0003768754816749091
+    },
+    {
+      "date": "2023-05-16T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-15T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 275.82323272946917,
+      "slippage": 134.97370416290144,
+      "roll": 0.0,
+      "total": 410.7969368923705,
+      "slippage_effective": 134.97370416286927,
+      "total_effective": 410.7969368923384,
+      "turnover": 0.25893414727062164,
+      "equity_before": 1042053.4934215026,
+      "cost_fraction": 0.0003942186648628932
+    },
+    {
+      "date": "2023-05-19T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-18T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 291.7770744442646,
+      "slippage": 142.96001723074767,
+      "roll": 0.0,
+      "total": 434.73709167501227,
+      "slippage_effective": 142.960017230747,
+      "total_effective": 434.7370916750116,
+      "turnover": 0.2743172144769173,
+      "equity_before": 1041775.941729357,
+      "cost_fraction": 0.00041730383114179455
+    },
+    {
+      "date": "2023-05-24T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-23T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 302.5718309629906,
+      "slippage": 148.2194779171432,
+      "roll": 0.0,
+      "total": 450.79130888013384,
+      "slippage_effective": 148.21947791713396,
+      "total_effective": 450.7913088801246,
+      "turnover": 0.27798758855861244,
+      "equity_before": 1066852.7774953514,
+      "cost_fraction": 0.00042254312721427844
+    },
+    {
+      "date": "2023-05-26T00:00:00+00:00",
+      "signal_dates": [
+        "2023-05-25T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 270.93317439626446,
+      "slippage": 132.53219928268064,
+      "roll": 0.0,
+      "total": 403.46537367894507,
+      "slippage_effective": 132.53219928265543,
+      "total_effective": 403.46537367891995,
+      "turnover": 0.24820335765038104,
+      "equity_before": 1067403.6681222059,
+      "cost_fraction": 0.00037798762148597714
+    },
+    {
+      "date": "2023-06-05T00:00:00+00:00",
+      "signal_dates": [
+        "2023-06-04T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 284.91765468095576,
+      "slippage": 139.3916977301903,
+      "roll": 0.0,
+      "total": 424.30935241114605,
+      "slippage_effective": 139.39169773015038,
+      "total_effective": 424.30935241110615,
+      "turnover": 0.25468420430904,
+      "equity_before": 1095150.975058156,
+      "cost_fraction": 0.00038744370600462093
+    },
+    {
+      "date": "2023-06-12T00:00:00+00:00",
+      "signal_dates": [
+        "2023-06-11T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 279.2062105407183,
+      "slippage": 136.67144099085462,
+      "roll": 0.0,
+      "total": 415.8776515315729,
+      "slippage_effective": 136.67144099083905,
+      "total_effective": 415.87765153155743,
+      "turnover": 0.25283151076194255,
+      "equity_before": 1080586.0777296857,
+      "cost_fraction": 0.0003848630480278975
+    },
+    {
+      "date": "2023-06-14T00:00:00+00:00",
+      "signal_dates": [
+        "2023-06-13T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 282.6633440716883,
+      "slippage": 139.2655688828547,
+      "roll": 0.0,
+      "total": 421.928912954543,
+      "slippage_effective": 139.26556888284262,
+      "total_effective": 421.9289129545309,
+      "turnover": 0.2564944178586458,
+      "equity_before": 1086430.4431968566,
+      "cost_fraction": 0.00038836256439297805
+    },
+    {
+      "date": "2023-06-25T00:00:00+00:00",
+      "signal_dates": [
+        "2023-06-24T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 9.004090243143137,
+      "slippage": 3.5037970200816084,
+      "roll": 0.0,
+      "total": 12.507887263224745,
+      "slippage_effective": 3.5037970200809374,
+      "total_effective": 12.507887263224074,
+      "turnover": 0.0063545347555879934,
+      "equity_before": 1102219.2044797526,
+      "cost_fraction": 1.1347912658741775e-05
+    },
+    {
+      "date": "2023-06-26T00:00:00+00:00",
+      "signal_dates": [
+        "2023-06-24T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 271.70613509578436,
+      "slippage": 133.92002756167298,
+      "roll": 0.0,
+      "total": 405.62616265745726,
+      "slippage_effective": 133.92002756165692,
+      "total_effective": 405.6261626574413,
+      "turnover": 0.24335159553434604,
+      "equity_before": 1100079.6378916733,
+      "cost_fraction": 0.0003687243620242192
+    },
+    {
+      "date": "2023-07-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-07T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 10.143198183852407,
+      "slippage": 4.073635909881143,
+      "roll": 0.0,
+      "total": 14.21683409373355,
+      "slippage_effective": 4.073635909880579,
+      "total_effective": 14.216834093732986,
+      "turnover": 0.007267650495834767,
+      "equity_before": 1120471.9033364956,
+      "cost_fraction": 1.2688255770982455e-05
+    },
+    {
+      "date": "2023-07-10T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-07T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 279.12814212726045,
+      "slippage": 138.63338775750898,
+      "roll": 0.0,
+      "total": 417.7615298847694,
+      "slippage_effective": 138.6333877574856,
+      "total_effective": 417.76152988474604,
+      "turnover": 0.2489035848812357,
+      "equity_before": 1113395.5433365577,
+      "cost_fraction": 0.000375213941159512
+    },
+    {
+      "date": "2023-07-12T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-11T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 277.95847112796946,
+      "slippage": 138.04825969383165,
+      "roll": 0.0,
+      "total": 416.0067308218011,
+      "slippage_effective": 138.0482596938361,
+      "total_effective": 416.00673082180555,
+      "turnover": 0.24817940963532586,
+      "equity_before": 1111931.3706703633,
+      "cost_fraction": 0.0003741298625031171
+    },
+    {
+      "date": "2023-07-13T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-12T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 281.0290000288289,
+      "slippage": 139.44477762560163,
+      "roll": 0.0,
+      "total": 420.4737776544305,
+      "slippage_effective": 139.44477762557162,
+      "total_effective": 420.47377765440046,
+      "turnover": 0.25,
+      "equity_before": 1116116.0001153154,
+      "cost_fraction": 0.00037672945967171667
+    },
+    {
+      "date": "2023-07-18T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-17T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 281.4032026992626,
+      "slippage": 139.63178545690286,
+      "roll": 0.0,
+      "total": 421.03498815616547,
+      "slippage_effective": 139.63178545687305,
+      "total_effective": 421.0349881561356,
+      "turnover": 0.25,
+      "equity_before": 1117612.8107970504,
+      "cost_fraction": 0.00037672705975503733
+    },
+    {
+      "date": "2023-07-21T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-20T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 249.93655309558568,
+      "slippage": 123.02979144351461,
+      "roll": 0.0,
+      "total": 372.96634453910025,
+      "slippage_effective": 123.02979144350797,
+      "total_effective": 372.96634453909365,
+      "turnover": 0.2278215432884406,
+      "equity_before": 1079514.0334213697,
+      "cost_fraction": 0.0003454946698164068
+    },
+    {
+      "date": "2023-07-24T00:00:00+00:00",
+      "signal_dates": [
+        "2023-07-23T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 274.980399356025,
+      "slippage": 135.4224884337956,
+      "roll": 0.0,
+      "total": 410.40288778982057,
+      "slippage_effective": 135.42248843379625,
+      "total_effective": 410.40288778982125,
+      "turnover": 0.25202572550972924,
+      "equity_before": 1075209.2819411962,
+      "cost_fraction": 0.00038169581930028987
+    },
+    {
+      "date": "2023-08-04T00:00:00+00:00",
+      "signal_dates": [
+        "2023-08-03T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 546.9835328012957,
+      "slippage": 270.4925152978236,
+      "roll": 0.0,
+      "total": 817.4760480991195,
+      "slippage_effective": 270.4925152977786,
+      "total_effective": 817.4760480990744,
+      "turnover": 0.5025314012771174,
+      "equity_before": 1076516.8732271406,
+      "cost_fraction": 0.0007593713284293226
+    },
+    {
+      "date": "2023-08-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-08-07T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 291.4071642868104,
+      "slippage": 142.63496413613976,
+      "roll": 0.0,
+      "total": 434.04212842295016,
+      "slippage_effective": 142.63496413611324,
+      "total_effective": 434.0421284229236,
+      "turnover": 0.2702991667718921,
+      "equity_before": 1055893.6148244515,
+      "cost_fraction": 0.0004110661550833278
+    },
+    {
+      "date": "2023-08-20T00:00:00+00:00",
+      "signal_dates": [
+        "2023-08-19T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 35.68583697131437,
+      "slippage": 16.85134415773605,
+      "roll": 0.0,
+      "total": 52.537181129050424,
+      "slippage_effective": 16.851344157732818,
+      "total_effective": 52.53718112904719,
+      "turnover": 0.030625884026274086,
+      "equity_before": 1099913.946726081,
+      "cost_fraction": 4.776481040669164e-05
+    },
+    {
+      "date": "2023-08-21T00:00:00+00:00",
+      "signal_dates": [
+        "2023-08-20T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 3,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 567.7502236946043,
+      "slippage": 279.86781085263794,
+      "roll": 0.0,
+      "total": 847.6180345472424,
+      "slippage_effective": 279.86781085263124,
+      "total_effective": 847.6180345472355,
+      "turnover": 0.5054223606240784,
+      "equity_before": 1107490.026763841,
+      "cost_fraction": 0.0007653504899037614
+    },
+    {
+      "date": "2023-08-25T00:00:00+00:00",
+      "signal_dates": [
+        "2023-08-24T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 551.8128324252376,
+      "slippage": 273.04293768145953,
+      "roll": 0.0,
+      "total": 824.8557701066972,
+      "slippage_effective": 273.0429376814323,
+      "total_effective": 824.8557701066698,
+      "turnover": 0.506083297087711,
+      "equity_before": 1078503.945034647,
+      "cost_fraction": 0.0007648147917346481
+    },
+    {
+      "date": "2023-09-06T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-05T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 258.42897166019435,
+      "slippage": 128.27862514266852,
+      "roll": 0.0,
+      "total": 386.7075968028629,
+      "slippage_effective": 128.27862514265237,
+      "total_effective": 386.70759680284675,
+      "turnover": 0.24006745356981346,
+      "equity_before": 1068153.836961589,
+      "cost_fraction": 0.0003620336167146613
+    },
+    {
+      "date": "2023-09-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-07T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 540.7324038697868,
+      "slippage": 268.23208589194746,
+      "roll": 0.0,
+      "total": 808.9644897617343,
+      "slippage_effective": 268.23208589190926,
+      "total_effective": 808.9644897616961,
+      "turnover": 0.5,
+      "equity_before": 1073464.8077395735,
+      "cost_fraction": 0.0007536013141084302
+    },
+    {
+      "date": "2023-09-12T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-11T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 284.69304623837763,
+      "slippage": 139.27968119154767,
+      "roll": 0.0,
+      "total": 423.97272742992527,
+      "slippage_effective": 139.27968119154772,
+      "total_effective": 423.9727274299253,
+      "turnover": 0.26072781435082504,
+      "equity_before": 1068904.16326422,
+      "cost_fraction": 0.0003966424137924556
+    },
+    {
+      "date": "2023-09-16T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-15T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 3.301016728823657,
+      "slippage": 0.6508337813024799,
+      "roll": 0.0,
+      "total": 3.951850510126137,
+      "slippage_effective": 0.650833781302451,
+      "total_effective": 3.951850510126108,
+      "turnover": 0.0012166412575686774,
+      "equity_before": 1069351.150743971,
+      "cost_fraction": 3.6955592252149524e-06
+    },
+    {
+      "date": "2023-09-18T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-15T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 257.9548130587206,
+      "slippage": 128.0414272429818,
+      "roll": 0.0,
+      "total": 385.9962403017024,
+      "slippage_effective": 128.04142724298046,
+      "total_effective": 385.99624030170105,
+      "turnover": 0.23986346464089436,
+      "equity_before": 1067085.449807527,
+      "cost_fraction": 0.00036172945697209556
+    },
+    {
+      "date": "2023-09-24T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-23T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 13.863488200407906,
+      "slippage": 5.928779710348778,
+      "roll": 0.0,
+      "total": 19.792267910756685,
+      "slippage_effective": 5.928779710348765,
+      "total_effective": 19.79226791075667,
+      "turnover": 0.011058439639441508,
+      "equity_before": 1072799.4714638651,
+      "cost_fraction": 1.844917753711191e-05
+    },
+    {
+      "date": "2023-09-25T00:00:00+00:00",
+      "signal_dates": [
+        "2023-09-23T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 290.38617627865284,
+      "slippage": 143.13062053211826,
+      "roll": 0.0,
+      "total": 433.51679681077115,
+      "slippage_effective": 143.1306205320992,
+      "total_effective": 433.516796810752,
+      "turnover": 0.26750081211223503,
+      "equity_before": 1070599.2778761887,
+      "cost_fraction": 0.00040492909510526193
+    },
+    {
+      "date": "2023-10-06T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-05T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 303.7844694106555,
+      "slippage": 148.96671806435992,
+      "roll": 0.0,
+      "total": 452.75118747501546,
+      "slippage_effective": 148.96671806433946,
+      "total_effective": 452.751187474995,
+      "turnover": 0.2672248301243204,
+      "equity_before": 1114359.280431081,
+      "cost_fraction": 0.00040628834472473886
+    },
+    {
+      "date": "2023-10-13T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-12T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 3,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 296.6813986156886,
+      "slippage": 145.26806527520668,
+      "roll": 0.0,
+      "total": 441.94946389089523,
+      "slippage_effective": 145.26806527517994,
+      "total_effective": 441.9494638908685,
+      "turnover": 0.26409347638408887,
+      "equity_before": 1100676.1794938513,
+      "cost_fraction": 0.00040152541876040245
+    },
+    {
+      "date": "2023-10-16T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-13T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 272.72973169258626,
+      "slippage": 135.43258213736178,
+      "roll": 0.0,
+      "total": 408.16231382994806,
+      "slippage_effective": 135.4325821373389,
+      "total_effective": 408.16231382992515,
+      "turnover": 0.25041886658746043,
+      "equity_before": 1081107.5674205727,
+      "cost_fraction": 0.0003775408905921956
+    },
+    {
+      "date": "2023-10-17T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-16T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 262.15751801563266,
+      "slippage": 129.1433306731529,
+      "roll": 0.0,
+      "total": 391.30084868878555,
+      "slippage_effective": 129.14333067314033,
+      "total_effective": 391.300848688773,
+      "turnover": 0.23999032942648738,
+      "equity_before": 1075699.6693681784,
+      "cost_fraction": 0.0003637640317567514
+    },
+    {
+      "date": "2023-10-23T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-21T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 287.28655342406455,
+      "slippage": 141.576973690359,
+      "roll": 0.0,
+      "total": 428.86352711442356,
+      "slippage_effective": 141.57697369035319,
+      "total_effective": 428.8635271144177,
+      "turnover": 0.25817151623174456,
+      "equity_before": 1097280.4341814988,
+      "cost_fraction": 0.0003908422257016936
+    },
+    {
+      "date": "2023-10-27T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-26T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 3,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 287.7199817974987,
+      "slippage": 140.789596100699,
+      "roll": 0.0,
+      "total": 428.5095778981976,
+      "slippage_effective": 140.78959610067358,
+      "total_effective": 428.5095778981722,
+      "turnover": 0.2585917228153279,
+      "equity_before": 1089439.2857217928,
+      "cost_fraction": 0.0003933303888653778
+    },
+    {
+      "date": "2023-10-30T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-29T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 276.54999979479084,
+      "slippage": 135.3426712330119,
+      "roll": 0.0,
+      "total": 411.8926710278028,
+      "slippage_effective": 135.34267123298295,
+      "total_effective": 411.8926710277739,
+      "turnover": 0.25319555769873087,
+      "equity_before": 1068541.653154553,
+      "cost_fraction": 0.0003854717968286802
+    },
+    {
+      "date": "2023-10-31T00:00:00+00:00",
+      "signal_dates": [
+        "2023-10-30T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 276.4198654006427,
+      "slippage": 136.27739726302636,
+      "roll": 0.0,
+      "total": 412.6972626636691,
+      "slippage_effective": 136.27739726298844,
+      "total_effective": 412.6972626636312,
+      "turnover": 0.2530755088850635,
+      "equity_before": 1076437.094212718,
+      "cost_fraction": 0.00038339189989125067
+    },
+    {
+      "date": "2023-11-02T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-01T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 274.0701921026452,
+      "slippage": 135.96711249507504,
+      "roll": 0.0,
+      "total": 410.0373045977202,
+      "slippage_effective": 135.96711249508095,
+      "total_effective": 410.0373045977261,
+      "turnover": 0.25,
+      "equity_before": 1088280.7684105807,
+      "cost_fraction": 0.0003767752922773597
+    },
+    {
+      "date": "2023-11-03T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-01T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 14.55260002593351,
+      "slippage": 6.279439732833171,
+      "roll": 0.0,
+      "total": 20.83203975876668,
+      "slippage_effective": 6.279439732832864,
+      "total_effective": 20.832039758766374,
+      "turnover": 0.011534810183469663,
+      "equity_before": 1088236.3754821403,
+      "cost_fraction": 1.914293643192803e-05
+    },
+    {
+      "date": "2023-11-07T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-06T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 286.683160347009,
+      "slippage": 140.2732905200883,
+      "roll": 0.0,
+      "total": 426.9564508670973,
+      "slippage_effective": 140.27329052007815,
+      "total_effective": 426.9564508670872,
+      "turnover": 0.25333236132271003,
+      "equity_before": 1107964.0946047865,
+      "cost_fraction": 0.0003853522446676249
+    },
+    {
+      "date": "2023-11-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-07T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 286.1851665773605,
+      "slippage": 142.16366512124088,
+      "roll": 0.0,
+      "total": 428.34883169860143,
+      "slippage_effective": 142.16366512123298,
+      "total_effective": 428.3488316985935,
+      "turnover": 0.25555786318199325,
+      "equity_before": 1112018.8713386627,
+      "cost_fraction": 0.00038519924682837585
+    },
+    {
+      "date": "2023-11-09T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-08T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 305.78424221666864,
+      "slippage": 149.8232193657955,
+      "roll": 0.0,
+      "total": 455.6074615824641,
+      "slippage_effective": 149.82321936579976,
+      "total_effective": 455.60746158246843,
+      "turnover": 0.2644766059520608,
+      "equity_before": 1133500.0354284937,
+      "cost_fraction": 0.00040194746126341006
+    },
+    {
+      "date": "2023-11-13T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-12T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 3,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 348.4298934820669,
+      "slippage": 170.14088600626548,
+      "roll": 0.0,
+      "total": 518.5707794883324,
+      "slippage_effective": 170.1408860062613,
+      "total_effective": 518.5707794883282,
+      "turnover": 0.293362696992523,
+      "equity_before": 1160440.2910528996,
+      "cost_fraction": 0.00044687415930535693
+    },
+    {
+      "date": "2023-11-24T00:00:00+00:00",
+      "signal_dates": [
+        "2023-11-23T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 0,
+      "sells": 4,
+      "rolls": 0,
+      "commission": 320.74988493592156,
+      "slippage": 156.45316905248703,
+      "roll": 0.0,
+      "total": 477.20305398840856,
+      "slippage_effective": 156.45316905247265,
+      "total_effective": 477.20305398839423,
+      "turnover": 0.26627565682385423,
+      "equity_before": 1174534.2727398127,
+      "cost_fraction": 0.000406291297805412
+    },
+    {
+      "date": "2023-12-03T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-02T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 3.0603595501041756,
+      "slippage": 0.5304449975508632,
+      "roll": 0.0,
+      "total": 3.590804547655039,
+      "slippage_effective": 0.5304449975508612,
+      "total_effective": 3.5908045476550368,
+      "turnover": 0.0008834409880111801,
+      "equity_before": 1200260.758210096,
+      "cost_fraction": 2.9916870339157544e-06
+    },
+    {
+      "date": "2023-12-04T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-02T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 590.8006472912459,
+      "slippage": 292.39625954848793,
+      "roll": 0.0,
+      "total": 883.1969068397339,
+      "slippage_effective": 292.39625954848174,
+      "total_effective": 883.1969068397277,
+      "turnover": 0.4955157103371393,
+      "equity_before": 1180185.8853140273,
+      "cost_fraction": 0.0007483540667873045
+    },
+    {
+      "date": "2023-12-08T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-07T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 347.5217438173928,
+      "slippage": 170.84629505622445,
+      "roll": 0.0,
+      "total": 518.3680388736173,
+      "slippage_effective": 170.84629505619492,
+      "total_effective": 518.3680388735877,
+      "turnover": 0.28100335321554626,
+      "equity_before": 1215365.368097317,
+      "cost_fraction": 0.0004265121028461631
+    },
+    {
+      "date": "2023-12-09T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-08T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 310.0794140767133,
+      "slippage": 153.96272567551893,
+      "roll": 0.0,
+      "total": 464.04213975223223,
+      "slippage_effective": 153.96272567549718,
+      "total_effective": 464.04213975221046,
+      "turnover": 0.25,
+      "equity_before": 1232317.6563068533,
+      "cost_fraction": 0.0003765604893975987
+    },
+    {
+      "date": "2023-12-11T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-08T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 16.721526022058548,
+      "slippage": 6.357584218919813,
+      "roll": 0.0,
+      "total": 23.079110240978363,
+      "slippage_effective": 6.357584218919714,
+      "total_effective": 23.07911024097826,
+      "turnover": 0.010352306235683546,
+      "equity_before": 1228859.1288198659,
+      "cost_fraction": 1.878092427334797e-05
+    },
+    {
+      "date": "2023-12-13T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-12T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 319.45581526215216,
+      "slippage": 156.80389201262014,
+      "roll": 0.0,
+      "total": 476.25970727477227,
+      "slippage_effective": 156.8038920126153,
+      "total_effective": 476.2597072747675,
+      "turnover": 0.25500851704083877,
+      "equity_before": 1229197.435832911,
+      "cost_fraction": 0.00038745582555828496
+    },
+    {
+      "date": "2023-12-15T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-14T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 309.01076706706414,
+      "slippage": 153.58217462084247,
+      "roll": 0.0,
+      "total": 462.5929416879066,
+      "slippage_effective": 153.58217462083724,
+      "total_effective": 462.5929416879014,
+      "turnover": 0.25097148531275604,
+      "equity_before": 1223289.4373815933,
+      "cost_fraction": 0.0003781549382769664
+    },
+    {
+      "date": "2023-12-19T00:00:00+00:00",
+      "signal_dates": [
+        "2023-12-18T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 312.13228897227555,
+      "slippage": 153.98914991118218,
+      "roll": 0.0,
+      "total": 466.1214388834577,
+      "slippage_effective": 153.98914991114788,
+      "total_effective": 466.1214388834234,
+      "turnover": 0.2544557497380196,
+      "equity_before": 1210946.4584294904,
+      "cost_fraction": 0.0003849232438302425
+    },
+    {
+      "date": "2024-01-02T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-01T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 606.3911744738623,
+      "slippage": 301.3462603671147,
+      "roll": 0.0,
+      "total": 907.7374348409771,
+      "slippage_effective": 301.3462603670849,
+      "total_effective": 907.7374348409472,
+      "turnover": 0.49664177624407607,
+      "equity_before": 1212928.9223905632,
+      "cost_fraction": 0.000748384689394566
+    },
+    {
+      "date": "2024-01-04T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-03T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 305.8243173733927,
+      "slippage": 151.83624056641318,
+      "roll": 0.0,
+      "total": 457.6605579398059,
+      "slippage_effective": 151.83624056638922,
+      "total_effective": 457.66055793978194,
+      "turnover": 0.24999999999999994,
+      "equity_before": 1215297.269493571,
+      "cost_fraction": 0.00037658321912505783
+    },
+    {
+      "date": "2024-01-05T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-05T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 0,
+      "rolls": 2,
+      "commission": 0.0,
+      "slippage": 0.0,
+      "roll": 941.9163381022588,
+      "total": 941.9163381022588,
+      "slippage_effective": 0.0,
+      "total_effective": 941.9163381022588,
+      "turnover": 0.5144680827760589,
+      "equity_before": 1215386.4927069035,
+      "cost_fraction": 0.0007749932583210028
+    },
+    {
+      "date": "2024-01-12T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-11T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 325.5000118615984,
+      "slippage": 160.67706372702975,
+      "roll": 0.0,
+      "total": 486.17707558862816,
+      "slippage_effective": 160.67706372701917,
+      "total_effective": 486.1770755886176,
+      "turnover": 0.2620513113271887,
+      "equity_before": 1226859.0080061993,
+      "cost_fraction": 0.00039627787090116954
+    },
+    {
+      "date": "2024-01-18T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-17T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 321.81053219222673,
+      "slippage": 157.8276061497842,
+      "roll": 0.0,
+      "total": 479.6381383420109,
+      "slippage_effective": 157.8276061497628,
+      "total_effective": 479.63813834198953,
+      "turnover": 0.2567200275710918,
+      "equity_before": 1230174.8920028117,
+      "cost_fraction": 0.0003898942674411967
+    },
+    {
+      "date": "2024-01-19T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-18T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 333.4486692514988,
+      "slippage": 163.80604909020528,
+      "roll": 0.0,
+      "total": 497.2547183417041,
+      "slippage_effective": 163.80604909018183,
+      "total_effective": 497.2547183416807,
+      "turnover": 0.26761585046731506,
+      "equity_before": 1223577.260762779,
+      "cost_fraction": 0.00040639421333450715
+    },
+    {
+      "date": "2024-01-20T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-19T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 311.76132586802834,
+      "slippage": 154.80326130336252,
+      "roll": 0.0,
+      "total": 466.5645871713908,
+      "slippage_effective": 154.80326130333907,
+      "total_effective": 466.5645871713674,
+      "turnover": 0.25,
+      "equity_before": 1239045.3034721133,
+      "cost_fraction": 0.00037655167721788483
+    },
+    {
+      "date": "2024-01-22T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-19T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 9.149742745549851,
+      "slippage": 2.5738933963703987,
+      "roll": 0.0,
+      "total": 11.723636141920249,
+      "slippage_effective": 2.5738933963701895,
+      "total_effective": 11.723636141920043,
+      "turnover": 0.004159088520521696,
+      "equity_before": 1238190.2236848504,
+      "cost_fraction": 9.468364325338103e-06
+    },
+    {
+      "date": "2024-01-24T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-23T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 289.7874035063673,
+      "slippage": 141.96205655934622,
+      "roll": 0.0,
+      "total": 431.7494600657136,
+      "slippage_effective": 141.96205655933534,
+      "total_effective": 431.74946006570264,
+      "turnover": 0.23289823225120398,
+      "equity_before": 1218503.8965872196,
+      "cost_fraction": 0.0003543275169451199
+    },
+    {
+      "date": "2024-01-26T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-25T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 620.2971894276013,
+      "slippage": 308.3027460868441,
+      "roll": 0.0,
+      "total": 928.5999355144454,
+      "slippage_effective": 308.30274608681816,
+      "total_effective": 928.5999355144195,
+      "turnover": 0.5145935829697997,
+      "equity_before": 1197638.699400125,
+      "cost_fraction": 0.000775358992640717
+    },
+    {
+      "date": "2024-01-29T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-27T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 302.72884495645553,
+      "slippage": 150.2892778393081,
+      "roll": 0.0,
+      "total": 453.01812279576365,
+      "slippage_effective": 150.28927783928233,
+      "total_effective": 453.0181227957379,
+      "turnover": 0.25,
+      "equity_before": 1202915.379825822,
+      "cost_fraction": 0.0003766001585758537
+    },
+    {
+      "date": "2024-01-31T00:00:00+00:00",
+      "signal_dates": [
+        "2024-01-30T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 312.0621691809803,
+      "slippage": 153.95410753672178,
+      "roll": 0.0,
+      "total": 466.0162767177021,
+      "slippage_effective": 153.95410753670419,
+      "total_effective": 466.0162767176845,
+      "turnover": 0.25656918535462686,
+      "equity_before": 1200698.2395613114,
+      "cost_fraction": 0.000388121062697609
+    },
+    {
+      "date": "2024-02-02T00:00:00+00:00",
+      "signal_dates": [
+        "2024-02-01T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 313.2218494440566,
+      "slippage": 154.68826885645652,
+      "roll": 0.0,
+      "total": 467.91011830051315,
+      "slippage_effective": 154.68826885645538,
+      "total_effective": 467.910118300512,
+      "turnover": 0.2574493946296252,
+      "equity_before": 1201097.5977974734,
+      "cost_fraction": 0.0003895687737270873
+    },
+    {
+      "date": "2024-02-10T00:00:00+00:00",
+      "signal_dates": [
+        "2024-02-09T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 305.93665256419604,
+      "slippage": 151.89238009205198,
+      "roll": 0.0,
+      "total": 457.82903265624805,
+      "slippage_effective": 151.89238009202538,
+      "total_effective": 457.82903265622144,
+      "turnover": 0.25,
+      "equity_before": 1215746.6102567841,
+      "cost_fraction": 0.0003765826108777067
+    },
+    {
+      "date": "2024-02-14T00:00:00+00:00",
+      "signal_dates": [
+        "2024-02-13T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 321.4623675848622,
+      "slippage": 158.81058908697457,
+      "roll": 0.0,
+      "total": 480.27295667183677,
+      "slippage_effective": 158.81058908694123,
+      "total_effective": 480.2729566718034,
+      "turnover": 0.2659284895854539,
+      "equity_before": 1193788.4808045295,
+      "cost_fraction": 0.0004023099270887027
+    },
+    {
+      "date": "2024-02-20T00:00:00+00:00",
+      "signal_dates": [
+        "2024-02-19T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 273.5539306268843,
+      "slippage": 135.84488775732083,
+      "roll": 0.0,
+      "total": 409.39881838420513,
+      "slippage_effective": 135.8448877573087,
+      "total_effective": 409.398818384193,
+      "turnover": 0.22711531039558558,
+      "equity_before": 1195665.4536142733,
+      "cost_fraction": 0.0003424024815191046
+    },
+    {
+      "date": "2024-02-26T00:00:00+00:00",
+      "signal_dates": [
+        "2024-02-23T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 300.6510698111778,
+      "slippage": 149.2509094508635,
+      "roll": 0.0,
+      "total": 449.9019792620413,
+      "slippage_effective": 149.25090945082977,
+      "total_effective": 449.90197926200756,
+      "turnover": 0.25,
+      "equity_before": 1194604.2792447112,
+      "cost_fraction": 0.00037661172580635507
+    },
+    {
+      "date": "2024-03-04T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-03T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 611.6073675331478,
+      "slippage": 302.6546549467529,
+      "roll": 0.0,
+      "total": 914.2620224799007,
+      "slippage_effective": 302.654654946709,
+      "total_effective": 914.2620224798568,
+      "turnover": 0.503822479270041,
+      "equity_before": 1202025.3014724096,
+      "cost_fraction": 0.0007606013129340456
+    },
+    {
+      "date": "2024-03-07T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-06T00:00:00+00:00"
+      ],
+      "orders": 4,
+      "buys": 2,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 611.2767715246155,
+      "slippage": 301.63942649225925,
+      "roll": 0.0,
+      "total": 912.9161980168747,
+      "slippage_effective": 301.6394264922279,
+      "total_effective": 912.9161980168433,
+      "turnover": 0.5103172283362809,
+      "equity_before": 1182160.3074060387,
+      "cost_fraction": 0.0007722439945729647
+    },
+    {
+      "date": "2024-03-10T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-09T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 252.17047522647496,
+      "slippage": 125.14781151899696,
+      "roll": 0.0,
+      "total": 377.31828674547194,
+      "slippage_effective": 125.14781151896723,
+      "total_effective": 377.3182867454422,
+      "turnover": 0.21731736719116046,
+      "equity_before": 1151175.713473538,
+      "cost_fraction": 0.00032776776154087585
+    },
+    {
+      "date": "2024-03-11T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-10T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 600.8046525466088,
+      "slippage": 297.4079897154559,
+      "roll": 0.0,
+      "total": 898.2126422620647,
+      "slippage_effective": 297.4079897154345,
+      "total_effective": 898.2126422620432,
+      "turnover": 0.5195269694499778,
+      "equity_before": 1144896.583860367,
+      "cost_fraction": 0.0007845360488660435
+    },
+    {
+      "date": "2024-03-19T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-18T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 3,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 301.54533743512076,
+      "slippage": 147.6988193079064,
+      "roll": 0.0,
+      "total": 449.24415674302713,
+      "slippage_effective": 147.69881930789293,
+      "total_effective": 449.2441567430137,
+      "turnover": 0.25812321808985816,
+      "equity_before": 1144977.73436342,
+      "cost_fraction": 0.0003923606051542851
+    },
+    {
+      "date": "2024-03-22T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-21T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 297.5048188789042,
+      "slippage": 145.82532210050238,
+      "roll": 0.0,
+      "total": 443.33014097940656,
+      "slippage_effective": 145.82532210049197,
+      "total_effective": 443.33014097939616,
+      "turnover": 0.2579499788263205,
+      "equity_before": 1130082.7400927076,
+      "cost_fraction": 0.00039229883375002
+    },
+    {
+      "date": "2024-03-24T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-23T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 286.532652070411,
+      "slippage": 142.19522842099502,
+      "roll": 0.0,
+      "total": 428.72788049140604,
+      "slippage_effective": 142.19522842098044,
+      "total_effective": 428.7278804913915,
+      "turnover": 0.25,
+      "equity_before": 1138130.608281644,
+      "cost_fraction": 0.0003766947987970267
+    },
+    {
+      "date": "2024-03-25T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-23T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 284.52964921481407,
+      "slippage": 140.33499210345875,
+      "roll": 0.0,
+      "total": 424.86464131827285,
+      "slippage_effective": 140.33499210343192,
+      "total_effective": 424.86464131824596,
+      "turnover": 0.24657571025188033,
+      "equity_before": 1137701.8804011527,
+      "cost_fraction": 0.0003734410996740544
+    },
+    {
+      "date": "2024-03-29T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-28T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 28.786010718128978,
+      "slippage": 13.386312202963008,
+      "roll": 0.0,
+      "total": 42.17232292109199,
+      "slippage_effective": 13.38631220296057,
+      "total_effective": 42.172322921089545,
+      "turnover": 0.02367269691607919,
+      "equity_before": 1131514.9605930676,
+      "cost_fraction": 3.727067196618021e-05
+    },
+    {
+      "date": "2024-03-31T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-30T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 275.76820064772016,
+      "slippage": 136.95257661216615,
+      "roll": 0.0,
+      "total": 412.7207772598863,
+      "slippage_effective": 136.95257661214896,
+      "total_effective": 412.7207772598691,
+      "turnover": 0.24343473725681142,
+      "equity_before": 1124606.1418050968,
+      "cost_fraction": 0.00036699139540302895
+    },
+    {
+      "date": "2024-04-01T00:00:00+00:00",
+      "signal_dates": [
+        "2024-03-30T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 287.2681253482135,
+      "slippage": 141.56433932880302,
+      "roll": 0.0,
+      "total": 428.8324646770165,
+      "slippage_effective": 141.56433932879804,
+      "total_effective": 428.83246467701156,
+      "turnover": 0.2540965379638957,
+      "equity_before": 1114805.135158759,
+      "cost_fraction": 0.0003846703348885648
+    },
+    {
+      "date": "2024-04-04T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-04T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 0,
+      "rolls": 2,
+      "commission": 0.0,
+      "slippage": 0.0,
+      "roll": 885.0267645847448,
+      "total": 885.0267645847448,
+      "slippage_effective": 0.0,
+      "total_effective": 885.0267645847448,
+      "turnover": 0.5255525385806684,
+      "equity_before": 1117587.9351207353,
+      "cost_fraction": 0.0007919079445763107
+    },
+    {
+      "date": "2024-04-06T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-05T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 280.92328695755884,
+      "slippage": 139.3919475050269,
+      "roll": 0.0,
+      "total": 420.31523446258575,
+      "slippage_effective": 139.3919475050198,
+      "total_effective": 420.31523446257864,
+      "turnover": 0.25,
+      "equity_before": 1115693.1478302353,
+      "cost_fraction": 0.00037673013881997427
+    },
+    {
+      "date": "2024-04-08T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-07T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 0,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 293.88724492863054,
+      "slippage": 145.01613052958004,
+      "roll": 0.0,
+      "total": 438.9033754582106,
+      "slippage_effective": 145.01613052954386,
+      "total_effective": 438.9033754581743,
+      "turnover": 0.25970441980981973,
+      "equity_before": 1116219.9131647954,
+      "cost_fraction": 0.00039320511153914157
+    },
+    {
+      "date": "2024-04-14T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-13T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 25.021909538592972,
+      "slippage": 11.505202168212382,
+      "roll": 0.0,
+      "total": 36.52711170680536,
+      "slippage_effective": 11.505202168211083,
+      "total_effective": 36.52711170680406,
+      "turnover": 0.021057758725680772,
+      "equity_before": 1093274.4476038108,
+      "cost_fraction": 3.3410743100108594e-05
+    },
+    {
+      "date": "2024-04-15T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-13T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 558.9263379140033,
+      "slippage": 276.3281510116169,
+      "roll": 0.0,
+      "total": 835.2544889256203,
+      "slippage_effective": 276.32815101160395,
+      "total_effective": 835.2544889256072,
+      "turnover": 0.5063072496453648,
+      "equity_before": 1092076.6753809908,
+      "cost_fraction": 0.00076483136006381
+    },
+    {
+      "date": "2024-04-17T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-16T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 297.5838970160166,
+      "slippage": 145.86488094848252,
+      "roll": 0.0,
+      "total": 443.4487779644991,
+      "slippage_effective": 145.86488094845907,
+      "total_effective": 443.4487779644756,
+      "turnover": 0.2649567565252751,
+      "equity_before": 1100496.1746963467,
+      "cost_fraction": 0.0004029534933066294
+    },
+    {
+      "date": "2024-04-29T00:00:00+00:00",
+      "signal_dates": [
+        "2024-04-28T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 802.7606072491978,
+      "slippage": 398.5795934213096,
+      "roll": 0.0,
+      "total": 1201.3402006705076,
+      "slippage_effective": 398.5795934212174,
+      "total_effective": 1201.3402006704152,
+      "turnover": 0.7403468233837893,
+      "equity_before": 1076199.1300341736,
+      "cost_fraction": 0.0011162805907790204
+    },
+    {
+      "date": "2024-05-02T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-01T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 270.4900715284044,
+      "slippage": 134.17794679080683,
+      "roll": 0.0,
+      "total": 404.6680183192112,
+      "slippage_effective": 134.17794679078668,
+      "total_effective": 404.6680183191911,
+      "turnover": 0.25,
+      "equity_before": 1073960.2861136177,
+      "cost_fraction": 0.00037679979748932727
+    },
+    {
+      "date": "2024-05-03T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-02T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 270.50972505601254,
+      "slippage": 134.18776864368442,
+      "roll": 0.0,
+      "total": 404.69749369969696,
+      "slippage_effective": 134.18776864364816,
+      "total_effective": 404.6974936996607,
+      "turnover": 0.25000000000000006,
+      "equity_before": 1074038.9002240498,
+      "cost_fraction": 0.00037679966118102316
+    },
+    {
+      "date": "2024-05-06T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-05T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 3,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 289.776092993651,
+      "slippage": 141.81713792786155,
+      "roll": 0.0,
+      "total": 431.5932309215126,
+      "slippage_effective": 141.8171379278316,
+      "total_effective": 431.5932309214826,
+      "turnover": 0.26691576530147204,
+      "equity_before": 1063167.2230867886,
+      "cost_fraction": 0.0004059504671978123
+    },
+    {
+      "date": "2024-05-07T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-06T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 0,
+      "sells": 3,
+      "rolls": 0,
+      "commission": 287.71160020655753,
+      "slippage": 140.92626323489617,
+      "roll": 0.0,
+      "total": 428.63786344145376,
+      "slippage_effective": 140.92626323487127,
+      "total_effective": 428.6378634414288,
+      "turnover": 0.26825036145634873,
+      "equity_before": 1050181.6239021146,
+      "cost_fraction": 0.0004081559357787633
+    },
+    {
+      "date": "2024-05-09T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-08T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 269.1100638917701,
+      "slippage": 133.48828780198406,
+      "roll": 0.0,
+      "total": 402.5983516937541,
+      "slippage_effective": 133.48828780197198,
+      "total_effective": 402.5983516937421,
+      "turnover": 0.25,
+      "equity_before": 1068440.2555670803,
+      "cost_fraction": 0.00037680941877284553
+    },
+    {
+      "date": "2024-05-10T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-09T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 1,
+      "sells": 2,
+      "rolls": 0,
+      "commission": 264.6587399201081,
+      "slippage": 129.39391459156948,
+      "roll": 0.0,
+      "total": 394.05265451167753,
+      "slippage_effective": 129.393914591573,
+      "total_effective": 394.05265451168106,
+      "turnover": 0.2464406331283055,
+      "equity_before": 1049578.2965524253,
+      "cost_fraction": 0.000375439027089294
+    },
+    {
+      "date": "2024-05-17T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-16T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 256.23161167554247,
+      "slippage": 126.17888664332415,
+      "roll": 0.0,
+      "total": 382.4104983188666,
+      "slippage_effective": 126.17888664330899,
+      "total_effective": 382.4104983188514,
+      "turnover": 0.2418184900325519,
+      "equity_before": 1043061.7263451973,
+      "cost_fraction": 0.0003666230757586959
+    },
+    {
+      "date": "2024-05-21T00:00:00+00:00",
+      "signal_dates": [
+        "2024-05-20T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 257.8785561374752,
+      "slippage": 128.0032797085919,
+      "roll": 0.0,
+      "total": 385.8818358460671,
+      "slippage_effective": 128.00327970856594,
+      "total_effective": 385.8818358460411,
+      "turnover": 0.2456545312409486,
+      "equity_before": 1041619.5249681693,
+      "cost_fraction": 0.00037046332811189694
+    },
+    {
+      "date": "2024-06-03T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-01T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 262.65225498487587,
+      "slippage": 130.26099699394095,
+      "roll": 0.0,
+      "total": 392.9132519788168,
+      "slippage_effective": 130.26099699393336,
+      "total_effective": 392.9132519788092,
+      "turnover": 0.25,
+      "equity_before": 1042609.0199395034,
+      "cost_fraction": 0.00037685579585874647
+    },
+    {
+      "date": "2024-06-06T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-05T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 270.26964888088327,
+      "slippage": 133.068290295294,
+      "roll": 0.0,
+      "total": 403.33793917617726,
+      "slippage_effective": 133.06829029528814,
+      "total_effective": 403.3379391761714,
+      "turnover": 0.2558593957813315,
+      "equity_before": 1040687.3981225566,
+      "cost_fraction": 0.000387568774161972
+    },
+    {
+      "date": "2024-06-07T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-06T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 267.2902777812789,
+      "slippage": 132.71149463795842,
+      "roll": 0.0,
+      "total": 400.00177241923734,
+      "slippage_effective": 132.71149463792779,
+      "total_effective": 400.0017724192067,
+      "turnover": 0.25588313821014197,
+      "equity_before": 1036763.4211341091,
+      "cost_fraction": 0.0003858177905058101
+    },
+    {
+      "date": "2024-06-10T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-07T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 1,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 262.4937458068244,
+      "slippage": 130.18178201240602,
+      "roll": 0.0,
+      "total": 392.6755278192304,
+      "slippage_effective": 130.18178201240468,
+      "total_effective": 392.67552781922905,
+      "turnover": 0.24999999999999997,
+      "equity_before": 1041974.9832272977,
+      "cost_fraction": 0.0003768569631134516
+    },
+    {
+      "date": "2024-06-17T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-16T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 250.22988108289587,
+      "slippage": 123.17602451271061,
+      "roll": 0.0,
+      "total": 373.40590559560644,
+      "slippage_effective": 123.17602451268132,
+      "total_effective": 373.40590559557717,
+      "turnover": 0.24139603183506975,
+      "equity_before": 1020024.5596875792,
+      "cost_fraction": 0.0003660754067627026
+    },
+    {
+      "date": "2024-06-19T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-18T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 2,
+      "sells": 0,
+      "rolls": 0,
+      "commission": 261.3221112575217,
+      "slippage": 128.5967572501358,
+      "roll": 0.0,
+      "total": 389.9188685076576,
+      "slippage_effective": 128.59675725012818,
+      "total_effective": 389.91886850764996,
+      "turnover": 0.25390947609195436,
+      "equity_before": 1013440.3615733171,
+      "cost_fraction": 0.00038474772003585864
+    },
+    {
+      "date": "2024-06-20T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-19T00:00:00+00:00"
+      ],
+      "orders": 1,
+      "buys": 0,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 259.2862835224194,
+      "slippage": 128.70749550896417,
+      "roll": 0.0,
+      "total": 387.9937790313836,
+      "slippage_effective": 128.70749550895482,
+      "total_effective": 387.99377903137423,
+      "turnover": 0.253716523636468,
+      "equity_before": 1014069.8754451887,
+      "cost_fraction": 0.0003826104969946379
+    },
+    {
+      "date": "2024-06-24T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-23T00:00:00+00:00"
+      ],
+      "orders": 2,
+      "buys": 1,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 285.9232001834696,
+      "slippage": 140.90229554037393,
+      "roll": 0.0,
+      "total": 426.8254957238435,
+      "slippage_effective": 140.9022955403414,
+      "total_effective": 426.825495723811,
+      "turnover": 0.27145465566827154,
+      "equity_before": 1038564.615845053,
+      "cost_fraction": 0.00041097635063997844
+    },
+    {
+      "date": "2024-06-27T00:00:00+00:00",
+      "signal_dates": [
+        "2024-06-26T00:00:00+00:00"
+      ],
+      "orders": 3,
+      "buys": 2,
+      "sells": 1,
+      "rolls": 0,
+      "commission": 280.1915787079888,
+      "slippage": 137.02939984265214,
+      "roll": 0.0,
+      "total": 417.220978550641,
+      "slippage_effective": 137.0293998426474,
+      "total_effective": 417.22097855063623,
+      "turnover": 0.26631998683339897,
+      "equity_before": 1029556.8949525144,
+      "cost_fraction": 0.00040524324648409004
+    }
+  ]
+}

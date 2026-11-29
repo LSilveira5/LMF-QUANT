@@ -1,0 +1,23 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "portfolio",
+          "drift_band"
+        ],
+        "msg": "Value error, drift_band needs 'relative' and/or 'groups'",
+        "input": {
+          "relative": null,
+          "groups": null
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

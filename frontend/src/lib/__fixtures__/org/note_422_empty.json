@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "A note has 1 to 10000 characters (after trimming)."
+  }
+}

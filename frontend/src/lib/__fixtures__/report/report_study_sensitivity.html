@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relatório de estudo - grade SMA</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c;background:#fff;margin:0}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+header.top{border-bottom:2px solid #1f4e79;margin-bottom:16px;padding-bottom:8px}
+header.top h1{margin:0 0 4px;font-size:24px}
+header.top .sub{color:#555;margin:0}
+nav.toc{margin:12px 0 20px;font-size:13px}
+nav.toc a{color:#1f4e79;margin-right:12px}
+h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:6px 0}
+code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#f2f2f2;padding:0 3px;border-radius:2px;word-break:break-all}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th,td{border:1px solid #d0d0d0;padding:4px 7px;text-align:left;vertical-align:top}
+thead th{background:#f0f3f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.kv th{width:30%;background:#f7f7f7;font-weight:600}
+caption{caption-side:top;text-align:left;font-weight:600;padding:2px 0 4px}
+.note{color:#555;font-size:12.5px}
+.warn{border-left:4px solid #b36b00;background:#fff7ea;padding:6px 10px;margin:8px 0}
+.st-ok{color:#1b5e20;font-weight:600}.st-attention{color:#8a4b00;font-weight:600}.st-not_available{color:#666}.st-info{color:#1f4e79}
+figure{margin:10px 0 16px;break-inside:avoid}
+figcaption{font-size:12.5px;color:#555}
+svg.chart{width:100%;height:auto;max-width:760px;display:block}
+svg.chart text{font:10.5px system-ui,Arial,sans-serif;fill:#444}
+svg.chart .grid{stroke:#e2e2e2;stroke-width:1}
+svg.chart .axis{stroke:#888;stroke-width:1}
+svg.chart path{fill:none;stroke-width:1.6;stroke-linejoin:round}
+svg.chart .s0{stroke:#1f4e79}svg.chart .s1{stroke:#7a7a7a}svg.chart .s2{stroke:#8c5a2b}
+.sw{display:inline-block;width:18px;height:3px;margin:0 5px 3px 10px;vertical-align:middle}
+.sw.s0{background:#1f4e79}.sw.s1{background:#7a7a7a}.sw.s2{background:#8c5a2b}
+.screen-only{background:#eef3f8;border:1px solid #c9d6e3;padding:6px 10px;font-size:12.5px;margin:10px 0}
+footer.stamp{margin-top:28px;border-top:1px solid #ccc;padding-top:8px;color:#555;font-size:12.5px}
+@page{size:A4;margin:14mm}
+@media print{
+ body{font-size:11px}main{max-width:none;padding:0}
+ .screen-only,nav.toc{display:none}
+ table,figure,section>p{break-inside:avoid}
+ tr{break-inside:avoid}
+ h2{break-after:avoid}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><h1>Relatório de estudo - grade SMA</h1><p class="sub">Sensibilidade de parâmetros · report_v1</p></header>
+<p class="screen-only">Para gerar PDF: use Imprimir no navegador e escolha Salvar como PDF (a folha de estilo de impressão já está neste arquivo; nenhuma biblioteca de PDF é usada).</p>
+<nav class="toc"><a href="#identificacao">Identificação</a><a href="#configuracao">Configuração</a><a href="#resultado">Resultado</a><a href="#avisos">Avisos</a><a href="#dados">Dados e licenças</a><a href="#metodologia">Metodologia</a><a href="#determinismo">Determinismo e reprodução</a></nav>
+<section id="identificacao"><h2>Identificação e reprodução</h2><table class="kv"><tbody><tr><th>Relatório</th><td>report_v1 - estudo</td></tr><tr><th>Estudo (id)</th><td><code><id-2></code></td></tr><tr><th>Tipo</th><td>Sensibilidade de parâmetros (sensitivity)</td></tr><tr><th>Nome</th><td>grade SMA</td></tr><tr><th>Criado em (gravado)</th><td><timestamp></td></tr><tr><th>Versão do motor</th><td>0.18.0</td></tr><tr><th>Versão do aplicativo</th><td>0.1.0</td></tr><tr><th>Semente aleatória</th><td>não usada / não gravada</td></tr><tr><th>Duração gravada (ms)</th><td><duration_ms></td></tr><tr><th>dataset_hash das células</th><td><ul><li><code>1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4</code></li></ul></td></tr><tr><th>config_hash das células</th><td>2 distintos (cada um na tabela de células, quando houver)</td></tr></tbody></table></section>
+<section id="configuracao"><h2>Configuração</h2><p>Configuração base do estudo, como gravada.</p><table class="kv"><tbody><tr><th>assets</th><td>[&quot;RBXA&quot;, &quot;RBXB&quot;, &quot;RBXC&quot;]</td></tr><tr><th>attributes_pit_override</th><td>não gravado</td></tr><tr><th>benchmark</th><td>RBXI</td></tr><tr><th>commission</th><td>0,001</td></tr><tr><th>continuous_futures</th><td>não gravado</td></tr><tr><th>currency</th><td>BRL</td></tr><tr><th>data_quality_override</th><td>não gravado</td></tr><tr><th>delisting_value</th><td>last_price</td></tr><tr><th>end_date</th><td>2020-04-30</td></tr><tr><th>event_knowledge_bases</th><td>não gravado</td></tr><tr><th>execution</th><td>next_open</td></tr><tr><th>extra_benchmarks</th><td>não gravado</td></tr><tr><th>financing_spread</th><td>0</td></tr><tr><th>fixed_fee</th><td>0</td></tr><tr><th>fractional_shares</th><td>sim</td></tr><tr><th>frequency</th><td>1d</td></tr><tr><th>full_rebalance_on_change</th><td>sim</td></tr><tr><th>initial_capital</th><td>100.000</td></tr><tr><th>interest_on_cash</th><td>sim</td></tr><tr><th>maintenance_margin</th><td>não gravado</td></tr><tr><th>max_leverage</th><td>1</td></tr><tr><th>name</th><td>não gravado</td></tr><tr><th>out_of_sample_start</th><td>não gravado</td></tr><tr><th>parameters</th><td>{&quot;fast_period&quot;: 10, &quot;slow_period&quot;: 40}</td></tr><tr><th>portfolio</th><td>não gravado</td></tr><tr><th>price_adjustment</th><td>total_return</td></tr><tr><th>random_seed</th><td>não gravado</td></tr><tr><th>rebalance_threshold</th><td>não gravado</td></tr><tr><th>risk</th><td>não gravado</td></tr><tr><th>risk_free</th><td>0</td></tr><tr><th>short_borrow_rate</th><td>0</td></tr><tr><th>short_rebate</th><td>0</td></tr><tr><th>slippage</th><td>0,0005</td></tr><tr><th>start_date</th><td>2020-01-02</td></tr><tr><th>strategy</th><td>SMA_CROSSOVER</td></tr><tr><th>tax_model</th><td>não gravado</td></tr><tr><th>universe</th><td>não gravado</td></tr></tbody></table><h3>Parâmetros do estudo</h3><table class="kv"><tbody><tr><th>grid</th><td>{&quot;fast_period&quot;: [5, 10]}</td></tr><tr><th>metric</th><td>sharpe</td></tr></tbody></table></section>
+<section id="resultado"><h2>Resultado - Sensibilidade de parâmetros</h2><table class="kv"><tbody><tr><th>Parâmetros da grade</th><td>fast_period</td></tr><tr><th>Valores</th><td>{&quot;fast_period&quot;: [5, 10]}</td></tr><tr><th>Métrica de referência</th><td>sharpe</td></tr></tbody></table><h3>Diagnósticos</h3><table class="kv"><tbody><tr><th>best</th><td>-0,300865</td></tr><tr><th>best_params.fast_period</th><td>5</td></tr><tr><th>cells</th><td>2</td></tr><tr><th>max</th><td>-0,300865</td></tr><tr><th>median</th><td>-0,665461</td></tr><tr><th>metric</th><td>sharpe</td></tr><tr><th>min</th><td>-1,030057</td></tr><tr><th>neighbours_mean</th><td>-1,030057</td></tr><tr><th>plateau_ratio</th><td>não gravado</td></tr><tr><th>share_positive_sharpe</th><td>0</td></tr><tr><th>std</th><td>0,515617</td></tr><tr><th>valid_cells</th><td>2</td></tr></tbody></table><h3>Sobreajuste (DSR e PBO da melhor célula)</h3><table class="kv"><tbody><tr><th>best_cell_params.fast_period</th><td>5</td></tr><tr><th>dsr</th><td>0,37183</td></tr><tr><th>dsr_cumulative</th><td>0,37183</td></tr><tr><th>expected_max_sharpe_per_period</th><td>0,016882</td></tr><tr><th>expected_max_sharpe_per_period_cumulative</th><td>0,016882</td></tr><tr><th>pbo</th><td>0,666667</td></tr><tr><th>pbo_detail.blocks</th><td>4</td></tr><tr><th>pbo_detail.configurations</th><td>2</td></tr><tr><th>pbo_detail.is_oos_sharpe_slope</th><td>-0,920154</td></tr><tr><th>pbo_detail.logit_histogram.counts</th><td>(lista de 16 itens não exibida)</td></tr><tr><th>pbo_detail.logit_histogram.edges</th><td>(lista de 17 itens não exibida)</td></tr><tr><th>pbo_detail.median_logit</th><td>-0,693147</td></tr><tr><th>pbo_detail.observations</th><td>85</td></tr><tr><th>pbo_detail.pbo</th><td>0,666667</td></tr><tr><th>pbo_detail.splits</th><td>6</td></tr><tr><th>sharpe_best_per_period</th><td>-0,018953</td></tr><tr><th>sharpe_variance_across_cells</th><td>0,001055</td></tr><tr><th>trials_before</th><td>0</td></tr><tr><th>trials_in_study</th><td>2</td></tr></tbody></table><table><caption>Células do estudo (2)</caption><thead><tr><th>#</th><th>Parâmetros</th><th>Válida</th><th class="n">Retorno total</th><th class="n">CAGR</th><th class="n">Volatilidade</th><th class="n">Sharpe</th><th class="n">Drawdown máx.</th><th class="n">Trades</th><th class="n">Giro anual</th><th>config_hash</th></tr></thead><tbody><tr><td>0</td><td>{&quot;fast_period&quot;: 5}</td><td>sim</td><td class="n">-1,25%</td><td class="n">-3,78%</td><td class="n">10,54%</td><td class="n">-0,30</td><td class="n">-5,10%</td><td class="n">7</td><td class="n">14,55</td><td><code>1939b121a972b8b3</code></td></tr><tr><td>1</td><td>{&quot;fast_period&quot;: 10}</td><td>sim</td><td class="n">-3,83%</td><td class="n">-11,30%</td><td class="n">10,69%</td><td class="n">-1,03</td><td class="n">-6,11%</td><td class="n">6</td><td class="n">12,37</td><td><code>a1649a813e667aa4</code></td></tr></tbody></table></section>
+<section id="avisos"><h2>Avisos do estudo</h2><p>4 aviso(s) gravado(s). O texto é o gravado pelo motor; as linhas e o contexto completos estão no JSON do backtest.</p><table><thead><tr><th>Nível</th><th>Código</th><th>Mensagem</th><th>Anexos</th></tr></thead><tbody><tr><td>warning</td><td><code>mostly_negative</code></td><td>Only 0% of combinations have a positive Sharpe ratio.</td><td></td></tr><tr><td>info</td><td><code>selection_bias</code></td><td>Choosing the best of 2 combinations overstates expected performance (selection bias). Confirm with out-of-sample or walk-forward testing.</td><td></td></tr><tr><td>warning</td><td><code>deflated_sharpe</code></td><td>Deflated Sharpe of the best cell is 0.37 after 2 combinations tried for this strategy and assets: its Sharpe is not significant at 5% once the number of trials is accounted for.</td><td></td></tr><tr><td>warning</td><td><code>pbo</code></td><td>Probability of backtest overfitting (CSCV) is 67%: picking the best in-sample combination is no better than chance out-of-sample.</td><td></td></tr></tbody></table></section>
+<section id="dados"><h2>Dados, camadas e licenças</h2><table class="kv"><tbody><tr><th>Camada de dados</th><td>standard (gravada)</td></tr><tr><th>Fontes</th><td>csv</td></tr><tr><th>Fontes exploratórias</th><td>-</td></tr><tr><th>Símbolos exploratórios</th><td>-</td></tr><tr><th>Fontes com termos não revisados</th><td>-</td></tr></tbody></table><table><caption>Licenças das fontes</caption><thead><tr><th>Fonte</th><th>Situação (como gravada)</th><th>Confiança</th><th>Revisada em</th><th>Termos (resumo)</th></tr></thead><tbody><tr><td>csv</td><td>user_supplied</td><td>-</td><td>2026-09-24</td><td>rights are those of the uploaded file&#x27;s source</td></tr></tbody></table><p class="note">A situação de cada licença é exibida exatamente como registrada em data/licensing; &#x27;permitted&#x27; significa que os termos revisados permitem o uso; as demais situações são pressupostos ou riscos aceitos, nunca uma aprovação.</p></section>
+<section id="metodologia"><h2>Metodologia</h2><p>O mesmo backtest é executado sobre uma grade de parâmetros (1 ou 2 dimensões) para mostrar a ESTABILIDADE do resultado, não para escolher o melhor parâmetro. Diagnósticos: dispersão da métrica na grade, razão de platô, correlação de postos dentro / fora da amostra, DSR e PBO (CSCV) da melhor célula. Os limiares estão em docs/BACKTEST_METHODOLOGY.md e docs/ROBUSTNESS.md.</p><p>Cada célula usa os mesmos dados e regras de execução do backtest comum (sinal com dados até o fechamento de T, ordem em T+1). Este relatório descreve resultados ex post; não é recomendação de investimento e não calcula nota geral nem ranking.</p><p class="note">Documentação: docs/BACKTEST_METHODOLOGY.md, docs/ROBUSTNESS.md.</p></section>
+<section id="determinismo"><h2>Determinismo e reprodução</h2><p>O corpo deste relatório é uma função pura do que está gravado (configuração, snapshot, métricas, série, avisos, hashes e versões) e do código do relatório (report_v1): sem relógio, sem aleatoriedade, sem configuração regional; números com precisão fixa; nenhuma iteração depende da ordem de inserção.</p><p>Os critérios que dependem de outros registros (DSR, PBO, ponto de equilíbrio de custo) estão indicados na seção de robustez. O único valor de relógio possível é o instante de geração, que fica FORA do corpo determinístico: aparece só quando solicitado (parâmetro stamp), depois da linha &lt;!-- fim-do-corpo-deterministico --&gt;, e o cabeçalho X-Report-Sha256 da resposta é o hash do corpo até essa linha.</p><p>Autossuficiente: um único arquivo, folha de estilo e gráficos embutidos, nenhum recurso externo.</p><p>Um estudo é reproduzido pelo fluxo de experimentos (reprodução do experimento ligado), que compara os resultados com os gravados.</p></section>
+</main>
+<!-- fim-do-corpo-deterministico -->
+</body>
+</html>

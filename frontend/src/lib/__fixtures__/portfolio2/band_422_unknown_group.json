@@ -1,0 +1,41 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "portfolio"
+        ],
+        "msg": "Value error, drift_band.groups: unknown group 'Bancos' (groups come from constraints.groups: min_variance, max_sharpe, max_diversification)",
+        "input": {
+          "method": "min_variance",
+          "rebalance": "S",
+          "lookback": 63,
+          "constraints": {
+            "groups": [
+              {
+                "name": "Núcleo",
+                "assets": [
+                  "P2XA",
+                  "P2XB"
+                ],
+                "min": null,
+                "max": 0.8
+              }
+            ]
+          },
+          "drift_band": {
+            "groups": {
+              "Bancos": 0.1
+            }
+          }
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

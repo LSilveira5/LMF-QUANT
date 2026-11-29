@@ -1,0 +1,27 @@
+{
+  "criteria": [
+    {
+      "key": "delay_break_even",
+      "label": "Atraso de execução de equilíbrio (interpolado)",
+      "value": null,
+      "unit": "bars",
+      "status": "attention",
+      "reason": "o resultado não é positivo em nenhum dos atrasos testados - não há atraso de equilíbrio dentro do estudo",
+      "threshold": "ok se o resultado fica positivo em todos os atrasos de execução testados no estudo",
+      "source": "convenção da plataforma (não é um limiar da literatura)",
+      "study_id": "<id-1>"
+    }
+  ],
+  "keys": [
+    "psr",
+    "dsr",
+    "pbo",
+    "max_drawdown",
+    "ulcer_index",
+    "recovery",
+    "worst_window",
+    "cost_break_even",
+    "regime_dispersion",
+    "delay_break_even"
+  ]
+}

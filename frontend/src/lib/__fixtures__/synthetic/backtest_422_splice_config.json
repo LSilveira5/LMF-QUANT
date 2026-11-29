@@ -1,0 +1,37 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, history_splices[FUND]: the proxy must be another listing",
+        "input": {
+          "strategy": "BUY_AND_HOLD",
+          "start_date": "2020-01-02",
+          "end_date": "2022-12-30",
+          "initial_capital": 100000.0,
+          "commission": 0.0,
+          "slippage": 0.0,
+          "risk_free": 0.0,
+          "fractional_shares": true,
+          "interest_on_cash": false,
+          "assets": [
+            "FUND"
+          ],
+          "history_splices": {
+            "FUND": {
+              "proxy": "FUND",
+              "cut_date": "2021-03-01"
+            }
+          }
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

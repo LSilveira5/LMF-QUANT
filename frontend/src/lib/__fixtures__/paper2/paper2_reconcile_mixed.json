@@ -1,0 +1,39 @@
+{
+  "account_id": "<id-1>",
+  "events": 1267,
+  "checks": [
+    {
+      "check": "event sequence",
+      "ok": true,
+      "detail": "1267 events, contiguous numbering"
+    },
+    {
+      "check": "book = event log",
+      "ok": true,
+      "detail": "cash rebuilt 5,510,009.50 vs saved 5,510,009.50",
+      "quantity_differences": {}
+    },
+    {
+      "check": "NAV identity",
+      "ok": true,
+      "detail": "344 daily NAVs = cash + positions x closes (futures: settled daily in cash)",
+      "failures": []
+    },
+    {
+      "check": "paper = backtest",
+      "ok": true,
+      "detail": "344 common bars, max relative difference 4.92e-16",
+      "first_divergence": null,
+      "cause": null,
+      "backtest_final_equity": 10718918.253584705,
+      "paper_final_equity": 10718918.253584702
+    },
+    {
+      "check": "fill prices vs stored data",
+      "ok": true,
+      "detail": "44 fills checked against today's stored data in the account currency (open, or the published quote of the fill's side)",
+      "revisions": []
+    }
+  ],
+  "status": "ok"
+}

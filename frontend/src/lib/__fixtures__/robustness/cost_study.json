@@ -1,0 +1,361 @@
+{
+  "id": "<id-1>",
+  "kind": "cost_sensitivity",
+  "name": "custos da SMA",
+  "created_at": "<created_at>",
+  "strategy": "SMA_CROSSOVER",
+  "assets": [
+    "RBXA",
+    "RBXB",
+    "RBXC"
+  ],
+  "study_params": {
+    "metric": "excess_return",
+    "slippages": [
+      0.0005,
+      0.005
+    ],
+    "commissions": [
+      0.0,
+      0.01,
+      0.03
+    ]
+  },
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "data_tier_level": "standard",
+  "base_config": {
+    "risk": null,
+    "assets": [
+      "RBXA",
+      "RBXB",
+      "RBXC"
+    ],
+    "currency": "BRL",
+    "end_date": "2022-06-30",
+    "strategy": "SMA_CROSSOVER",
+    "universe": null,
+    "benchmark": "RBXI",
+    "execution": "next_open",
+    "fixed_fee": 0.0,
+    "frequency": "1d",
+    "portfolio": null,
+    "risk_free": 0.0,
+    "tax_model": null,
+    "parameters": {
+      "fast_period": 10,
+      "slow_period": 40
+    },
+    "start_date": "2019-01-02",
+    "random_seed": null,
+    "max_leverage": 1.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "initial_capital": 100000.0,
+    "extra_benchmarks": null,
+    "financing_spread": 0.0,
+    "interest_on_cash": true,
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "short_borrow_rate": 0.0,
+    "continuous_futures": null,
+    "maintenance_margin": null,
+    "out_of_sample_start": null,
+    "rebalance_threshold": null,
+    "data_quality_override": null,
+    "event_knowledge_bases": null,
+    "attributes_pit_override": null,
+    "full_rebalance_on_change": true
+  },
+  "result": {
+    "note": "Valores lado a lado; nenhum ranking ou nota é calculado.",
+    "cells": [
+      {
+        "index": 0,
+        "metrics": {
+          "cagr": 0.04419166931288698,
+          "calmar": 0.26866784516568004,
+          "sharpe": 0.417966346733148,
+          "sortino": 0.60115241394197,
+          "max_drawdown": -0.16448440000564712,
+          "total_return": 0.16293984371409165,
+          "excess_return": 0.04419166931288698,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 1508.9903572325172,
+          "annual_turnover": 8.730268801432082,
+          "number_of_trades": 44,
+          "total_commission": 0.0,
+          "annualized_volatility": 0.11598655228829226
+        },
+        "slippage": 0.0005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.0,
+        "backtest_id": "<id-2>",
+        "config_hash": "8ec7a4ff3fbdb559092d50fbac8701a42fb78f85fddd62dafa4b848f0d54444e",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      },
+      {
+        "index": 1,
+        "metrics": {
+          "cagr": -0.04355727782876895,
+          "calmar": -0.15909156796757898,
+          "sharpe": -0.30681849681368856,
+          "sortino": -0.4266027946982813,
+          "max_drawdown": -0.27378746960143996,
+          "total_return": -0.1439776578880334,
+          "excess_return": -0.04355727782876895,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 1301.3930847045933,
+          "annual_turnover": 8.752160756436234,
+          "number_of_trades": 44,
+          "total_commission": 26028.087794193805,
+          "annualized_volatility": 0.11761823700021673
+        },
+        "slippage": 0.0005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.01,
+        "backtest_id": "<id-3>",
+        "config_hash": "bc6ffb8d7281a13e0be08e0247ddace5d77f2348c840e847dd8ae40196250b86",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      },
+      {
+        "index": 2,
+        "metrics": {
+          "cagr": -0.1984471475791758,
+          "calmar": -0.3531017846964843,
+          "sharpe": -1.6140046131017671,
+          "sortino": -2.0778374300121194,
+          "max_drawdown": -0.5620111712257558,
+          "total_return": -0.5379911824221923,
+          "excess_return": -0.1984471475791758,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 987.889757400664,
+          "annual_turnover": 8.773595523205193,
+          "number_of_trades": 44,
+          "total_commission": 59273.762547334365,
+          "annualized_volatility": 0.12726330441144035
+        },
+        "slippage": 0.0005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.03,
+        "backtest_id": "<id-4>",
+        "config_hash": "2ca35e86d38f60e7453303db305a78aa9d610adf41eb65c9097f72e339c2fa69",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      },
+      {
+        "index": 3,
+        "metrics": {
+          "cagr": 0.004335720610615157,
+          "calmar": 0.020474431704430238,
+          "sharpe": 0.0940379330415189,
+          "sortino": 0.13327584235905335,
+          "max_drawdown": -0.2117626839760831,
+          "total_return": 0.015216858191963611,
+          "excess_return": 0.004335720610615157,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 14021.414836954122,
+          "annual_turnover": 8.680398042400546,
+          "number_of_trades": 44,
+          "total_commission": 0.0,
+          "annualized_volatility": 0.11642088027008925
+        },
+        "slippage": 0.005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.0,
+        "backtest_id": "<id-5>",
+        "config_hash": "dae2e20a362c427d35dde995534718cbd697185a5e51e481848f0abdfbd685f6",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      },
+      {
+        "index": 4,
+        "metrics": {
+          "cagr": -0.07944789545516573,
+          "calmar": -0.24609857497969895,
+          "sharpe": -0.6120570082354874,
+          "sortino": -0.8385254462789964,
+          "max_drawdown": -0.3228295631606949,
+          "total_return": -0.2509660283389272,
+          "excess_return": -0.07944789545516573,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 12135.909466264198,
+          "annual_turnover": 8.69373086074012,
+          "number_of_trades": 44,
+          "total_commission": 24273.801371929025,
+          "annualized_volatility": 0.11901527054172328
+        },
+        "slippage": 0.005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.01,
+        "backtest_id": "<id-6>",
+        "config_hash": "f9a74ba7edb1034e00f9b06b2205882e9a605fef157d983c77265c9547894238",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      },
+      {
+        "index": 5,
+        "metrics": {
+          "cagr": -0.22835409107643034,
+          "calmar": -0.3707812272903577,
+          "sharpe": -1.8550767660804075,
+          "sortino": -2.3456115015986305,
+          "max_drawdown": -0.6158728497265773,
+          "total_return": -0.5954208590582033,
+          "excess_return": -0.22835409107643034,
+          "time_in_market": 0.9484649122807017,
+          "total_slippage": 9298.154622215476,
+          "annual_turnover": 8.731224867512003,
+          "number_of_trades": 44,
+          "total_commission": 55792.25289723095,
+          "annualized_volatility": 0.1302874410978341
+        },
+        "slippage": 0.005,
+        "strategy": "SMA_CROSSOVER",
+        "commission": 0.03,
+        "backtest_id": "<id-7>",
+        "config_hash": "e8ca544e2e65a2efd75746d66c56420cf576c5bb10c44cbb656433d2bde1b7ab",
+        "dataset_hash": "21080b89461549b08f1d1a39819c0b9b23966d13ac718a11879937cac99c18a3"
+      }
+    ],
+    "matrix": {
+      "rows": "slippage",
+      "values": [
+        [
+          0.04419166931288698,
+          -0.04355727782876895,
+          -0.1984471475791758
+        ],
+        [
+          0.004335720610615157,
+          -0.07944789545516573,
+          -0.22835409107643034
+        ]
+      ],
+      "columns": "commission"
+    },
+    "metric": "excess_return",
+    "data_tier": {
+      "tier": "standard",
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "reasons": [],
+      "version": 1,
+      "providers": [
+        "csv"
+      ],
+      "crosschecked": {},
+      "exploratory_symbols": [],
+      "unreviewed_providers": [],
+      "exploratory_providers": []
+    },
+    "slippages": [
+      0.0005,
+      0.005
+    ],
+    "break_even": {
+      "label": "interpolado",
+      "metric": "excess_return",
+      "definition": "Custo de equilíbrio: ao longo de um eixo (o outro custo fixo), o primeiro par de células VIZINHAS calculadas em que a métrica passa de positiva para zero ou negativa, interpolado linearmente entre elas. É uma interpolação, não um backtest.",
+      "along_slippage": [
+        {
+          "status": "always_positive",
+          "between": null,
+          "slippage": null,
+          "commission": 0.0
+        },
+        {
+          "status": "always_non_positive",
+          "between": null,
+          "slippage": null,
+          "commission": 0.01
+        },
+        {
+          "status": "always_non_positive",
+          "between": null,
+          "slippage": null,
+          "commission": 0.03
+        }
+      ],
+      "along_commission": [
+        {
+          "status": "crossed",
+          "between": [
+            0.0,
+            0.01
+          ],
+          "slippage": 0.0005,
+          "commission": 0.005036148096631513
+        },
+        {
+          "status": "crossed",
+          "between": [
+            0.0,
+            0.01
+          ],
+          "slippage": 0.005,
+          "commission": 0.0005174902700798996
+        }
+      ]
+    },
+    "commissions": [
+      0.0,
+      0.01,
+      0.03
+    ],
+    "duration_ms": "<duration_ms>",
+    "backtest_ids": [
+      "<id-2>",
+      "<id-3>",
+      "<id-4>",
+      "<id-5>",
+      "<id-6>",
+      "<id-7>"
+    ],
+    "common_config": {
+      "risk": null,
+      "assets": [
+        "RBXA",
+        "RBXB",
+        "RBXC"
+      ],
+      "currency": "BRL",
+      "end_date": "2022-06-30",
+      "strategy": "SMA_CROSSOVER",
+      "universe": null,
+      "benchmark": "RBXI",
+      "execution": "next_open",
+      "fixed_fee": 0.0,
+      "frequency": "1d",
+      "portfolio": null,
+      "risk_free": 0.0,
+      "tax_model": null,
+      "parameters": {
+        "fast_period": 10,
+        "slow_period": 40
+      },
+      "start_date": "2019-01-02",
+      "random_seed": null,
+      "max_leverage": 1.0,
+      "short_rebate": 0.0,
+      "delisting_value": "last_price",
+      "initial_capital": 100000.0,
+      "extra_benchmarks": null,
+      "financing_spread": 0.0,
+      "interest_on_cash": true,
+      "price_adjustment": "total_return",
+      "fractional_shares": true,
+      "short_borrow_rate": 0.0,
+      "continuous_futures": null,
+      "maintenance_margin": null,
+      "out_of_sample_start": null,
+      "rebalance_threshold": null,
+      "data_quality_override": null,
+      "event_knowledge_bases": null,
+      "attributes_pit_override": null,
+      "full_rebalance_on_change": true
+    },
+    "engine_version": "0.18.0",
+    "knowledge_as_of": "<knowledge_as_of>"
+  }
+}

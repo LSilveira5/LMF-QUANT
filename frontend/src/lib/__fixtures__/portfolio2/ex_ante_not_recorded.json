@@ -1,0 +1,25 @@
+{
+  "backtest_id": "<id-1>",
+  "settings": {
+    "lookback": 252,
+    "confidence": 0.95,
+    "covariance": {
+      "method": "sample",
+      "halflife": null
+    },
+    "periods_per_year": 252.0,
+    "source": "run"
+  },
+  "estimator": "risk.attribution.ex_ante (the risk report's): covariance of the run's risk settings (portfolio/covariance.py) over 'lookback' bar returns ending at the forecast date (inclusive), weights held at that close; beta / tracking error from ONE joint estimate on [held assets | benchmark] (same estimator and window; with ledoit_wolf its asset block differs slightly from the assets-only matrix of the volatility). Only returns up to the forecast date are read.",
+  "price_source": "per-unit total return of each HELD position from the stored rows: market value / quantity, corrected for quantity changes without an order (stock dividends); returns only where the asset was held on both bars; on a futures roll bar the old contract. Assets whose stored price is not a total return (future in another currency, cash income, coupons, redemption) are excluded and the points holding them say so. The warm-up before the start is not stored.",
+  "note": "Risco previsto em cada rebalanceamento (só com retornos até aquela data e os pesos daquele fechamento) ao lado do risco realizado até o rebalanceamento seguinte.",
+  "status": "not_recorded",
+  "reason": "this backtest has no stored positions / timeseries",
+  "benchmark": {
+    "code": null,
+    "status": "absent",
+    "reason": null
+  },
+  "points": [],
+  "excluded_assets": []
+}

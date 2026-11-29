@@ -1,0 +1,83 @@
+{
+  "backtest_id": "<id-1>",
+  "status": "recorded",
+  "reason_code": null,
+  "reason": null,
+  "execution_rules": "rules_v12",
+  "engine_version": "0.18.0",
+  "capacity": {
+    "rule": "adv_participation_v1",
+    "assets": [
+      {
+        "reason": null,
+        "status": "measured",
+        "symbol": "CPXB",
+        "reason_text": null,
+        "orders_capped": 0,
+        "orders_exempt": 0,
+        "orders_measured": 4,
+        "max_participation": 1.3629094696137831,
+        "notional_intended": 41115.74858086316,
+        "orders_unmeasured": 0,
+        "notional_not_executed": 0.0,
+        "orders_unmeasured_zero_volume": 0
+      },
+      {
+        "reason": null,
+        "status": "measured",
+        "symbol": "CPXC",
+        "reason_text": null,
+        "orders_capped": 0,
+        "orders_exempt": 0,
+        "orders_measured": 4,
+        "max_participation": 0.012782955320642348,
+        "notional_intended": 46098.89919917753,
+        "orders_unmeasured": 0,
+        "notional_not_executed": 0.0,
+        "orders_unmeasured_zero_volume": 0
+      },
+      {
+        "reason": null,
+        "status": "measured",
+        "symbol": "CPXA",
+        "reason_text": null,
+        "orders_capped": 0,
+        "orders_exempt": 0,
+        "orders_measured": 4,
+        "max_participation": 0.012228254600793612,
+        "notional_intended": 54305.35736024762,
+        "orders_unmeasured": 0,
+        "notional_not_executed": 0.0,
+        "orders_unmeasured_zero_volume": 0
+      }
+    ],
+    "adv_lookback": 20,
+    "orders_capped": 0,
+    "orders_exempt": 0,
+    "slippage_side": "sized_side_v1",
+    "adv_definition": "ADV = média, nos últimos 20 pregões do próprio ativo até a barra de decisão (inclusive), do volume financeiro (fechamento negociado x volume, na moeda da carteira); o volume da barra de execução nunca é usado. Participação de uma ordem = valor executado / ADV da decisão.",
+    "orders_measured": 12,
+    "max_participation": null,
+    "notional_intended": 141520.00514028833,
+    "orders_unmeasured": 0,
+    "warning_threshold": 0.1,
+    "share_not_executed": 0.0,
+    "notional_not_executed": 0.0,
+    "orders_dropped_by_cap": 0,
+    "orders_side_undefined": 0,
+    "max_participation_observed": {
+      "value": 1.3629094696137831,
+      "symbol": "CPXB",
+      "decision_date": "2021-01-04T00:00:00+00:00",
+      "execution_date": "2021-01-05T00:00:00+00:00"
+    },
+    "orders_unmeasured_zero_volume": 0
+  },
+  "warnings": [
+    {
+      "code": "capacity_exceeded",
+      "level": "warning",
+      "message": "Capacity: one order traded 136.3% of its ADV (CPXB, decided 2021-01-04, executed 2021-01-05), above 10% of the average daily financial volume over 20 bars, and no participation cap is set (liquidity.max_participation). The fills assume that volume was available at the reference price."
+    }
+  ]
+}

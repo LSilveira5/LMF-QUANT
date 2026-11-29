@@ -1,0 +1,7 @@
+{
+  "status_code": 404,
+  "body": {
+    "error": "NotFoundError",
+    "detail": "Cell 9 not found: study <id-1> has 2 cells (0..1)"
+  }
+}

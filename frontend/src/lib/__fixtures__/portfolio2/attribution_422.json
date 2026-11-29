@@ -1,0 +1,19 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "literal_error",
+        "loc": [
+          "query",
+          "by"
+        ],
+        "msg": "Input should be 'asset_class', 'currency', 'country' or 'sector'",
+        "input": "sector_x",
+        "ctx": {
+          "expected": "'asset_class', 'currency', 'country' or 'sector'"
+        }
+      }
+    ]
+  }
+}

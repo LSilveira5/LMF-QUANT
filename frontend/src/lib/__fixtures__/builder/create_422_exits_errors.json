@@ -1,0 +1,15 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "RuleValidationError",
+    "detail": "Invalid rule tree: exits[0].fraction: must be in (0, 1), got 1.5",
+    "rule_errors": [
+      {
+        "path": "exits[0].fraction",
+        "code": "schema.value_error",
+        "message": "must be in (0, 1), got 1.5"
+      }
+    ],
+    "location": "tree"
+  }
+}

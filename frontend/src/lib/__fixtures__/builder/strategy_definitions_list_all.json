@@ -1,0 +1,55 @@
+[
+  {
+    "key": "<key-1>",
+    "version": 2,
+    "versions": 2,
+    "name": "Cruzamento de médias",
+    "description": "SMA rápida cruza a lenta (curta 5)",
+    "definition_hash": "88203a16810056d613e6db47face10c5abf6a5e8a2d5d9592f70e660bc3ea7be",
+    "created_at": "<created_at>",
+    "archived": false,
+    "free_parameters": [
+      {
+        "name": "fast",
+        "type": "int",
+        "default": 5
+      },
+      {
+        "name": "slow",
+        "type": "int",
+        "default": 30
+      }
+    ],
+    "warnings_count": 0
+  },
+  {
+    "key": "<key-2>",
+    "version": 1,
+    "versions": 1,
+    "name": "Preço acima de 20",
+    "description": "com aviso",
+    "definition_hash": "e35b52573c8c3d2fdf4bb1190fffc776e4727fc0f2f0e18418634e789946cdce",
+    "created_at": "<created_at>",
+    "archived": false,
+    "free_parameters": [],
+    "warnings_count": 2
+  },
+  {
+    "key": "<key-3>",
+    "version": 1,
+    "versions": 1,
+    "name": "IFR com banda",
+    "description": "",
+    "definition_hash": "16d871639b05cb0af0f9622aa558fa1b0fe61bd843e6449d96757b6f6a87d13c",
+    "created_at": "<created_at>",
+    "archived": true,
+    "free_parameters": [
+      {
+        "name": "low",
+        "type": "float",
+        "default": 35
+      }
+    ],
+    "warnings_count": 0
+  }
+]

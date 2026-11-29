@@ -1,0 +1,34 @@
+{
+  "id": "<id>",
+  "symbol": "FUND",
+  "name": null,
+  "asset_class": "equity",
+  "market": null,
+  "currency": "BRL",
+  "exchange": "BVMF",
+  "timezone": "America/Sao_Paulo",
+  "provider_symbol": "FUND",
+  "provider_code": "csv",
+  "listed_at": null,
+  "delisted_at": null,
+  "is_active": true,
+  "security_id": null,
+  "instrument_type": "STOCK",
+  "instrument_type_source": "default of asset_class 'equity'",
+  "listing_country": "BR",
+  "settlement_currency": null,
+  "price_scale": 1.0,
+  "calendar": "BVMF",
+  "is_benchmark": false,
+  "sources": [
+    {
+      "provider": "csv",
+      "provider_symbol": "FUND",
+      "role": "primary",
+      "price_basis": "provider",
+      "alias": null
+    }
+  ],
+  "merged": false,
+  "synthetic": null
+}

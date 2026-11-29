@@ -1,0 +1,34 @@
+{
+  "research_run_id": "<id-1>",
+  "kind": "walk_forward",
+  "threshold": 0.95,
+  "citation": "Bailey, D. H. & López de Prado, M. (2012). The Sharpe Ratio Efficient Frontier. Journal of Risk 15(2) - Probabilistic Sharpe Ratio; Bailey, D. H. & López de Prado, M. (2014). The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality. Journal of Portfolio Management 40(5)",
+  "definition": "PSR da trilha fora da amostra costurada (probabilidade de o Sharpe verdadeiro ser maior que zero) e DSR contra o maior Sharpe esperado entre os estudos walk-forward da mesma estratégia, ativos e frequência. Curtose de Pearson.",
+  "status": "ok",
+  "reason": null,
+  "oos": {
+    "observations": 650,
+    "sharpe_per_period": 0.05298434800283356,
+    "sharpe_annualized": null,
+    "stored_oos_sharpe": 0.8411004491663965,
+    "skewness": -0.01899316511507235,
+    "kurtosis": 4.07975451114021,
+    "psr": 0.9111175206140328,
+    "risk_free_note": "O risk-free por barra não é gravado com o estudo: usa-se uma taxa constante por barra equivalente ao risk-free anualizado gravado do trecho fora da amostra; o Sharpe aqui pode diferir levemente do Sharpe gravado."
+  },
+  "dsr": {
+    "status": "not_available",
+    "value": null,
+    "n_trials": 1,
+    "sharpe_variance_per_period": null,
+    "expected_max_sharpe_per_period": null,
+    "trials": {
+      "n_trials": 1,
+      "walk_forward_studies": 1,
+      "with_sharpe": 1,
+      "counted_at": "<counted_at>",
+      "rule": "N = estudos walk-forward gravados no instante counted_at com a mesma estratégia, ativos e frequência (cada um produz UMA trilha fora da amostra); as combinações da grade de cada walk-forward são escolhidas DENTRO da amostra e não são tentativas fora da amostra. N pode DIMINUIR quando estudos são apagados. V = só das trilhas fora da amostra com as MESMAS datas desta (mesma amostra)."
+    },
+    "reason": "uma única tentativa encontrada (N = 1): o DSR coincide com o PSR; só o PSR se aplica"
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "id": "<id-1>",
+  "kind": "delay_sensitivity",
+  "name": "atraso da SMA",
+  "created_at": "<created_at>",
+  "strategy": "SMA_CROSSOVER",
+  "assets": [
+    "V12A",
+    "V12B"
+  ],
+  "study_params": {
+    "delays": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "metric": "excess_return"
+  },
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "data_tier_level": "standard",
+  "base_config": {
+    "risk": null,
+    "assets": [
+      "V12A",
+      "V12B"
+    ],
+    "currency": "BRL",
+    "end_date": "2021-12-30",
+    "slippage": 0.0005,
+    "strategy": "SMA_CROSSOVER",
+    "universe": null,
+    "benchmark": "V12I",
+    "execution": "next_open",
+    "fixed_fee": 0.0,
+    "frequency": "1d",
+    "portfolio": null,
+    "risk_free": 0.0,
+    "tax_model": null,
+    "commission": 0.001,
+    "parameters": {
+      "fast_period": 5,
+      "slow_period": 20
+    },
+    "start_date": "2020-01-02",
+    "random_seed": null,
+    "max_leverage": 1.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "initial_capital": 100000.0,
+    "extra_benchmarks": null,
+    "financing_spread": 0.0,
+    "interest_on_cash": true,
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "short_borrow_rate": 0.0,
+    "continuous_futures": null,
+    "maintenance_margin": null,
+    "out_of_sample_start": null,
+    "rebalance_threshold": null,
+    "data_quality_override": null,
+    "event_knowledge_bases": null,
+    "attributes_pit_override": null,
+    "full_rebalance_on_change": true
+  },
+  "result": {
+    "note": "Valores lado a lado; nenhum ranking ou nota é calculado.",
+    "cells": [
+      {
+        "delay": 1,
+        "index": 0,
+        "metrics": {
+          "cagr": -0.07138159237874542,
+          "calmar": -0.2629942161303331,
+          "sharpe": -0.4893523177626726,
+          "sortino": -0.7129328953554777,
+          "max_drawdown": -0.2714188677950642,
+          "total_return": -0.13723063024503268,
+          "excess_return": -0.07138159237874542,
+          "time_in_market": 0.708253358925144,
+          "total_slippage": 1576.8916231274668,
+          "annual_turnover": 18.295230026685385,
+          "number_of_trades": 36,
+          "total_commission": 3153.809358710923,
+          "annualized_volatility": 0.12917307644877568
+        },
+        "strategy": "SMA_CROSSOVER",
+        "backtest_id": "<id-2>",
+        "config_hash": "b1d7eb586dcada1fce6ed51365f9ee74128d271a3233b66de0720fe0e88d1e72",
+        "dataset_hash": "dfe9f2245857fe467a914387d06cbff2f17a3bd654a7dc779715dbbf1bc730d9"
+      },
+      {
+        "delay": 2,
+        "index": 1,
+        "metrics": {
+          "cagr": -0.09442364388682256,
+          "calmar": -0.33093551793214065,
+          "sharpe": -0.6668574740711405,
+          "sortino": -0.9557720635045821,
+          "max_drawdown": -0.2853233901179033,
+          "total_return": -0.17937454996411073,
+          "excess_return": -0.09442364388682256,
+          "time_in_market": 0.7063339731285988,
+          "total_slippage": 1552.7216083435694,
+          "annual_turnover": 18.30938872527006,
+          "number_of_trades": 36,
+          "total_commission": 3105.470852512838,
+          "annualized_volatility": 0.13084302084878616
+        },
+        "strategy": "SMA_CROSSOVER",
+        "backtest_id": "<id-3>",
+        "config_hash": "c3e0f83b36a3bf77ded57e679ee3db025bbff7ea6c153a67abde232c559e405c",
+        "dataset_hash": "dfe9f2245857fe467a914387d06cbff2f17a3bd654a7dc779715dbbf1bc730d9"
+      },
+      {
+        "delay": 3,
+        "index": 2,
+        "metrics": {
+          "cagr": -0.10186722884752275,
+          "calmar": -0.3385980316025336,
+          "sharpe": -0.7183549612474955,
+          "sortino": -1.012597988645414,
+          "max_drawdown": -0.3008500326047392,
+          "total_return": -0.1927641275840285,
+          "excess_return": -0.10186722884752275,
+          "time_in_market": 0.7044145873320538,
+          "total_slippage": 1494.6883160065859,
+          "annual_turnover": 18.111754648807764,
+          "number_of_trades": 35,
+          "total_commission": 2989.424389956819,
+          "annualized_volatility": 0.1322865509959074
+        },
+        "strategy": "SMA_CROSSOVER",
+        "backtest_id": "<id-4>",
+        "config_hash": "e1dd39d5c291a8c9a4121a41ad610fa6ef7df508602c5455b35337c01955389d",
+        "dataset_hash": "dfe9f2245857fe467a914387d06cbff2f17a3bd654a7dc779715dbbf1bc730d9"
+      },
+      {
+        "delay": 5,
+        "index": 3,
+        "metrics": {
+          "cagr": -0.07476910069744236,
+          "calmar": -0.27232413344289086,
+          "sharpe": -0.49831325357258244,
+          "sortino": -0.7169346306965247,
+          "max_drawdown": -0.2745592164460966,
+          "total_return": -0.14349231970070964,
+          "excess_return": -0.07476910069744236,
+          "time_in_market": 0.7005758157389635,
+          "total_slippage": 1502.169941723137,
+          "annual_turnover": 17.885408837797605,
+          "number_of_trades": 35,
+          "total_commission": 3004.36573144395,
+          "annualized_volatility": 0.1329378803665017
+        },
+        "strategy": "SMA_CROSSOVER",
+        "backtest_id": "<id-5>",
+        "config_hash": "47f0c2c3897461305a20cd51e7addbc9d7f864a95bc0c8abc6fc08180cd3dce4",
+        "dataset_hash": "dfe9f2245857fe467a914387d06cbff2f17a3bd654a7dc779715dbbf1bc730d9"
+      }
+    ],
+    "delays": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "metric": "excess_return",
+    "values": [
+      -0.07138159237874542,
+      -0.09442364388682256,
+      -0.10186722884752275,
+      -0.07476910069744236
+    ],
+    "data_tier": {
+      "tier": "standard",
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "reasons": [],
+      "version": 1,
+      "providers": [
+        "csv"
+      ],
+      "crosschecked": {},
+      "exploratory_symbols": [],
+      "unreviewed_providers": [],
+      "exploratory_providers": []
+    },
+    "break_even": {
+      "delay": null,
+      "label": "interpolado",
+      "metric": "excess_return",
+      "status": "always_non_positive",
+      "between": null,
+      "definition": "Atraso de equilíbrio: o primeiro par de atrasos VIZINHOS calculados em que a métrica passa de positiva para zero ou negativa, interpolado linearmente entre eles (em barras). É uma interpolação, não um backtest."
+    },
+    "duration_ms": "<duration_ms>",
+    "backtest_ids": [
+      "<id-2>",
+      "<id-3>",
+      "<id-4>",
+      "<id-5>"
+    ],
+    "common_config": {
+      "risk": null,
+      "assets": [
+        "V12A",
+        "V12B"
+      ],
+      "currency": "BRL",
+      "end_date": "2021-12-30",
+      "slippage": 0.0005,
+      "strategy": "SMA_CROSSOVER",
+      "universe": null,
+      "benchmark": "V12I",
+      "execution": "next_open",
+      "fixed_fee": 0.0,
+      "frequency": "1d",
+      "portfolio": null,
+      "risk_free": 0.0,
+      "tax_model": null,
+      "commission": 0.001,
+      "parameters": {
+        "fast_period": 5,
+        "slow_period": 20
+      },
+      "start_date": "2020-01-02",
+      "random_seed": null,
+      "max_leverage": 1.0,
+      "short_rebate": 0.0,
+      "delisting_value": "last_price",
+      "initial_capital": 100000.0,
+      "extra_benchmarks": null,
+      "financing_spread": 0.0,
+      "interest_on_cash": true,
+      "price_adjustment": "total_return",
+      "fractional_shares": true,
+      "short_borrow_rate": 0.0,
+      "continuous_futures": null,
+      "maintenance_margin": null,
+      "out_of_sample_start": null,
+      "rebalance_threshold": null,
+      "data_quality_override": null,
+      "event_knowledge_bases": null,
+      "attributes_pit_override": null,
+      "full_rebalance_on_change": true
+    },
+    "engine_version": "0.18.0",
+    "knowledge_as_of": "<knowledge_as_of>"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [],
+  "warnings": [],
+  "warmup": 30,
+  "warmup_max": 200,
+  "definition_hash": "1d7118c7824836f34d8007b8e8f0946a50b009f38abeec0139ce399b11ef1d33",
+  "canonical": {
+    "entry": {
+      "kind": "compare",
+      "left": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": "$fast"
+        }
+      },
+      "op": "crosses_above",
+      "right": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": "$slow"
+        }
+      }
+    },
+    "exit": {
+      "kind": "compare",
+      "left": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": "$fast"
+        }
+      },
+      "op": "crosses_below",
+      "right": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": "$slow"
+        }
+      }
+    },
+    "exits": [],
+    "grammar_version": 1,
+    "parameters": {
+      "fast": {
+        "default": 10,
+        "max": 50,
+        "min": 2,
+        "type": "int"
+      },
+      "slow": {
+        "default": 30,
+        "max": 200,
+        "min": 20,
+        "type": "int"
+      }
+    },
+    "position": {
+      "cooldown_bars": 0,
+      "on_conflict": "exit",
+      "side": "long"
+    },
+    "rebalance": "D",
+    "sizing": {
+      "basis": "active",
+      "kind": "equal_weight",
+      "max_positions": null,
+      "selection": "held_then_symbol"
+    }
+  },
+  "free_parameters": [
+    {
+      "name": "fast",
+      "grid_key": "$fast",
+      "type": "int",
+      "default": 10,
+      "min": 2,
+      "max": 50
+    },
+    {
+      "name": "slow",
+      "grid_key": "$slow",
+      "type": "int",
+      "default": 30,
+      "min": 20,
+      "max": 200
+    }
+  ],
+  "indicator_calls": 2
+}

@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [
+    {
+      "path": "",
+      "code": "schema.type",
+      "message": "a rule tree is a JSON object"
+    }
+  ],
+  "warnings": [],
+  "warmup": null,
+  "warmup_max": null,
+  "definition_hash": null,
+  "canonical": null,
+  "free_parameters": [],
+  "indicator_calls": null
+}

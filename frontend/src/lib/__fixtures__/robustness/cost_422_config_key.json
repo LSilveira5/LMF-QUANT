@@ -1,0 +1,17 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "config",
+          "commission"
+        ],
+        "input": 0.001,
+        "msg": "'commission' is set by the study grid ('commissions' / 'slippages'; cells have no name), not in the common config"
+      }
+    ]
+  }
+}

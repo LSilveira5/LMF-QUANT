@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "methods[1] repeats methods[0] (same method and the same parameters it uses, after defaults)"
+  }
+}

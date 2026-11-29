@@ -1,0 +1,21 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "string_too_long",
+        "loc": [
+          "body",
+          "strategies",
+          1,
+          "label"
+        ],
+        "msg": "String should have at most 200 characters",
+        "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "ctx": {
+          "max_length": 200
+        }
+      }
+    ]
+  }
+}

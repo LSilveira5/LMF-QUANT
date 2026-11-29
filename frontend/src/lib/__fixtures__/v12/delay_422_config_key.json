@@ -1,0 +1,17 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "config",
+          "execution_delay"
+        ],
+        "input": 2,
+        "msg": "'execution_delay' is set by the study ('delays'; cells have no name), not in the common config"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "backtest_id": "<id-1>",
+  "settings": {
+    "lookback": 20,
+    "confidence": 0.95,
+    "covariance": {
+      "method": "sample",
+      "halflife": null
+    },
+    "periods_per_year": 252.0,
+    "source": "query"
+  },
+  "estimator": "risk.attribution.ex_ante (the risk report's): covariance of the run's risk settings (portfolio/covariance.py) over 'lookback' bar returns ending at the forecast date (inclusive), weights held at that close; beta / tracking error from ONE joint estimate on [held assets | benchmark] (same estimator and window; with ledoit_wolf its asset block differs slightly from the assets-only matrix of the volatility). Only returns up to the forecast date are read.",
+  "price_source": "per-unit total return of each HELD position from the stored rows: market value / quantity, corrected for quantity changes without an order (stock dividends); returns only where the asset was held on both bars; on a futures roll bar the old contract. Assets whose stored price is not a total return (future in another currency, cash income, coupons, redemption) are excluded and the points holding them say so. The warm-up before the start is not stored.",
+  "note": "Risco previsto em cada rebalanceamento (só com retornos até aquela data e os pesos daquele fechamento) ao lado do risco realizado até o rebalanceamento seguinte.",
+  "status": "ok",
+  "reason": null,
+  "benchmark": {
+    "code": null,
+    "status": "absent",
+    "reason": "this backtest has no benchmark"
+  },
+  "points": [
+    {
+      "date": "2021-01-05T00:00:00+00:00",
+      "window_bars": 1,
+      "predicted": null,
+      "status": "DATA NOT AVAILABLE",
+      "reason": "no complete return window for held assets: P2XA, P2XD",
+      "realized": {
+        "start": "2021-01-06T00:00:00+00:00",
+        "end": "2021-04-02T00:00:00+00:00",
+        "bars": 63,
+        "volatility": 0.1426613828591312,
+        "tracking_error": null,
+        "return": -0.04554068058628036
+      }
+    },
+    {
+      "date": "2021-04-02T00:00:00+00:00",
+      "window_bars": 20,
+      "predicted": null,
+      "status": "DATA NOT AVAILABLE",
+      "reason": "a janela tem barra(s) com fluxo que o run não grava por barra (proventos pagos em caixa, cupom, resgate ou fração paga em dinheiro), então o preço gravado não é retorno total ali: P2XA em 2021-03-15; P2XD em 2021-03-15",
+      "realized": {
+        "start": "2021-04-05T00:00:00+00:00",
+        "end": "2021-07-02T00:00:00+00:00",
+        "bars": 65,
+        "volatility": 0.13275926502433533,
+        "tracking_error": null,
+        "return": 0.06986848171003746
+      }
+    },
+    {
+      "date": "2021-07-02T00:00:00+00:00",
+      "window_bars": 20,
+      "predicted": {
+        "volatility": 0.11757301458697389,
+        "var_parametric": -0.012182450070435528,
+        "var_historical": -0.011807989037280463,
+        "es_historical": -0.01478364959474563,
+        "cash_weight": 0.0049039147728006105,
+        "assets": [
+          {
+            "symbol": "P2XA",
+            "weight": 0.4965885757154484,
+            "volatility": 0.1600624418492335,
+            "ctr": 0.04995510738690436,
+            "risk_share": 0.42488582573470024
+          },
+          {
+            "symbol": "P2XD",
+            "weight": 0.498507509511751,
+            "volatility": 0.18379230634417934,
+            "ctr": 0.06761790720006954,
+            "risk_share": 0.5751141742652998
+          }
+        ],
+        "beta": null,
+        "tracking_error": null,
+        "benchmark_reason": "this backtest has no benchmark"
+      },
+      "status": "ok",
+      "reason": null,
+      "realized": {
+        "start": "2021-07-05T00:00:00+00:00",
+        "end": "2021-10-04T00:00:00+00:00",
+        "bars": 66,
+        "volatility": 0.12932019537681283,
+        "tracking_error": null,
+        "return": 0.00118862126566599
+      }
+    },
+    {
+      "date": "2021-10-04T00:00:00+00:00",
+      "window_bars": 20,
+      "predicted": null,
+      "status": "DATA NOT AVAILABLE",
+      "reason": "a janela tem barra(s) com fluxo que o run não grava por barra (proventos pagos em caixa, cupom, resgate ou fração paga em dinheiro), então o preço gravado não é retorno total ali: P2XA em 2021-09-15; P2XD em 2021-09-15",
+      "realized": {
+        "start": "2021-10-05T00:00:00+00:00",
+        "end": "2021-12-30T00:00:00+00:00",
+        "bars": 63,
+        "volatility": 0.13718761350629868,
+        "tracking_error": null,
+        "return": 0.11420559524373686
+      }
+    }
+  ],
+  "excluded_assets": []
+}

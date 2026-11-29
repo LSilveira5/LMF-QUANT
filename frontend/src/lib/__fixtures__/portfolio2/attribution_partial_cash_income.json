@@ -1,0 +1,145 @@
+{
+  "backtest_id": "<id-1>",
+  "dimension": "asset_class",
+  "period": "Q",
+  "linking": {
+    "method": "carino",
+    "definition": "Carino: k_t = ln(1+r_t)/r_t (1 quando r_t = 0), k = ln(1+R)/R; encadeado = soma_t c_t x k_t / k. Os valores encadeados de todos os componentes somam exatamente o retorno composto R; 'arithmetic' = soma_t c_t (somam a soma dos retornos das barras)."
+  },
+  "classification": {
+    "knowledge_instant": "<knowledge_instant>",
+    "knowledge_instant_source": "created_at",
+    "knowledge_instant_fallback": true,
+    "knowledge_instant_note": "Instante de conhecimento substituto: este backtest não gravou event_knowledge.as_of nem universe.attributes_pit.as_of (acontece com qualquer run sem conhecimento de eventos corporativos e sem critério de atributo no universo, não só com runs antigos). Usa-se o created_at do backtest, um limite superior: linhas do livro importadas durante os segundos da execução podem contar.",
+    "visibility": "A ledger version counts at a bar only if it is valid on the bar's date AND known at the bar's stored timestamp (known-at = available_at for an evidenced row, imported_at otherwise) AND was imported by the run's knowledge instant. A daily bar's timestamp is 00:00 UTC of the session, before the close: the reading never looks ahead.",
+    "rule": "future for a listing the run margined as a future (data_snapshot.futures); otherwise only the point-in-time rows of the ledger attribute asset_class (asset_attribute_versions), valid on the bar's date and known at the bar's timestamp, as of the run's knowledge instant. The register (assets.asset_class) has no history and is never read; no row = unknown."
+  },
+  "brinson": {
+    "status": "not_available",
+    "reason": "este backtest não tem benchmark"
+  },
+  "note": "Contribuição de cada grupo para o retorno da carteira, barra a barra (valor de mercado gravado e fluxos das ordens), encadeada no tempo pelo método de Carino; custos e caixa ficam à parte e a soma é o retorno da carteira. Só entram nos grupos os ativos cuja contribuição é exatamente o P&L do motor; os demais ficam em 'Caixa e outros' com o motivo.",
+  "status": "ok",
+  "reason": null,
+  "dimension_status": "ok",
+  "dimension_reason": null,
+  "partial": true,
+  "non_separable": [
+    {
+      "symbol": "P2XD",
+      "reason": "o P&L deste ativo gravado pelo run inclui valores que o run não grava por barra (proventos pagos em caixa, cupons, resgate ou fração paga em dinheiro): a contribuição barra a barra não é separável"
+    }
+  ],
+  "total": {
+    "start": "2021-01-05T00:00:00+00:00",
+    "end": "2021-12-30T00:00:00+00:00",
+    "portfolio_return": 0.14154542113952306,
+    "sum_of_returns": 0.14175891583639877,
+    "groups": [
+      {
+        "key": "equity",
+        "linked": 0.12149162425681252,
+        "arithmetic": 0.11652809345206788,
+        "symbols": [
+          "P2XA"
+        ]
+      }
+    ],
+    "costs": {
+      "linked": -0.002032086572550068,
+      "arithmetic": -0.001902783857196791
+    },
+    "other": {
+      "linked": 0.022085883455263695,
+      "arithmetic": 0.027133606241527657,
+      "includes_non_separable": true
+    },
+    "check": {
+      "sum_linked": 0.14154542113952615,
+      "difference": 3.0808688933348094e-15,
+      "sum_arithmetic": 0.14175891583639874,
+      "linking_reason": null
+    }
+  },
+  "periods": [
+    {
+      "label": "2021-Q1",
+      "start": "2021-01-05T00:00:00+00:00",
+      "end": "2021-03-31T00:00:00+00:00",
+      "portfolio_return": -0.0391516343484648,
+      "groups": {
+        "equity": -0.01174790117155966
+      },
+      "costs": -0.0014867207190360817,
+      "other": -0.025917012457868555
+    },
+    {
+      "label": "2021-Q2",
+      "start": "2021-04-01T00:00:00+00:00",
+      "end": "2021-06-30T00:00:00+00:00",
+      "portfolio_return": 0.07101113749885202,
+      "groups": {
+        "equity": 0.06705462645345962
+      },
+      "costs": -7.040766020156806e-05,
+      "other": 0.004026918705593666
+    },
+    {
+      "label": "2021-Q3",
+      "start": "2021-07-01T00:00:00+00:00",
+      "end": "2021-09-30T00:00:00+00:00",
+      "portfolio_return": -0.0026313911721175254,
+      "groups": {
+        "equity": 0.0585321935762238
+      },
+      "costs": -0.00014355561702812444,
+      "other": -0.06102002913131309
+    },
+    {
+      "label": "2021-Q4",
+      "start": "2021-10-01T00:00:00+00:00",
+      "end": "2021-12-30T00:00:00+00:00",
+      "portfolio_return": 0.11221477068794128,
+      "groups": {
+        "equity": 0.0023435858688463217
+      },
+      "costs": -0.00018166350215242092,
+      "other": 0.11005284832124755
+    }
+  ],
+  "unknown_reasons": {},
+  "reconciliation": {
+    "tolerance": "abs(diff) <= 1e-9 x max(1, |stored|)",
+    "assets": {
+      "P2XA": {
+        "reconstructed": 0.11652809345206788,
+        "stored": 0.11652809345206791,
+        "difference": -2.7755575615628914e-17,
+        "status": "ok"
+      },
+      "P2XD": {
+        "reconstructed": null,
+        "stored": 0.027133606241526748,
+        "difference": null,
+        "status": "not_separable"
+      }
+    },
+    "other": {
+      "reconstructed": 0.027133606241527657,
+      "stored": 0.027133606241526748,
+      "difference": 9.08995101411847e-16,
+      "status": "ok"
+    },
+    "costs": {
+      "reconstructed": -0.001902783857196791,
+      "stored": -0.001902783857196791,
+      "difference": 0.0,
+      "status": "ok"
+    },
+    "ok": true,
+    "notes": [
+      "Atribuição parcial: P2XD não é separável barra a barra com o que o run gravou; o P&L está na linha 'Caixa e outros' (motivo por ativo em 'non_separable') e a soma dos componentes continua sendo o retorno da carteira.",
+      "Proventos pagos em caixa (price_adjustment cash_income) fazem parte do P&L do ativo, mas o run não os grava por barra."
+    ]
+  }
+}

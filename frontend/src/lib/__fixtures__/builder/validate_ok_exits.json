@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "path": "exits[0]",
+      "code": "additive_exit_fraction",
+      "message": "'stop_loss' (a fraction of a price level) is refused in a backtest with an additively back-adjusted continuous future: its level changes with every later roll, so the percentage is not known at the time; use the ATR stop or a ratio-adjusted / unadjusted series"
+    },
+    {
+      "path": "exits[2]",
+      "code": "additive_exit_fraction",
+      "message": "'trailing_stop' (a fraction of a price level) is refused in a backtest with an additively back-adjusted continuous future: its level changes with every later roll, so the percentage is not known at the time; use the ATR stop or a ratio-adjusted / unadjusted series"
+    },
+    {
+      "path": "exits[3]",
+      "code": "additive_exit_fraction",
+      "message": "'take_profit' (a fraction of a price level) is refused in a backtest with an additively back-adjusted continuous future: its level changes with every later roll, so the percentage is not known at the time; use the ATR stop or a ratio-adjusted / unadjusted series"
+    }
+  ],
+  "warmup": 19,
+  "warmup_max": 19,
+  "definition_hash": "bcaa53e1ab4a3c258ca31c437228e35c10bc211dddbf7ced257bca958d0ea16d",
+  "canonical": {
+    "entry": {
+      "kind": "compare",
+      "left": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": 5
+        }
+      },
+      "op": ">",
+      "right": {
+        "code": "SMA",
+        "kind": "indicator",
+        "lag": 0,
+        "output": "value",
+        "params": {
+          "period": 20
+        }
+      }
+    },
+    "exit": null,
+    "exits": [
+      {
+        "fraction": "$stop",
+        "kind": "stop_loss",
+        "reference": "entry_close",
+        "trigger": "close"
+      },
+      {
+        "anchor": "highest_close",
+        "atr": "current",
+        "kind": "atr_stop",
+        "multiple": 3,
+        "period": 14,
+        "reference": "entry_close",
+        "trailing": true,
+        "trigger": "close"
+      },
+      {
+        "anchor": "highest_close",
+        "fraction": 0.1,
+        "kind": "trailing_stop",
+        "trigger": "close"
+      },
+      {
+        "fraction": 0.25,
+        "kind": "take_profit",
+        "reference": "entry_close",
+        "trigger": "close"
+      },
+      {
+        "bars": 60,
+        "kind": "time_stop"
+      },
+      {
+        "kind": "reversal"
+      }
+    ],
+    "grammar_version": 1,
+    "parameters": {
+      "stop": {
+        "default": 0.05,
+        "max": 0.15,
+        "min": 0.02,
+        "type": "float"
+      }
+    },
+    "position": {
+      "cooldown_bars": 0,
+      "on_conflict": "exit",
+      "side": "long"
+    },
+    "rebalance": "D",
+    "sizing": {
+      "basis": "active",
+      "kind": "equal_weight",
+      "max_positions": null,
+      "selection": "held_then_symbol"
+    }
+  },
+  "free_parameters": [
+    {
+      "name": "stop",
+      "grid_key": "$stop",
+      "type": "float",
+      "default": 0.05,
+      "min": 0.02,
+      "max": 0.15
+    }
+  ],
+  "indicator_calls": 3
+}

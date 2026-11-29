@@ -1,0 +1,27 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, Prefixed synthetic instruments need rate_pct (% a.a.) in (-20, 100). (SYNTHETIC_PRE: the rate is issue_yield_pct)",
+        "input": {
+          "symbol": "X2",
+          "name": "Prefixado 10% a.a.",
+          "instrument_type": "SYNTHETIC_PRE",
+          "category": "synthetic",
+          "issue_date": "2019-01-02",
+          "maturity": "2030-01-02",
+          "indexer": "PRE",
+          "issue_yield_pct": 150.0
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "backtest_id": "<id-1>",
+  "status": "recorded",
+  "reason_code": null,
+  "reason": null,
+  "execution_rules": "rules_v12",
+  "engine_version": "0.18.0",
+  "capacity": {
+    "rule": "adv_participation_v1",
+    "assets": [
+      {
+        "reason": null,
+        "status": "measured",
+        "symbol": "CPXA",
+        "reason_text": null,
+        "orders_capped": 0,
+        "orders_exempt": 0,
+        "orders_measured": 4,
+        "max_participation": 0.013824405197217095,
+        "notional_intended": 71944.74937239189,
+        "orders_unmeasured": 0,
+        "notional_not_executed": 0.0,
+        "orders_unmeasured_zero_volume": 0
+      },
+      {
+        "reason": null,
+        "status": "measured",
+        "symbol": "CPXZ",
+        "reason_text": null,
+        "orders_capped": 0,
+        "orders_exempt": 0,
+        "orders_measured": 0,
+        "max_participation": null,
+        "notional_intended": 0.0,
+        "orders_unmeasured": 4,
+        "notional_not_executed": 0.0,
+        "orders_unmeasured_zero_volume": 4
+      }
+    ],
+    "adv_lookback": 10,
+    "orders_capped": 0,
+    "orders_exempt": 0,
+    "slippage_side": "sized_side_v1",
+    "adv_definition": "ADV = média, nos últimos 10 pregões do próprio ativo até a barra de decisão (inclusive), do volume financeiro (fechamento negociado x volume, na moeda da carteira); o volume da barra de execução nunca é usado. Participação de uma ordem = valor executado / ADV da decisão.",
+    "orders_measured": 4,
+    "max_participation": 0.02,
+    "notional_intended": 71944.74937239189,
+    "orders_unmeasured": 4,
+    "warning_threshold": 0.1,
+    "share_not_executed": 0.0,
+    "notional_not_executed": 0.0,
+    "orders_dropped_by_cap": 0,
+    "orders_side_undefined": 0,
+    "max_participation_observed": {
+      "value": 0.013824405197217095,
+      "symbol": "CPXA",
+      "decision_date": "2021-01-04T00:00:00+00:00",
+      "execution_date": "2021-01-05T00:00:00+00:00"
+    },
+    "orders_unmeasured_zero_volume": 4
+  },
+  "warnings": [
+    {
+      "code": "participation_cap_exempt",
+      "level": "warning",
+      "message": "Participation cap not evaluated - 4 order(s) not capped because the ADV was unknown at the decision (window not covered or volume unknown; 4 of them on a window recording only zero volume): CPXZ. Volume is never invented."
+    }
+  ]
+}

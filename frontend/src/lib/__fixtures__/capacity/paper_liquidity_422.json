@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "liquidity (participation cap) is not supported by the paper broker: a paper account would trade above the cap the backtest applies - remove it."
+  }
+}

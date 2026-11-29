@@ -1,0 +1,18 @@
+[
+  {
+    "id": 2,
+    "name": "Momentum BR",
+    "description": "",
+    "created_at": "<created_at>",
+    "updated_at": "<updated_at>",
+    "item_count": 0
+  },
+  {
+    "id": 1,
+    "name": "Tese de juros",
+    "description": "Estratégias sensíveis a juros",
+    "created_at": "<created_at>",
+    "updated_at": "<updated_at>",
+    "item_count": 2
+  }
+]

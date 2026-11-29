@@ -1,0 +1,7 @@
+{
+  "status_code": 403,
+  "body": {
+    "error": "Forbidden",
+    "detail": "This operation changes shared reference data and needs the admin claim."
+  }
+}

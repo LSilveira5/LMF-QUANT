@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "parent_version 9 is not a version of strategy '<key-1>'."
+  }
+}

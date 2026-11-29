@@ -1,0 +1,23 @@
+{
+  "<id-1>": {
+    "tags": [
+      "candidato",
+      "juros"
+    ],
+    "favorite": true,
+    "note_count": 2,
+    "decision_count": 1,
+    "project_ids": [
+      1
+    ]
+  },
+  "<id-3>": {
+    "tags": [
+      "candidato"
+    ],
+    "favorite": false,
+    "note_count": 0,
+    "decision_count": 0,
+    "project_ids": []
+  }
+}

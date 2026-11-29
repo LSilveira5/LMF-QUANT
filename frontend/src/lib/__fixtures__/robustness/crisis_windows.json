@@ -1,0 +1,120 @@
+{
+  "version": "crisis_windows_v1",
+  "windows": [
+    {
+      "key": "gfc_2008",
+      "region": "global",
+      "start": "2008-09-15",
+      "end": "2009-06-30",
+      "label": "Crise financeira global (quebra do Lehman → fim da recessão NBER)",
+      "definition": "Início: pedido de falência do Lehman Brothers em 15/09/2008. Fim: último dia de junho de 2009, mês do vale do ciclo americano segundo o NBER (pico dez/2007, vale jun/2009).",
+      "sources": [
+        {
+          "title": "Lehman Brothers Collapse: Bankruptcy",
+          "publisher": "Harvard Business School, Baker Library",
+          "url": "https://www.library.hbs.edu/hc/lehman/Exhibition/Bankruptcy",
+          "date": null
+        },
+        {
+          "title": "US Business Cycle Expansions and Contractions",
+          "publisher": "National Bureau of Economic Research (NBER)",
+          "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions",
+          "date": null
+        }
+      ]
+    },
+    {
+      "key": "taper_2013",
+      "region": "global",
+      "start": "2013-05-22",
+      "end": "2013-09-18",
+      "label": "Taper tantrum (2013)",
+      "definition": "Início: depoimento de Ben Bernanke ao Joint Economic Committee em 22/05/2013. Fim: reunião do FOMC de 18/09/2013, que manteve o ritmo das compras de ativos.",
+      "sources": [
+        {
+          "title": "Testimony: The Economic Outlook (Chairman Ben S. Bernanke, Joint Economic Committee)",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "url": "https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm",
+          "date": "2013-05-22"
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20130918a.htm",
+          "date": "2013-09-18"
+        }
+      ]
+    },
+    {
+      "key": "br_recession_2014_2016",
+      "region": "BR",
+      "start": "2014-04-01",
+      "end": "2016-12-31",
+      "label": "Recessão brasileira 2014–2016 (CODACE)",
+      "definition": "Datação do Comitê de Datação de Ciclos Econômicos (CODACE/FGV IBRE): recessão do 2º trimestre de 2014 ao 4º trimestre de 2016; a janela vai do primeiro dia do 2º tri/2014 ao último dia do 4º tri/2016.",
+      "sources": [
+        {
+          "title": "Chegou ao fim a quarta pior recessão brasileira dos últimos 150 anos",
+          "publisher": "Blog do IBRE (FGV)",
+          "url": "https://blogdoibre.fgv.br/posts/chegou-ao-fim-quarta-pior-recessao-brasileira-dos-ultimos-150-anos",
+          "date": "2017-10-31"
+        }
+      ]
+    },
+    {
+      "key": "joesley_2017",
+      "region": "BR",
+      "start": "2017-05-18",
+      "end": "2017-05-18",
+      "label": "Joesley Day (circuit breaker na B3)",
+      "definition": "O pregão de 18/05/2017, dia seguinte à divulgação da gravação de Joesley Batista, em que a Bovespa acionou o circuit breaker (operações suspensas por meia hora). Janela de um pregão.",
+      "sources": [
+        {
+          "title": "Denúncias afetam mercado e provocam suspensão do pregão da Bovespa",
+          "publisher": "Agência Brasil (EBC)",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2017-05/denuncias-afetam-mercado-e-provocam-suspensao-do-pregao-da-bovespa",
+          "date": "2017-05-18"
+        }
+      ]
+    },
+    {
+      "key": "covid_2020",
+      "region": "global",
+      "start": "2020-02-01",
+      "end": "2020-04-30",
+      "label": "Covid-19 (pico fev/2020 → vale abr/2020, NBER)",
+      "definition": "Do primeiro dia do mês do pico (fevereiro de 2020) ao último dia do mês do vale (abril de 2020) do ciclo americano segundo o NBER.",
+      "sources": [
+        {
+          "title": "US Business Cycle Expansions and Contractions",
+          "publisher": "National Bureau of Economic Research (NBER)",
+          "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions",
+          "date": null
+        }
+      ]
+    },
+    {
+      "key": "fed_hikes_2022",
+      "region": "global",
+      "start": "2022-03-16",
+      "end": "2023-07-26",
+      "label": "Ciclo de alta de juros do Fed (2022–2023)",
+      "definition": "Da primeira alta do ciclo (FOMC de 16/03/2022, para 1/4–1/2%) à última (FOMC de 26/07/2023, para 5-1/4–5-1/2%).",
+      "sources": [
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+          "date": "2022-03-16"
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm",
+          "date": "2023-07-26"
+        }
+      ]
+    }
+  ],
+  "note": "Janelas fixas, com fonte citada para o início e o fim; a lista é versionada (uma correção é uma nova versão, nunca uma edição). O resultado em cada janela vem só da curva de patrimônio gravada do backtest."
+}

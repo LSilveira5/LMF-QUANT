@@ -1,0 +1,19 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "literal_error",
+        "loc": [
+          "query",
+          "sort"
+        ],
+        "msg": "Input should be 'seq', 'exec_ts', 'signal_ts', 'symbol', 'side', 'quantity', 'fill_price', 'commission', 'slippage_cost' or 'cost'",
+        "input": "id",
+        "ctx": {
+          "expected": "'seq', 'exec_ts', 'signal_ts', 'symbol', 'side', 'quantity', 'fill_price', 'commission', 'slippage_cost' or 'cost'"
+        }
+      }
+    ]
+  }
+}

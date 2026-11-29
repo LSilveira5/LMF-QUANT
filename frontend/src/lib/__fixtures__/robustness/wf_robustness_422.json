@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "Research run <id-1> is a 'sensitivity' study; PSR / DSR of an out-of-sample track exist only for 'walk_forward' studies (a sensitivity study shows its DSR / PBO in its result)."
+  }
+}

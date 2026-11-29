@@ -1,0 +1,45 @@
+{
+  "id": "<id-1>",
+  "kind": "allocator_comparison",
+  "name": "três alocações",
+  "created_at": "<created_at>",
+  "strategy": "BUY_AND_HOLD",
+  "assets": [
+    "PFXA",
+    "PFXB",
+    "PFXC"
+  ],
+  "study_params": {
+    "methods": [
+      {
+        "label": "Pesos iguais",
+        "portfolio": {
+          "method": "equal_weight",
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": null,
+        "portfolio": {
+          "method": "inverse_vol",
+          "lookback": 63,
+          "rebalance": "M"
+        }
+      },
+      {
+        "label": "Mínima variância",
+        "portfolio": {
+          "method": "min_variance",
+          "lookback": 126,
+          "rebalance": "Q",
+          "constraints": {
+            "max_weight": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "data_tier_level": "standard"
+}

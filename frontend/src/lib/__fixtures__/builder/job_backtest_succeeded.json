@@ -1,0 +1,30 @@
+{
+  "id": "<id-1>",
+  "kind": "backtest",
+  "name": "Cruzamento rápido",
+  "status": "succeeded",
+  "progress": 1.0,
+  "message": "Completed.",
+  "stage": {
+    "stage": "succeeded",
+    "label": null,
+    "current": null,
+    "total": null,
+    "determinate": false
+  },
+  "result": {
+    "backtest_id": "<id-2>",
+    "config_hash": "8f38fa4483c2d440322dcbb13a67004dc53d646362e092bbe2e40082307e0d16",
+    "dataset_hash": "<dataset_hash>",
+    "knowledge_as_of": "<knowledge_as_of>"
+  },
+  "error": null,
+  "error_detail": null,
+  "cancel_requested": false,
+  "origin": "manual",
+  "worker": "w",
+  "created_at": "<created_at>",
+  "started_at": "<started_at>",
+  "finished_at": "<finished_at>",
+  "heartbeat_at": "<heartbeat_at>"
+}

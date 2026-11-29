@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "override symbol(s) ['RBXC'] never held by this backtest"
+  }
+}

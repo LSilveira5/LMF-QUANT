@@ -1,0 +1,29 @@
+{
+  "id": "<id-1>",
+  "kind": "strategy_comparison",
+  "name": "três estratégias",
+  "status": "succeeded",
+  "progress": 1.0,
+  "message": "Completed.",
+  "stage": null,
+  "result": {
+    "verdict": "comparable",
+    "comparable": true,
+    "backtest_ids": [
+      "<id-2>",
+      "<id-3>",
+      "<id-4>"
+    ],
+    "knowledge_as_of": "<knowledge_as_of>",
+    "research_run_id": "<id-5>"
+  },
+  "error": null,
+  "error_detail": null,
+  "cancel_requested": false,
+  "origin": "manual",
+  "worker": "w",
+  "created_at": "<created_at>",
+  "started_at": "<started_at>",
+  "finished_at": "<finished_at>",
+  "heartbeat_at": "<heartbeat_at>"
+}

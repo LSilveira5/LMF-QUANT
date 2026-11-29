@@ -1,0 +1,20 @@
+{
+  "id": 1,
+  "name": "Tese de juros",
+  "description": "Estratégias sensíveis a juros",
+  "created_at": "<created_at>",
+  "updated_at": "<updated_at>",
+  "item_count": 2,
+  "items": [
+    {
+      "object_type": "backtest",
+      "object_id": "<id-1>",
+      "added_at": "<added_at>"
+    },
+    {
+      "object_type": "strategy_definition",
+      "object_id": "<key-2>",
+      "added_at": "<added_at>"
+    }
+  ]
+}

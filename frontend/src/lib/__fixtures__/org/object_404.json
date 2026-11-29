@@ -1,0 +1,7 @@
+{
+  "status_code": 404,
+  "body": {
+    "error": "NotFoundError",
+    "detail": "Backtest <id-4> not found"
+  }
+}

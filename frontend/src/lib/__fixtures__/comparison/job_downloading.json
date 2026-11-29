@@ -1,0 +1,19 @@
+{
+  "id": "<id-1>",
+  "kind": "strategy_comparison",
+  "name": "três estratégias",
+  "status": "running",
+  "progress": 0.02,
+  "message": "downloading data 1 of 3: SMA 10/50",
+  "stage": null,
+  "result": null,
+  "error": null,
+  "error_detail": null,
+  "cancel_requested": false,
+  "origin": "manual",
+  "worker": "w",
+  "created_at": "<created_at>",
+  "started_at": "<started_at>",
+  "finished_at": null,
+  "heartbeat_at": "<heartbeat_at>"
+}

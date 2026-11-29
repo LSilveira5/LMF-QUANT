@@ -1,0 +1,1101 @@
+{
+  "schema": "unified_comparison_v1",
+  "items": [
+    {
+      "index": 0,
+      "ref": {
+        "kind": "backtest",
+        "id": "<id-1>"
+      },
+      "kind": "backtest",
+      "label": "SMA 10/40",
+      "backtest_id": "<id-1>",
+      "has_series": true,
+      "study": null,
+      "config_origin": "recorded",
+      "config_hash": "96045dffefaaee3bfae22e38de60347b3b2e5d664278d59bb4c5e5a299d82d0d",
+      "dataset_hash": "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4",
+      "engine_version": "0.18.0",
+      "created_at": "<created_at>",
+      "strategy": {
+        "code": "SMA_CROSSOVER",
+        "parameters": {
+          "fast_period": 10,
+          "slow_period": 40
+        },
+        "version": "1.0.0",
+        "implementation_hash": "24a8945e144c9c0e6ebe347e92371f06cf9d06dc678be11a7ddf309922a661d0"
+      },
+      "rules_version": "rules_v12",
+      "data_tier": "standard",
+      "window": {
+        "start_date": "2020-01-02",
+        "end_date": "2020-04-30",
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "last_bar": "2020-04-30T00:00:00+00:00",
+        "bars": 86
+      },
+      "not_recorded": []
+    },
+    {
+      "index": 1,
+      "ref": {
+        "kind": "study_cell",
+        "study_id": "<id-2>",
+        "index": 0
+      },
+      "kind": "study_cell",
+      "label": "grade SMA · célula 0: {\"fast_period\":5}",
+      "backtest_id": null,
+      "has_series": false,
+      "study": {
+        "id": "<id-2>",
+        "kind": "sensitivity",
+        "name": "grade SMA",
+        "cell_index": 0,
+        "fold": null,
+        "backtest_backed": false
+      },
+      "config_origin": "reconstructed_verified",
+      "config_hash": "1939b121a972b8b3fe02551f2503ade35c583b7b8644ba9f7f7ac55399ebe35b",
+      "dataset_hash": "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4",
+      "engine_version": "0.18.0",
+      "created_at": "<created_at>",
+      "strategy": {
+        "code": "SMA_CROSSOVER",
+        "parameters": {
+          "fast_period": 5,
+          "slow_period": 40
+        },
+        "version": null,
+        "implementation_hash": null
+      },
+      "rules_version": null,
+      "data_tier": null,
+      "window": {
+        "start_date": "2020-01-02",
+        "end_date": "2020-04-30",
+        "first_bar": null,
+        "last_bar": null,
+        "bars": null
+      },
+      "not_recorded": [
+        {
+          "field": "data_snapshot",
+          "reason": "a célula de um estudo de sensibilidade / walk-forward grava parâmetros, métricas e hashes; o snapshot de dados do run não foi gravado"
+        },
+        {
+          "field": "execution_rules",
+          "reason": "versão das regras de execução não gravada na célula"
+        },
+        {
+          "field": "data_tier",
+          "reason": "camada de dados não gravada na célula"
+        },
+        {
+          "field": "strategy_implementation",
+          "reason": "versão / hash de implementação da estratégia não gravados na célula"
+        },
+        {
+          "field": "window_actual",
+          "reason": "barras reais não gravadas na célula"
+        },
+        {
+          "field": "series",
+          "reason": "a célula não tem série de patrimônio gravada"
+        }
+      ]
+    }
+  ],
+  "comparability": {
+    "ids": [
+      "<id-1>",
+      "<id-2>#0"
+    ],
+    "reference": "<id-1>",
+    "comparable": true,
+    "verdict": "comparable_with_caveats",
+    "blocking": [],
+    "caveats": [
+      "warmup_history",
+      "window_actual",
+      "annualization",
+      "execution_rules",
+      "availability_rule",
+      "period_data",
+      "knowledge"
+    ],
+    "differences": {
+      "strategy": [
+        "strategy"
+      ],
+      "data": [],
+      "execution": [],
+      "allocation": []
+    },
+    "reasons": [
+      "strategy differs (parameters)",
+      "warmup_history not recorded by backtest(s) <id-2>#0",
+      "window_actual not recorded by backtest(s) <id-2>#0",
+      "annualization not recorded by backtest(s) <id-2>#0",
+      "execution_rules not recorded by backtest(s) <id-2>#0",
+      "availability_rule not recorded by backtest(s) <id-2>#0",
+      "period_data not recorded by backtest(s) <id-2>#0",
+      "knowledge not recorded by backtest(s) <id-2>#0"
+    ],
+    "dimensions": [
+      {
+        "key": "strategy",
+        "class": "strategy",
+        "effect": "info",
+        "status": "different",
+        "values": [
+          {
+            "strategy": "SMA_CROSSOVER",
+            "parameters": {
+              "fast_period": 10,
+              "slow_period": 40
+            }
+          },
+          {
+            "strategy": "SMA_CROSSOVER",
+            "parameters": {
+              "fast_period": 5,
+              "slow_period": 40
+            }
+          }
+        ],
+        "differing_fields": [
+          "parameters"
+        ],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "strategy differs (parameters)"
+      },
+      {
+        "key": "strategy_implementation",
+        "class": "strategy",
+        "effect": "info",
+        "status": "unknown",
+        "values": [
+          {
+            "code": "SMA_CROSSOVER",
+            "version": "1.0.0",
+            "implementation_hash": "24a8945e144c9c0e6ebe347e92371f06cf9d06dc678be11a7ddf309922a661d0"
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "strategy_implementation not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "portfolio",
+        "class": "strategy",
+        "effect": "info",
+        "status": "equal",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "warmup",
+        "class": "strategy",
+        "effect": "info",
+        "status": "unknown",
+        "values": [
+          40,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "warmup not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "warmup_history",
+        "class": "data",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          53,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "warmup_history not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "window_requested",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "start_date": "2020-01-02",
+            "end_date": "2020-04-30"
+          },
+          {
+            "start_date": "2020-01-02",
+            "end_date": "2020-04-30"
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "window_actual",
+        "class": "data",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          {
+            "first_bar": "2020-01-02T00:00:00+00:00",
+            "last_bar": "2020-04-30T00:00:00+00:00",
+            "bars": 86
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "window_actual not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "assets",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "assets": [
+              "RBXA",
+              "RBXB",
+              "RBXC"
+            ],
+            "universe": null
+          },
+          {
+            "assets": [
+              "RBXA",
+              "RBXB",
+              "RBXC"
+            ],
+            "universe": null
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "costs",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "commission": 0.001,
+            "slippage": 0.0005,
+            "fixed_fee": 0.0
+          },
+          {
+            "commission": 0.001,
+            "slippage": 0.0005,
+            "fixed_fee": 0.0
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "financing",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "interest_on_cash": true,
+            "financing_spread": 0.0,
+            "short_borrow_rate": 0.0,
+            "short_rebate": 0.0,
+            "maintenance_margin": null
+          },
+          {
+            "interest_on_cash": true,
+            "financing_spread": 0.0,
+            "short_borrow_rate": 0.0,
+            "short_rebate": 0.0,
+            "maintenance_margin": null
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "tax_model",
+        "class": "execution",
+        "effect": "caveat",
+        "status": "equal",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "currency",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "BRL",
+          "BRL"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "price_basis",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "total_return",
+          "total_return"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "frequency",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "1d",
+          "1d"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "annualization",
+        "class": "data",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          252.0,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "annualization not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "execution_timing",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "next_open",
+          "next_open"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "trading_rules",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "fractional_shares": true,
+            "max_leverage": 1.0,
+            "rebalance_threshold": null,
+            "full_rebalance_on_change": true,
+            "delisting_value": "last_price"
+          },
+          {
+            "fractional_shares": true,
+            "max_leverage": 1.0,
+            "rebalance_threshold": null,
+            "full_rebalance_on_change": true,
+            "delisting_value": "last_price"
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "execution_rules",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          {
+            "version": "rules_v12",
+            "closures": "evidenced_v3",
+            "late_entry": "renormalize_v1",
+            "country_pit": "listing_country_known_only_v1",
+            "calendar_pin": "xc_4.13.2",
+            "whole_shares": "base_price_v1",
+            "attribute_pit": "available_at_v2",
+            "roll_deadline": "exchange_calendar_v1",
+            "slippage_side": "sized_side_v1",
+            "asset_class_pit": "known_only_v1",
+            "br_event_values": "br_values_v3",
+            "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+            "event_knowledge": "knowledge_v2",
+            "execution_delay": "decision_bar_v1",
+            "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+            "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+            "calendar_library": "exchange_calendars 4.13.2",
+            "history_backfill": "source_backfill_v1",
+            "nonfinite_inputs": "excluded_v1",
+            "br_disputes_table": "br_event_disputes_v1",
+            "corporate_actions": "ledger_v1",
+            "participation_cap": "adv_participation_v1",
+            "universe_delisted": "excluded_after_v1",
+            "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+            "br_jcp_withholding": "0.15",
+            "futures_settlement": "last_trade_date_v1",
+            "maturity_redemption": "next_bar_v1",
+            "secondary_complement": "no_alias_v1",
+            "br_reconciliation_rule": "br_reconcile_v4",
+            "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+            "event_knowledge_revision": "3",
+            "calendar_sessions_through": "2027-12-31"
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "execution_rules not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "availability_rule",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          "instant_v1",
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "availability_rule not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "initial_capital",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          100000.0,
+          100000.0
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "benchmark",
+        "class": "execution",
+        "effect": "caveat",
+        "status": "equal",
+        "values": [
+          {
+            "benchmark": "RBXI",
+            "extra_benchmarks": null
+          },
+          {
+            "benchmark": "RBXI",
+            "extra_benchmarks": null
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "risk_free",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          0.0,
+          0.0
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "period_data",
+        "class": "data",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          {
+            "inputs": 4,
+            "digest": "b3ed3d69aae4e6cb"
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "period_data not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "dataset",
+        "class": "data",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4",
+          "1c06bcea7ad4bc89423dce06172cd4b9018101a2203f4eaec4ac7e6b9cf39fe4"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "data_evidence",
+        "class": "data",
+        "effect": "info",
+        "status": "unknown",
+        "values": [
+          {
+            "assets": 3,
+            "digest": "<digest>"
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "data_evidence not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "knowledge",
+        "class": "data",
+        "effect": "blocking",
+        "status": "unknown",
+        "values": [
+          {
+            "event_knowledge_bases": null,
+            "read": null
+          },
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "knowledge not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "knowledge_instant",
+        "class": "data",
+        "effect": "info",
+        "status": "unknown",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [
+          1
+        ],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": "knowledge_instant not recorded by backtest(s) <id-2>#0"
+      },
+      {
+        "key": "engine_version",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          "0.18.0",
+          "0.18.0"
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "samples",
+        "class": "execution",
+        "effect": "caveat",
+        "status": "equal",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "risk_report",
+        "class": "execution",
+        "effect": "info",
+        "status": "equal",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "other_config",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "equal",
+        "values": [
+          {
+            "continuous_futures": null,
+            "random_seed": null
+          },
+          {
+            "continuous_futures": null,
+            "random_seed": null
+          }
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      },
+      {
+        "key": "allocator",
+        "class": "allocation",
+        "effect": "info",
+        "status": "equal",
+        "values": [
+          null,
+          null
+        ],
+        "differing_fields": [],
+        "missing": [],
+        "explained_by": [],
+        "unattributed": [],
+        "reason": null
+      }
+    ]
+  },
+  "config_diff": {
+    "reference": 0,
+    "equal": false,
+    "entries": [
+      {
+        "path": "parameters.fast_period",
+        "source": "config",
+        "dimension": "strategy",
+        "class": "strategy",
+        "effect": "info",
+        "status": "different",
+        "values": [
+          10,
+          5
+        ],
+        "absent_in": [],
+        "missing_items": [],
+        "explained_by": []
+      },
+      {
+        "path": "strategy_implementation",
+        "source": "recorded",
+        "dimension": "strategy_implementation",
+        "class": "strategy",
+        "effect": "info",
+        "status": "not_recorded",
+        "values": [
+          {
+            "code": "SMA_CROSSOVER",
+            "version": "1.0.0",
+            "implementation_hash": "24a8945e144c9c0e6ebe347e92371f06cf9d06dc678be11a7ddf309922a661d0"
+          },
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "warmup",
+        "source": "recorded",
+        "dimension": "warmup",
+        "class": "strategy",
+        "effect": "info",
+        "status": "not_recorded",
+        "values": [
+          40,
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "availability_rule",
+        "source": "recorded",
+        "dimension": "availability_rule",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          "instant_v1",
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "execution_rules",
+        "source": "recorded",
+        "dimension": "execution_rules",
+        "class": "execution",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          {
+            "version": "rules_v12",
+            "closures": "evidenced_v3",
+            "late_entry": "renormalize_v1",
+            "country_pit": "listing_country_known_only_v1",
+            "calendar_pin": "xc_4.13.2",
+            "whole_shares": "base_price_v1",
+            "attribute_pit": "available_at_v2",
+            "roll_deadline": "exchange_calendar_v1",
+            "slippage_side": "sized_side_v1",
+            "asset_class_pit": "known_only_v1",
+            "br_event_values": "br_values_v3",
+            "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+            "event_knowledge": "knowledge_v2",
+            "execution_delay": "decision_bar_v1",
+            "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+            "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+            "calendar_library": "exchange_calendars 4.13.2",
+            "history_backfill": "source_backfill_v1",
+            "nonfinite_inputs": "excluded_v1",
+            "br_disputes_table": "br_event_disputes_v1",
+            "corporate_actions": "ledger_v1",
+            "participation_cap": "adv_participation_v1",
+            "universe_delisted": "excluded_after_v1",
+            "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+            "br_jcp_withholding": "0.15",
+            "futures_settlement": "last_trade_date_v1",
+            "maturity_redemption": "next_bar_v1",
+            "secondary_complement": "no_alias_v1",
+            "br_reconciliation_rule": "br_reconcile_v4",
+            "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+            "event_knowledge_revision": "3",
+            "calendar_sessions_through": "2027-12-31"
+          },
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "annualization",
+        "source": "recorded",
+        "dimension": "annualization",
+        "class": "data",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          252.0,
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "data_evidence",
+        "source": "recorded",
+        "dimension": "data_evidence",
+        "class": "data",
+        "effect": "info",
+        "status": "not_recorded",
+        "values": [
+          {
+            "assets": 3,
+            "digest": "<digest>"
+          },
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "knowledge_instant",
+        "source": "recorded",
+        "dimension": "knowledge_instant",
+        "class": "data",
+        "effect": "info",
+        "status": "not_recorded",
+        "values": [
+          null,
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "period_data",
+        "source": "recorded",
+        "dimension": "period_data",
+        "class": "data",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          {
+            "inputs": 4,
+            "digest": "b3ed3d69aae4e6cb"
+          },
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "warmup_history",
+        "source": "recorded",
+        "dimension": "warmup_history",
+        "class": "data",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          53,
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "window_actual",
+        "source": "recorded",
+        "dimension": "window_actual",
+        "class": "data",
+        "effect": "blocking",
+        "status": "not_recorded",
+        "values": [
+          {
+            "first_bar": "2020-01-02T00:00:00+00:00",
+            "last_bar": "2020-04-30T00:00:00+00:00",
+            "bars": 86
+          },
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      },
+      {
+        "path": "data_tier",
+        "source": "derived",
+        "dimension": null,
+        "class": "data",
+        "effect": "info",
+        "status": "not_recorded",
+        "values": [
+          "standard",
+          null
+        ],
+        "absent_in": [],
+        "missing_items": [
+          1
+        ],
+        "explained_by": [],
+        "reason": "não gravado por: grade SMA · célula 0: {\"fast_period\":5}"
+      }
+    ],
+    "by_class": {
+      "strategy": 1,
+      "allocation": 0,
+      "execution": 0,
+      "data": 0
+    },
+    "note": "Diferenças valor a valor, na classificação da comparabilidade; nenhum ranking, nota ou direção (melhor / pior) é calculado."
+  },
+  "metrics": {
+    "keys": [
+      "total_return",
+      "cagr",
+      "annualized_volatility",
+      "sharpe",
+      "sortino",
+      "max_drawdown",
+      "calmar",
+      "number_of_trades",
+      "annual_turnover",
+      "time_in_market"
+    ],
+    "basis": [
+      "backtest: métricas gravadas (amostra full)",
+      "célula: métricas gravadas na célula"
+    ],
+    "values": [
+      {
+        "total_return": -0.03831221364832482,
+        "cagr": -0.11299494673646926,
+        "annualized_volatility": 0.10692722067460297,
+        "sharpe": -1.030056990065379,
+        "sortino": -1.4311287593482036,
+        "max_drawdown": -0.06108018841676155,
+        "calmar": -1.8499443054347444,
+        "number_of_trades": 6,
+        "annual_turnover": 12.367816431458904,
+        "time_in_market": 0.9186046511627907
+      },
+      {
+        "total_return": -0.01246399557538247,
+        "cagr": -0.03776492634552453,
+        "annualized_volatility": 0.1053778850883494,
+        "sharpe": -0.3008645323994465,
+        "sortino": -0.4540922395984508,
+        "max_drawdown": -0.05098182485252212,
+        "calmar": -0.7407527379565007,
+        "number_of_trades": 7,
+        "annual_turnover": 14.550839974000318,
+        "time_in_market": 0.8837209302325582
+      }
+    ],
+    "common_window": null,
+    "note": "Métricas como gravadas; na janela comum, recalculadas sobre a série gravada (somente itens com série)."
+  },
+  "series": null,
+  "series_note": "sem série gravada: item 1 (grade SMA · célula 0: {\"fast_period\":5}); são necessárias ao menos 2 séries gravadas para a janela comum",
+  "note": "Valores lado a lado; nenhum ranking ou nota é calculado."
+}

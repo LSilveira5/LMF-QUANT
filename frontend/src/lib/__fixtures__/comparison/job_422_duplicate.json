@@ -1,0 +1,7 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "ValidationError",
+    "detail": "strategies[1] repeats strategies[0] (same strategy and resolved parameters)"
+  }
+}

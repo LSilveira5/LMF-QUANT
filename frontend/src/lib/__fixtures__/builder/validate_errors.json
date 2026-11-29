@@ -1,0 +1,73 @@
+{
+  "ok": false,
+  "interpreter": {
+    "code": "RULE_BUILDER",
+    "version": "1.1.0"
+  },
+  "errors": [
+    {
+      "path": "entry.left.params.period",
+      "code": "param_undeclared",
+      "message": "free parameter $undeclared is not declared in 'parameters'"
+    },
+    {
+      "path": "entry.left.code",
+      "code": "unknown_indicator",
+      "message": "unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE"
+    },
+    {
+      "path": "entry.right.params.period",
+      "code": "invalid_params",
+      "message": "SMA: Input should be greater than or equal to 1"
+    },
+    {
+      "path": "exit.left.params.period",
+      "code": "param_undeclared",
+      "message": "free parameter $undeclared is not declared in 'parameters'"
+    },
+    {
+      "path": "exit.left.code",
+      "code": "unknown_indicator",
+      "message": "unknown indicator 'NOPE'; available: ATR, BOLLINGER, DONCHIAN, EMA, MACD, OBV, RELATIVE_VOLUME, ROC, ROLLING_MAX, ROLLING_MIN, RSI, SMA, STOCHASTIC, TRUE_RANGE, VOLATILITY, VOLUME_SMA, WMA, ZSCORE"
+    },
+    {
+      "path": "exit.right.params.period",
+      "code": "invalid_params",
+      "message": "SMA: Input should be greater than or equal to 1"
+    },
+    {
+      "path": "parameters.fast",
+      "code": "param_unused",
+      "message": "free parameter $fast is declared but never used"
+    },
+    {
+      "path": "parameters.slow",
+      "code": "param_unused",
+      "message": "free parameter $slow is declared but never used"
+    }
+  ],
+  "warnings": [],
+  "warmup": null,
+  "warmup_max": null,
+  "definition_hash": null,
+  "canonical": null,
+  "free_parameters": [
+    {
+      "name": "fast",
+      "grid_key": "$fast",
+      "type": "int",
+      "default": 10,
+      "min": 2,
+      "max": 50
+    },
+    {
+      "name": "slow",
+      "grid_key": "$slow",
+      "type": "int",
+      "default": 30,
+      "min": 20,
+      "max": 200
+    }
+  ],
+  "indicator_calls": null
+}

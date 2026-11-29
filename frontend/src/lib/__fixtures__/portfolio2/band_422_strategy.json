@@ -1,0 +1,24 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          "portfolio"
+        ],
+        "msg": "Value error, drift_band applies to an allocation method (not 'strategy'); use rebalance_threshold for the strategy's own sizing",
+        "input": {
+          "method": "strategy",
+          "drift_band": {
+            "relative": 0.2
+          }
+        },
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  }
+}

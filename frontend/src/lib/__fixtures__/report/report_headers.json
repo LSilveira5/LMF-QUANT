@@ -1,0 +1,20 @@
+{
+  "backtest": {
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "x_report_version": "report_v1",
+    "x_report_sha256": "<sha256>",
+    "content_disposition": "inline; filename=\"relatorio_backtest_<id8>.html\"",
+    "content_security_policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+    "cache_control": "no-store"
+  },
+  "study": {
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "x_report_version": "report_v1",
+    "x_report_sha256": "<sha256>",
+    "content_disposition": "inline; filename=\"relatorio_estudo_<id8>.html\"",
+    "content_security_policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+    "cache_control": "no-store"
+  }
+}

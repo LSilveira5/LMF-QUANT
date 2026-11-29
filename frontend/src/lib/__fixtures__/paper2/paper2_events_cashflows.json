@@ -1,0 +1,121 @@
+{
+  "coupon": [
+    {
+      "seq": 736,
+      "bar_ts": "2024-05-15T00:00:00+00:00",
+      "type": "coupon",
+      "payload": {
+        "ts": "2024-05-15T00:00:00+00:00",
+        "type": "coupon",
+        "amount": 69600.0,
+        "symbol": "NTNB-20240815",
+        "per_unit": 120.0,
+        "quantity": 580.0
+      },
+      "recorded_at": "<recorded_at>"
+    },
+    {
+      "seq": 517,
+      "bar_ts": "2024-02-15T00:00:00+00:00",
+      "type": "coupon",
+      "payload": {
+        "ts": "2024-02-15T00:00:00+00:00",
+        "type": "coupon",
+        "amount": 68160.0,
+        "symbol": "NTNB-20240815",
+        "per_unit": 120.0,
+        "quantity": 568.0
+      },
+      "recorded_at": "<recorded_at>"
+    }
+  ],
+  "redemption": [
+    {
+      "seq": 955,
+      "bar_ts": "2024-08-15T00:00:00+00:00",
+      "type": "redemption",
+      "payload": {
+        "ts": "2024-08-15T00:00:00+00:00",
+        "type": "redemption",
+        "value": 4936.944229395805,
+        "amount": 2848616.8203613795,
+        "reason": "maturity",
+        "symbol": "NTNB-20240815",
+        "margined": false,
+        "quantity": 577.0,
+        "stale_price": false,
+        "cancelled_orders": []
+      },
+      "recorded_at": "<recorded_at>"
+    },
+    {
+      "seq": 533,
+      "bar_ts": "2024-02-20T00:00:00+00:00",
+      "type": "redemption",
+      "payload": {
+        "ts": "2024-02-20T00:00:00+00:00",
+        "type": "redemption",
+        "value": 570.3593528202217,
+        "amount": -33165.52021368352,
+        "reason": "last_trade_date",
+        "symbol": "TCLH2024",
+        "margined": true,
+        "quantity": 4.0,
+        "stale_price": false,
+        "cancelled_orders": []
+      },
+      "recorded_at": "<recorded_at>"
+    }
+  ],
+  "variation_margin": [
+    {
+      "seq": 528,
+      "bar_ts": "2024-02-19T00:00:00+00:00",
+      "type": "variation_margin",
+      "payload": {
+        "at": "close",
+        "fx": 5.347626096690941,
+        "ts": "2024-02-19T00:00:00+00:00",
+        "type": "variation_margin",
+        "price": 578.702368803383,
+        "amount": 38584.79074696752,
+        "symbol": "TCLH2024",
+        "quantity": 4.0
+      },
+      "recorded_at": "<recorded_at>"
+    },
+    {
+      "seq": 523,
+      "bar_ts": "2024-02-16T00:00:00+00:00",
+      "type": "variation_margin",
+      "payload": {
+        "at": "close",
+        "fx": 5.350285700374778,
+        "ts": "2024-02-16T00:00:00+00:00",
+        "type": "variation_margin",
+        "price": 569.3391871431261,
+        "amount": 15036.335926619015,
+        "symbol": "TCLH2024",
+        "quantity": 4.0
+      },
+      "recorded_at": "<recorded_at>"
+    },
+    {
+      "seq": 518,
+      "bar_ts": "2024-02-15T00:00:00+00:00",
+      "type": "variation_margin",
+      "payload": {
+        "at": "close",
+        "fx": 5.355032756780397,
+        "ts": "2024-02-15T00:00:00+00:00",
+        "type": "variation_margin",
+        "price": 566.081915737838,
+        "amount": -38551.93040248195,
+        "symbol": "TCLH2024",
+        "quantity": 4.0
+      },
+      "recorded_at": "<recorded_at>"
+    }
+  ],
+  "halted": []
+}

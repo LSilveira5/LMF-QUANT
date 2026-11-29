@@ -1,0 +1,2061 @@
+{
+  "id": "<id-1>",
+  "name": null,
+  "status": "completed",
+  "strategy": "RULE_BUILDER",
+  "assets": [
+    "BLDA",
+    "BLDB"
+  ],
+  "start_date": "2020-01-02",
+  "end_date": "2021-12-30",
+  "frequency": "1d",
+  "created_at": "<created_at>",
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "headline": {
+    "total_return": 0.720624141570186,
+    "cagr": 0.31294848587810553,
+    "annualized_volatility": 0.13975800773639283,
+    "sharpe": 1.9520579866801835,
+    "sortino": 3.440456297323031,
+    "max_drawdown": -0.17932076678637343,
+    "calmar": 1.7451881981461974,
+    "number_of_trades": 12
+  },
+  "data_tier_level": "standard",
+  "config": {
+    "name": null,
+    "risk": null,
+    "assets": [
+      "BLDA",
+      "BLDB"
+    ],
+    "currency": "BRL",
+    "end_date": "2021-12-30",
+    "slippage": 0.0005,
+    "strategy": "RULE_BUILDER",
+    "universe": null,
+    "benchmark": null,
+    "execution": "next_open",
+    "fixed_fee": 0.0,
+    "frequency": "1d",
+    "portfolio": null,
+    "risk_free": 0.0,
+    "tax_model": null,
+    "commission": 0.0005,
+    "parameters": {
+      "exit": {
+        "op": "crosses_below",
+        "kind": "compare",
+        "left": {
+          "lag": 0,
+          "code": "SMA",
+          "kind": "indicator",
+          "output": "value",
+          "params": {
+            "period": 10
+          }
+        },
+        "right": {
+          "lag": 0,
+          "code": "SMA",
+          "kind": "indicator",
+          "output": "value",
+          "params": {
+            "period": 40
+          }
+        }
+      },
+      "entry": {
+        "op": "crosses_above",
+        "kind": "compare",
+        "left": {
+          "lag": 0,
+          "code": "SMA",
+          "kind": "indicator",
+          "output": "value",
+          "params": {
+            "period": 10
+          }
+        },
+        "right": {
+          "lag": 0,
+          "code": "SMA",
+          "kind": "indicator",
+          "output": "value",
+          "params": {
+            "period": 40
+          }
+        }
+      },
+      "exits": [
+        {
+          "kind": "stop_loss",
+          "trigger": "close",
+          "fraction": "$stop",
+          "reference": "entry_close"
+        },
+        {
+          "kind": "trailing_stop",
+          "anchor": "highest_close",
+          "trigger": "close",
+          "fraction": 0.08
+        },
+        {
+          "bars": 30,
+          "kind": "time_stop"
+        }
+      ],
+      "sizing": {
+        "kind": "equal_weight",
+        "basis": "active",
+        "selection": "held_then_symbol",
+        "max_positions": 2
+      },
+      "position": {
+        "side": "long",
+        "on_conflict": "exit",
+        "cooldown_bars": 0
+      },
+      "rebalance": "D",
+      "parameters": {
+        "stop": {
+          "max": 0.15,
+          "min": 0.02,
+          "type": "float",
+          "default": 0.04
+        }
+      },
+      "grammar_version": 1
+    },
+    "start_date": "2020-01-02",
+    "random_seed": null,
+    "max_leverage": 1.0,
+    "short_rebate": 0.0,
+    "delisting_value": "last_price",
+    "initial_capital": 100000.0,
+    "extra_benchmarks": null,
+    "financing_spread": 0.0,
+    "interest_on_cash": true,
+    "price_adjustment": "total_return",
+    "fractional_shares": true,
+    "short_borrow_rate": 0.0,
+    "continuous_futures": null,
+    "maintenance_margin": null,
+    "out_of_sample_start": null,
+    "rebalance_threshold": null,
+    "data_quality_override": null,
+    "event_knowledge_bases": null,
+    "attributes_pit_override": null,
+    "full_rebalance_on_change": true
+  },
+  "config_hash": "df760355c2e89d0af39e7f79eb57641401067e8e9fbc0525960a8f966111a7dd",
+  "dataset_hash": "<dataset_hash>",
+  "app_version": "0.1.0",
+  "execution_model": "next_open",
+  "data_snapshot": {
+    "tax": {
+      "note": "No tax model configured: all results are pre-tax.",
+      "model": "none"
+    },
+    "carry": {
+      "interest": 0.0,
+      "financing": 0.0,
+      "borrow_fee": 0.0
+    },
+    "assets": [
+      {
+        "bars": 521,
+        "source": {
+          "role": "primary",
+          "provider": "csv"
+        },
+        "symbol": "BLDA",
+        "listing": {
+          "venue": "BVMF",
+          "calendar": "BVMF",
+          "listing_id": "<listing_id>",
+          "price_scale": 1.0,
+          "instrument_type": "STOCK"
+        },
+        "currency": "BRL",
+        "last_bar": "2021-12-30T00:00:00+00:00",
+        "provider": "csv",
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "crosscheck": [],
+        "resolution": {
+          "mode": "historical",
+          "period": [
+            "2020-01-02",
+            "2021-12-30"
+          ],
+          "status": "UNBOUNDED",
+          "identifier_type": "ticker",
+          "resolution_source": "assets.symbol"
+        },
+        "complemented": [],
+        "quality_score": 100.0,
+        "dividend_events": 0,
+        "provider_symbol": "BLDA",
+        "missing_sessions": 0,
+        "return_decomposition": {
+          "currency": "BRL",
+          "price_return": 0.18395426365097878,
+          "total_return": 0.18395426365097878,
+          "income_return": 0.0
+        }
+      },
+      {
+        "bars": 521,
+        "source": {
+          "role": "primary",
+          "provider": "csv"
+        },
+        "symbol": "BLDB",
+        "listing": {
+          "venue": "BVMF",
+          "calendar": "BVMF",
+          "listing_id": "<listing_id>",
+          "price_scale": 1.0,
+          "instrument_type": "STOCK"
+        },
+        "currency": "BRL",
+        "last_bar": "2021-12-30T00:00:00+00:00",
+        "provider": "csv",
+        "first_bar": "2020-01-02T00:00:00+00:00",
+        "crosscheck": [],
+        "resolution": {
+          "mode": "historical",
+          "period": [
+            "2020-01-02",
+            "2021-12-30"
+          ],
+          "status": "UNBOUNDED",
+          "identifier_type": "ticker",
+          "resolution_source": "assets.symbol"
+        },
+        "complemented": [],
+        "quality_score": 100.0,
+        "dividend_events": 0,
+        "provider_symbol": "BLDB",
+        "missing_sessions": 0,
+        "return_decomposition": {
+          "currency": "BRL",
+          "price_return": 0.08575942435491646,
+          "total_return": 0.08575942435491646,
+          "income_return": 0.0
+        }
+      }
+    ],
+    "income": {
+      "mode": "reinvested (total return)",
+      "total_cash_income": 0.0
+    },
+    "capacity": {
+      "rule": "adv_participation_v1",
+      "assets": [
+        {
+          "reason": null,
+          "status": "measured",
+          "symbol": "BLDA",
+          "reason_text": null,
+          "orders_capped": 0,
+          "orders_exempt": 0,
+          "orders_measured": 12,
+          "max_participation": 0.0391675252181027,
+          "notional_intended": 1494162.0102914285,
+          "orders_unmeasured": 0,
+          "notional_not_executed": 0.0,
+          "orders_unmeasured_zero_volume": 0
+        },
+        {
+          "reason": null,
+          "status": "measured",
+          "symbol": "BLDB",
+          "reason_text": null,
+          "orders_capped": 0,
+          "orders_exempt": 0,
+          "orders_measured": 18,
+          "max_participation": 0.027193038952956498,
+          "notional_intended": 2273386.520576057,
+          "orders_unmeasured": 0,
+          "notional_not_executed": 0.0,
+          "orders_unmeasured_zero_volume": 0
+        }
+      ],
+      "adv_lookback": 20,
+      "orders_capped": 0,
+      "orders_exempt": 0,
+      "slippage_side": "sized_side_v1",
+      "adv_definition": "ADV = média, nos últimos 20 pregões do próprio ativo até a barra de decisão (inclusive), do volume financeiro (fechamento negociado x volume, na moeda da carteira); o volume da barra de execução nunca é usado. Participação de uma ordem = valor executado / ADV da decisão.",
+      "orders_measured": 30,
+      "max_participation": null,
+      "notional_intended": 3767548.530867486,
+      "orders_unmeasured": 0,
+      "warning_threshold": 0.1,
+      "share_not_executed": 0.0,
+      "notional_not_executed": 0.0,
+      "orders_dropped_by_cap": 0,
+      "orders_side_undefined": 0,
+      "max_participation_observed": {
+        "value": 0.0391675252181027,
+        "symbol": "BLDA",
+        "decision_date": "2021-01-25T00:00:00+00:00",
+        "execution_date": "2021-01-26T00:00:00+00:00"
+      },
+      "orders_unmeasured_zero_volume": 0
+    },
+    "currency": {
+      "base": "BRL",
+      "conversions": {},
+      "decomposition": {
+        "assets": {
+          "BLDA": {
+            "foreign": false,
+            "fx_return": 0.0,
+            "local_return": 0.18395426365097878,
+            "total_return": 0.18395426365097878
+          },
+          "BLDB": {
+            "foreign": false,
+            "fx_return": 0.0,
+            "local_return": 0.08575942435491646,
+            "total_return": 0.08575942435491646
+          }
+        },
+        "method": "per asset: (1+total)=(1+local)(1+fx); portfolio: sum of w(t-1) x (r_base - r_local)",
+        "portfolio_fx_contribution": 0.0
+      }
+    },
+    "strategy": {
+      "code": "RULE_BUILDER",
+      "version": "1.1.0",
+      "components": [
+        {
+          "hash": "3041f03d17820dce43fb5e9d44576310c1e3d23d463d20ed8643ca3259282ba1",
+          "component": "lmf_quant.strategies.base:<module-level>"
+        },
+        {
+          "hash": "f7829c757b8ea4a8a65bb4c1fb6bf7e2a8247811360967c4f09cc4f33d000022",
+          "component": "lmf_quant.strategies.base:MarketData"
+        },
+        {
+          "hash": "4b8f0e35e0ccabcf2cdf093962a2e5cf775fdbdc90b51f606b7eeb374f1638fe",
+          "component": "lmf_quant.strategies.base:Strategy"
+        },
+        {
+          "hash": "cc456f97c714aebc578c8e3e6a42ac3e5f20222027f3a57cfb2509d308cddc5b",
+          "component": "lmf_quant.strategies.base:StrategyParams"
+        },
+        {
+          "hash": "68565d8d64aeed25e9fd674e8e43b5997361c6a99553803654ee5c657ee23d88",
+          "component": "lmf_quant.strategies.helpers:RebalanceFreq"
+        },
+        {
+          "hash": "9495f168b927fe721fc6dcd161a28d1762dcf2b7acba9e5865bf1821415aac16",
+          "component": "lmf_quant.strategies.helpers:_PERIOD"
+        },
+        {
+          "hash": "56cedc5365fcb1886abba6820d1b4b089a646c53131ca25a5a65e1ae7bd71354",
+          "component": "lmf_quant.strategies.helpers:rebalance_mask"
+        },
+        {
+          "hash": "074f11a77b291bab86aa583318783481d7c34a78ee2eccd1cfd3ad69d9ad5328",
+          "component": "lmf_quant.strategies.indicators._core:RESTART_RULE"
+        },
+        {
+          "hash": "c527b5b056091ec911687b1587f56983775326f9af35b78d56ba19bcec45720f",
+          "component": "lmf_quant.strategies.indicators._core:_window_extreme"
+        },
+        {
+          "hash": "9e190857acae405bb07a09f70a979933648a395d60544ad70170787285c0a342",
+          "component": "lmf_quant.strategies.indicators._core:lag"
+        },
+        {
+          "hash": "8570b26d6a17fb580981fddeda356f48eec81fac41836a9978660062622b0720",
+          "component": "lmf_quant.strategies.indicators._core:recursive_average"
+        },
+        {
+          "hash": "a0f2d46919535d4f35fc577730b34745b5fb48cfb909c623a496ff85248f9d88",
+          "component": "lmf_quant.strategies.indicators._core:run_start"
+        },
+        {
+          "hash": "1c3e68e6850973d1d7f082bdd6712bd25b2ab2afbbfb638247a6b22d590a3ff8",
+          "component": "lmf_quant.strategies.indicators._core:safe_divide"
+        },
+        {
+          "hash": "a5108918678ef1ea459c11af3bf35b797150457f05dda01719b8866700c33f26",
+          "component": "lmf_quant.strategies.indicators._core:window_flat"
+        },
+        {
+          "hash": "3f4869c7e0c832f7815f7acba1bf28408714e54a31fff30a69159412ad24b780",
+          "component": "lmf_quant.strategies.indicators._core:window_full"
+        },
+        {
+          "hash": "46c1969825f3a92d636cd16ed275f1887a69292ae9734c02f1f87ad3e6810f77",
+          "component": "lmf_quant.strategies.indicators._core:window_max"
+        },
+        {
+          "hash": "49a247a6956f4a6b4a1acce164ecde71b9cb1ae76b425436bde7f908dc3b2633",
+          "component": "lmf_quant.strategies.indicators._core:window_mean"
+        },
+        {
+          "hash": "f25af6c55583cbd45f4db003238fb0d8f2528aeea146855c23611e21b499086a",
+          "component": "lmf_quant.strategies.indicators._core:window_min"
+        },
+        {
+          "hash": "b4d406463bd7dabf46c42a59c0370052cd41ccdbebcc8925465741be1e4ff03c",
+          "component": "lmf_quant.strategies.indicators._core:window_std"
+        },
+        {
+          "hash": "6da7ba92e9a19c8cf006eb60e848f2a6a95cd7daafd9b31eff5494f3f7b6ab68",
+          "component": "lmf_quant.strategies.indicators._core:window_sum"
+        },
+        {
+          "hash": "c192fc9eb3370c6bf818f3856b571cacd38f8bca547562d97e222970e980652a",
+          "component": "lmf_quant.strategies.indicators.averages:EMA"
+        },
+        {
+          "hash": "deaf289dbf21e5bc47128071706b9eb41f2973c2b404103d5d5bb3729c0c6dff",
+          "component": "lmf_quant.strategies.indicators.averages:PeriodParams"
+        },
+        {
+          "hash": "3f06becff504d87c7f03d9619badd2665d553802008562f1b04cff2951f026cf",
+          "component": "lmf_quant.strategies.indicators.averages:SMA"
+        },
+        {
+          "hash": "65e74e72c9a3033f60131ec7844e511738bf557ec5cf31edf7472e807f3ce5d8",
+          "component": "lmf_quant.strategies.indicators.averages:WMA"
+        },
+        {
+          "hash": "049289b92208b687186caa652692e4cb5eec521ee1135313a41922f05f62ee63",
+          "component": "lmf_quant.strategies.indicators.averages:_ema"
+        },
+        {
+          "hash": "7cbe70a9311623a09fb830734dbd682ca06e114e0b40f92094a76a1981b1ee2b",
+          "component": "lmf_quant.strategies.indicators.averages:_sma"
+        },
+        {
+          "hash": "46138a90f4750830555db5ed74a9133e96327318db3bd64194d1be4619ade3b6",
+          "component": "lmf_quant.strategies.indicators.averages:_wma"
+        },
+        {
+          "hash": "7a86f757fa5e7bdbee937697ba6d107527f6750f2630522ea65bdafb8d15601b",
+          "component": "lmf_quant.strategies.indicators.channels:DONCHIAN"
+        },
+        {
+          "hash": "a5c51fbb6b0d067436cbc49d4ed38ecd46ec3a8cc1c72d60c4244b3b403e09d6",
+          "component": "lmf_quant.strategies.indicators.channels:ROLLING_MAX"
+        },
+        {
+          "hash": "ea4fe54f31cf32428e33f13acf2d724e10e1b4b65efd64d9721164ec430a8414",
+          "component": "lmf_quant.strategies.indicators.channels:ROLLING_MIN"
+        },
+        {
+          "hash": "0aacf64f92eab7257a0643bae089b7e9917a54ffc0fb25308f3b3168dd11cc24",
+          "component": "lmf_quant.strategies.indicators.channels:WindowParams"
+        },
+        {
+          "hash": "9f0e952b3dd15bd49e4ffc538c4121b68c527b35e21ff0383d3871db84b991d9",
+          "component": "lmf_quant.strategies.indicators.channels:_donchian"
+        },
+        {
+          "hash": "e11f5e9257a2a0482b2c77b36560a8c23d1424ecab0d74fbad189a130ddccc91",
+          "component": "lmf_quant.strategies.indicators.channels:_rolling_max"
+        },
+        {
+          "hash": "b1f12796a1c7a8f595a67ffc4796e62203784db48fec8c0b85ad50702f361eda",
+          "component": "lmf_quant.strategies.indicators.channels:_rolling_min"
+        },
+        {
+          "hash": "82535d4da8b1bf584810ca0f26b97715e8c754d8bf83cb7bf1ad28931c307870",
+          "component": "lmf_quant.strategies.indicators.momentum:MACD"
+        },
+        {
+          "hash": "64b298600923b8db43dbb83dca87346460e9f2fa01de16be67260ad07100cc4c",
+          "component": "lmf_quant.strategies.indicators.momentum:MacdParams"
+        },
+        {
+          "hash": "d6623fb451959ad0a50ccc5468b12ad37c04f0fab87d1401a7f77558b5c9e9b1",
+          "component": "lmf_quant.strategies.indicators.momentum:ROC"
+        },
+        {
+          "hash": "4fc48e72912245b95980a80052d11d8ba05b41012ab78b935fbe9467f3d17575",
+          "component": "lmf_quant.strategies.indicators.momentum:RSI"
+        },
+        {
+          "hash": "57a3ac85f9f46c6cdcc88bde40de76dc984fdeed10973653a4c831a252e4863a",
+          "component": "lmf_quant.strategies.indicators.momentum:RocParams"
+        },
+        {
+          "hash": "3a4f3f374e27df8a96f662a2566da45366ae9e38c88a6df7c0e83b432c96938c",
+          "component": "lmf_quant.strategies.indicators.momentum:RsiParams"
+        },
+        {
+          "hash": "f806421d5ad42252381fd00a7cbaec7ca7e3b676f1c3c58d9e7c85347128191b",
+          "component": "lmf_quant.strategies.indicators.momentum:STOCHASTIC"
+        },
+        {
+          "hash": "ff70e1b2dfa2099b707db094a798208d6d0677110ac92baa940985a796efe11a",
+          "component": "lmf_quant.strategies.indicators.momentum:StochasticParams"
+        },
+        {
+          "hash": "4330df379543c12df1535519c62b3a8403d86a77250ea5fe911c021b2f549aa5",
+          "component": "lmf_quant.strategies.indicators.momentum:_macd"
+        },
+        {
+          "hash": "df91ec07a716accef213a9007522784f26b23d7089b2547c3ab5f8ce94858304",
+          "component": "lmf_quant.strategies.indicators.momentum:_roc"
+        },
+        {
+          "hash": "4c39168093d215d9b63fd0296ff4e7fd4ec639b6de060a11067a73d14c4a2b8f",
+          "component": "lmf_quant.strategies.indicators.momentum:_rsi"
+        },
+        {
+          "hash": "2f8c407b06f0a4c44b65049b4c749e2b1a49c76c8d8516e01d1536ebf9717347",
+          "component": "lmf_quant.strategies.indicators.momentum:_stochastic"
+        },
+        {
+          "hash": "cfd6e69750d4573d1cc5fcf2d3a72f7e57a9ae8e57afcef24af11d7686a0c985",
+          "component": "lmf_quant.strategies.indicators.panels:FIELDS"
+        },
+        {
+          "hash": "1ff43870fcde50d3b0f8aaf90e92b6ff344f8656de58ef127729fae2ea123492",
+          "component": "lmf_quant.strategies.indicators.panels:RawPanels"
+        },
+        {
+          "hash": "586c25fed40cf708f51c288728780547b84954eadee4726f3135fe682bb1e50e",
+          "component": "lmf_quant.strategies.indicators.panels:_frozen"
+        },
+        {
+          "hash": "8ef040f72cbffd26b911759282225d8fbf6530bec1124d186427df5648989cab",
+          "component": "lmf_quant.strategies.indicators.panels:_raw_values"
+        },
+        {
+          "hash": "564082913d6f32fcbfbb4bcd521ee27f02355a6f8c80543dc5815429d412a5e4",
+          "component": "lmf_quant.strategies.indicators.raw_strategy:RawMarketData"
+        },
+        {
+          "hash": "597f40f3562d71ee117fbd54be6c54682b6d71693cc64938d2666b8bda25a9df",
+          "component": "lmf_quant.strategies.indicators.raw_strategy:RawPanelStrategy"
+        },
+        {
+          "hash": "34fc0fbb9f3fee53f023fff6e2b2cdc90d0f2cea04372479a91074cae197b207",
+          "component": "lmf_quant.strategies.indicators.registry:INDICATORS"
+        },
+        {
+          "hash": "1414409c1649f2aa2707bdf232bfc29182a3b5c44911fff185d2ce21aa3d5e69",
+          "component": "lmf_quant.strategies.indicators.spec:ADDITIVE_RULES"
+        },
+        {
+          "hash": "a376fc66b843c6fb4b434a7018d094211b9b12a6b9779ecad06d565fa62eaa7c",
+          "component": "lmf_quant.strategies.indicators.spec:AdditiveRule"
+        },
+        {
+          "hash": "732dd46eb4f804dac0da54e673892df08e8de328d1ac2311edecc847508997cb",
+          "component": "lmf_quant.strategies.indicators.spec:INVARIANCE_CLASSES"
+        },
+        {
+          "hash": "b9d858af1a3c9830926aa251c0af7bd96f31ea5b2e280a0e6d5bdc02075ea4c6",
+          "component": "lmf_quant.strategies.indicators.spec:IndicatorParams"
+        },
+        {
+          "hash": "fc0a5fd824eb8ec7f686e701403325691eac68c714b0c1ac5c96760167a0547b",
+          "component": "lmf_quant.strategies.indicators.spec:IndicatorSpec"
+        },
+        {
+          "hash": "8359abe2cbdec931b9f094463621e8d7acb0e919d0c76c9f74b33879acc9eab3",
+          "component": "lmf_quant.strategies.indicators.spec:InvarianceClass"
+        },
+        {
+          "hash": "e15eef3f61b1d0ad48982b280b67b9a6977f40ebc7f03ae877136789c3241ebf",
+          "component": "lmf_quant.strategies.indicators.spec:Kernel"
+        },
+        {
+          "hash": "9ac78d0c14e4be24ceaf64881710314474fe33299444b953a14dbbb9635759df",
+          "component": "lmf_quant.strategies.indicators.spec:_CODE"
+        },
+        {
+          "hash": "2de79e5fde579efc26d168cccdb1063e112dc42f5d5a085d57fa5c0bbab363df",
+          "component": "lmf_quant.strategies.indicators.spec:_OUTPUT"
+        },
+        {
+          "hash": "348aa8099181c7c8ae3dc1a6de7a167686d46771a9e9c3b9a47aeddfe879615d",
+          "component": "lmf_quant.strategies.indicators.volatility:ATR"
+        },
+        {
+          "hash": "efa98cdeaeabb691d552408b43c195fab39ba495ebc2cab3489b2ad283cceb27",
+          "component": "lmf_quant.strategies.indicators.volatility:AtrParams"
+        },
+        {
+          "hash": "082af3e3b91d92c24267b4ee7faf31406c9586f4690c6778b4d58a5450a2e55e",
+          "component": "lmf_quant.strategies.indicators.volatility:BOLLINGER"
+        },
+        {
+          "hash": "d138c7699a82b3f84df8679108ef3828e84aea5d0f9e8632e844437077275752",
+          "component": "lmf_quant.strategies.indicators.volatility:BollingerParams"
+        },
+        {
+          "hash": "11ce39fadad53437aa2f74bf5075bf28c32bd6a5b62a8c678bf6c72c90476c61",
+          "component": "lmf_quant.strategies.indicators.volatility:NoParams"
+        },
+        {
+          "hash": "c428aed3919048177858b2f712e724119cf023eef040941b9e3a661f1fb1bb1a",
+          "component": "lmf_quant.strategies.indicators.volatility:TRUE_RANGE"
+        },
+        {
+          "hash": "72b0f47b3dfeb360c225fb170b7b3b3df84d6cda2eafd60365802775e7435e6f",
+          "component": "lmf_quant.strategies.indicators.volatility:VOLATILITY"
+        },
+        {
+          "hash": "701b2b4316bf248800b0ceb2965fcf94bda6f11af79a01a12ede0aa47e4afdc0",
+          "component": "lmf_quant.strategies.indicators.volatility:VolatilityParams"
+        },
+        {
+          "hash": "871486b21f25110ac6ca7ebd6c2919f660bb4f668e9a3a119f32b45be6d07831",
+          "component": "lmf_quant.strategies.indicators.volatility:ZSCORE"
+        },
+        {
+          "hash": "2c3a14697c0664e84074d2dd9f9de4fa50c462163ec15ee356d1da8dae356be3",
+          "component": "lmf_quant.strategies.indicators.volatility:ZScoreParams"
+        },
+        {
+          "hash": "2d99ab32d4fbaa81ca8385bbbce86919b11ddc37c1cb3aa61841550473c1f541",
+          "component": "lmf_quant.strategies.indicators.volatility:_atr"
+        },
+        {
+          "hash": "915a3d3785dbc547cd8db3494a23421ce69fbf3bdb3f990183cf8b72b37298f7",
+          "component": "lmf_quant.strategies.indicators.volatility:_bollinger"
+        },
+        {
+          "hash": "fd7e53dbf8b6536c1dadae3cbab82f76dbcbb8bc0dac13a3b9f9227cb04c0b95",
+          "component": "lmf_quant.strategies.indicators.volatility:_returns"
+        },
+        {
+          "hash": "36914341d163f5d4f49e4cb323e959b63704752bb73f55938d1360a8ca77cb6b",
+          "component": "lmf_quant.strategies.indicators.volatility:_tr"
+        },
+        {
+          "hash": "038961178aba4253ffb3e1cced464fed5309f584b7507a541560d377568a3962",
+          "component": "lmf_quant.strategies.indicators.volatility:_true_range"
+        },
+        {
+          "hash": "1949cd8e52181b4ef600d63765925a049b6e128efcf165676f5e0a422527cc5f",
+          "component": "lmf_quant.strategies.indicators.volatility:_volatility"
+        },
+        {
+          "hash": "86f4fdcd3053466b30b654ff1c71dab71024b9b2b2bc8427fe54156938f82732",
+          "component": "lmf_quant.strategies.indicators.volatility:_zscore"
+        },
+        {
+          "hash": "11ce39fadad53437aa2f74bf5075bf28c32bd6a5b62a8c678bf6c72c90476c61",
+          "component": "lmf_quant.strategies.indicators.volume:NoParams"
+        },
+        {
+          "hash": "de0c7740f5e6e8e437330a92c966838c283ad5cd806561c5c8960ea6be40d218",
+          "component": "lmf_quant.strategies.indicators.volume:OBV"
+        },
+        {
+          "hash": "af0318d6d3044ab22fe3b1b9e726365a25d983c57fa804bac20f3e644627dbd4",
+          "component": "lmf_quant.strategies.indicators.volume:RELATIVE_VOLUME"
+        },
+        {
+          "hash": "a72db6efabe592c1ae47758a6d6e61060cd30ed91a4169aac1ab9d1a4071faf1",
+          "component": "lmf_quant.strategies.indicators.volume:VOLUME_SMA"
+        },
+        {
+          "hash": "c7db104b84965110810923cad8093670b1e56a7eafc98131554698e60efd1b3d",
+          "component": "lmf_quant.strategies.indicators.volume:VolumeWindowParams"
+        },
+        {
+          "hash": "43c2d91df40ac1fba4e7dbe4c3150576093a13977299961b5a200e10765d89ca",
+          "component": "lmf_quant.strategies.indicators.volume:_obv"
+        },
+        {
+          "hash": "4f8e0b1303065106253e9992085dbe0adf2a87867c67916b4d30d9560e243462",
+          "component": "lmf_quant.strategies.indicators.volume:_relative_volume"
+        },
+        {
+          "hash": "50661199ff4e7c0e0163b393f4ba33e2e0c99f8d68d292f0311051d16518e9a3",
+          "component": "lmf_quant.strategies.indicators.volume:_volume_sma"
+        },
+        {
+          "hash": "f971ea178484e206baaaaae5a43782a68f3a8ec68b98d0e1d972ae6dd0900909",
+          "component": "lmf_quant.strategies.rule_builder:RuleBuilder"
+        },
+        {
+          "hash": "2ad2d30509f24c5fc9d7b0ea80b66db050a1a7c7d9c90bfc4f0e3648df26e792",
+          "component": "lmf_quant.strategies.rule_builder:RuleBuilderParams"
+        },
+        {
+          "hash": "98fdd2e225d79b8336628fcf12e9602e79507723181b6c40542ac6e0e8b5c02d",
+          "component": "lmf_quant.strategies.rule_builder:canonical_parameters"
+        },
+        {
+          "hash": "594ec5d4675e0b3ff0dbc7d35a016565b3ecbb384cae2a6a4348e540fce2b456",
+          "component": "lmf_quant.strategies.rule_builder:interpreter_report"
+        },
+        {
+          "hash": "56783741bc63abbaf686c3237bdcde105c2ac65f66c830f8fda2b73a367b10c9",
+          "component": "lmf_quant.strategies.rules.canonical:READERS"
+        },
+        {
+          "hash": "013f649a731163fd8702b60cd508c2d66ab9be9ceed368fc7e6be0a09b0f532c",
+          "component": "lmf_quant.strategies.rules.canonical:WRITERS"
+        },
+        {
+          "hash": "e5a2138664c04ee4a5f7d3ea88965411dc93b52344096e1f300a9fa00e3adcd6",
+          "component": "lmf_quant.strategies.rules.canonical:_V1_FIELDS"
+        },
+        {
+          "hash": "70e03ee6fbe89faacb95564b09f5f0457b69f4b63091eb2c8acc1dcf79620f66",
+          "component": "lmf_quant.strategies.rules.canonical:_v1_node"
+        },
+        {
+          "hash": "12c0fd98204707c6459c57077f2f433423e0015e99f6e201c825f3f646509530",
+          "component": "lmf_quant.strategies.rules.canonical:_v1_number"
+        },
+        {
+          "hash": "9396222872582b0e60c6ebe21ace4319419841410abd8055475bd3cf788e8886",
+          "component": "lmf_quant.strategies.rules.canonical:_v1_string"
+        },
+        {
+          "hash": "fcedf0d42a4cf249fed4c986771558449e8592bda922fb96d8905bc41b559106",
+          "component": "lmf_quant.strategies.rules.canonical:_v1_value"
+        },
+        {
+          "hash": "54d80254ee44057c045e8426cc11c377aabf626af81a7507ae4ed5eb81545c52",
+          "component": "lmf_quant.strategies.rules.canonical:canonical_json"
+        },
+        {
+          "hash": "13dca27fcb9f0f262d3f168146e69d635fb9868f72e7da83af153517975a0875",
+          "component": "lmf_quant.strategies.rules.canonical:canonical_text"
+        },
+        {
+          "hash": "fca049de1a85cba168931685ef0054eca57ebd409927e5db5f8235a539e39d06",
+          "component": "lmf_quant.strategies.rules.canonical:definition_hash"
+        },
+        {
+          "hash": "fc1677cbbb00395d00930144726df7c26a70b27dc991c91a3d735f402e3e83ae",
+          "component": "lmf_quant.strategies.rules.canonical:read_definition"
+        },
+        {
+          "hash": "ac838d7dc1333d7d16e731c62734569a4c8a758d18988c795a2c3ec1837e2f94",
+          "component": "lmf_quant.strategies.rules.canonical:write_v1"
+        },
+        {
+          "hash": "73b5a41b7d4a7bbd30d06f68a8bf7c91758d5dbfca968afbb8f20f13b7b8b2f7",
+          "component": "lmf_quant.strategies.rules.evaluate:Tri"
+        },
+        {
+          "hash": "5b8f7c46536daa14e5b1750b30bf63656e18d6da69b39fd59461fe4959f2d18e",
+          "component": "lmf_quant.strategies.rules.evaluate:_CONDITIONS"
+        },
+        {
+          "hash": "502055ebcc6015e7954cca3a8a1f14e812c8979754e9557ef0251fdc41bbc46c",
+          "component": "lmf_quant.strategies.rules.evaluate:_CROSSES"
+        },
+        {
+          "hash": "53498367a736f6a1b3fe06d1b5775c12ed4c2532b49a97e7d953413bb42a10d6",
+          "component": "lmf_quant.strategies.rules.evaluate:_Ctx"
+        },
+        {
+          "hash": "fb24392d93421e7826056e42df21d291e05fc04ae787b0cb06a66a74a32148be",
+          "component": "lmf_quant.strategies.rules.evaluate:_OPERANDS"
+        },
+        {
+          "hash": "14180ad5d99b7322b660ed4c18510a90fcbf1bc3258fbba28003a1d29e9c1df5",
+          "component": "lmf_quant.strategies.rules.evaluate:_ORDER"
+        },
+        {
+          "hash": "3ade2e741834f59231c86ea0d176e4211523ebdd898129c20addf8233f7538ff",
+          "component": "lmf_quant.strategies.rules.evaluate:_call_key"
+        },
+        {
+          "hash": "09ee89c0d4054f137e012d4e8cebd0904d281d407d655b3205c456841e13b333",
+          "component": "lmf_quant.strategies.rules.evaluate:_condition"
+        },
+        {
+          "hash": "2198557666ff4e342792a589438950c7cf3eb93c8f737d279c1a5188d2374b33",
+          "component": "lmf_quant.strategies.rules.evaluate:_eval_and"
+        },
+        {
+          "hash": "128dbcbd89b6dcbd02ce23bde142c1f31890e17a7b72afe6715d7ada72c9ff52",
+          "component": "lmf_quant.strategies.rules.evaluate:_eval_compare"
+        },
+        {
+          "hash": "ecd99234c11a6912f813f3ffdeb94e7aea72c7d060b2a9189cacb9f12a045281",
+          "component": "lmf_quant.strategies.rules.evaluate:_eval_not"
+        },
+        {
+          "hash": "0f73f532ed7239c93fc2b7c4f44ac6404f7cca00506c0d3d0d89ace5c7c747cb",
+          "component": "lmf_quant.strategies.rules.evaluate:_eval_or"
+        },
+        {
+          "hash": "78d7262e6797e070c48757a4d920b66afe2c6dc47c589dc8f4d1d020d38677e9",
+          "component": "lmf_quant.strategies.rules.evaluate:_eval_persist"
+        },
+        {
+          "hash": "f6e8c6c5893b980d8f4934bd8c1495f8463178da4ae671c0a08aeaba2f47b324",
+          "component": "lmf_quant.strategies.rules.evaluate:_ge"
+        },
+        {
+          "hash": "0554597849211d3528251efeea981d1a988b2858dcad255b81a3c0e6397d46a8",
+          "component": "lmf_quant.strategies.rules.evaluate:_gt"
+        },
+        {
+          "hash": "a6789432bcec8bbda9f4a9cb017c1e199953f19a86a64ed16c8b01a76b195e23",
+          "component": "lmf_quant.strategies.rules.evaluate:_known"
+        },
+        {
+          "hash": "921df274fe02063a151eeb336c4b22d37e98bd798b6d80da508bda3410fadf13",
+          "component": "lmf_quant.strategies.rules.evaluate:_le"
+        },
+        {
+          "hash": "177d014ec5a007a853987266924e889477dea361f11b4ffe5690ae0e3a33d139",
+          "component": "lmf_quant.strategies.rules.evaluate:_lt"
+        },
+        {
+          "hash": "f47f06e3ece7cf21cb822d6b4c53196c6a6087c378397bac5d477f47863bb14f",
+          "component": "lmf_quant.strategies.rules.evaluate:_needed"
+        },
+        {
+          "hash": "06e1b7085b40abd6dee15d647a9891eb1c7329dd5cf2324d9ed8baed06882557",
+          "component": "lmf_quant.strategies.rules.evaluate:_operand"
+        },
+        {
+          "hash": "5fb80c044e4d80fcb5c96b6db8e1a862c63d3c5a02f801f246ee71866961b65b",
+          "component": "lmf_quant.strategies.rules.evaluate:_operand_constant"
+        },
+        {
+          "hash": "99ba2cc09488e06611ae94f1ef8ba7d67177838fc0cd06c60ba9e8a0dd5d4a74",
+          "component": "lmf_quant.strategies.rules.evaluate:_operand_indicator"
+        },
+        {
+          "hash": "86fe36b4a7141e51af63306155bb61fbb12c5a541ebb841a3da282ef8b299ff3",
+          "component": "lmf_quant.strategies.rules.evaluate:_operand_price"
+        },
+        {
+          "hash": "0a3e444fc70de0f9532fde10c39c2ba11557ff00c48488584d3dac5332c9634a",
+          "component": "lmf_quant.strategies.rules.evaluate:_operand_scaled"
+        },
+        {
+          "hash": "24c464853f3cdab2244879e60fb67fe08a777032010a897e5a1439377c36be75",
+          "component": "lmf_quant.strategies.rules.evaluate:_window_count"
+        },
+        {
+          "hash": "57afb7d5c794cabd2c7d3f91b34d96eaadcd3e3ce29d1c5ff9b1135bb53a8912",
+          "component": "lmf_quant.strategies.rules.grammar:<module-level>"
+        },
+        {
+          "hash": "fc71f5a1194a1afd9b15d780d60a0a5c069578281b2425ecebfe98c8ec2723c6",
+          "component": "lmf_quant.strategies.rules.grammar:ANY_NUMBER"
+        },
+        {
+          "hash": "b07a3381f6b1db3e69b5225c626dfa3be1b98beb28449b7371daf288c1f2c390",
+          "component": "lmf_quant.strategies.rules.grammar:ATR_MULTIPLE"
+        },
+        {
+          "hash": "ddba5d4dc3062c2f6b39b38a6ac7bf968d5282042035e154c85be77cdda86935",
+          "component": "lmf_quant.strategies.rules.grammar:And"
+        },
+        {
+          "hash": "e879ea96ad047b8aec71ed761b25e4a70e8dbaaa3a61f1f48327f3f32bce604f",
+          "component": "lmf_quant.strategies.rules.grammar:AtrStop"
+        },
+        {
+          "hash": "95ec5b7b448f511087a4c87cb755268fe1f2f25cd4791e682b8910dbf38cf7e0",
+          "component": "lmf_quant.strategies.rules.grammar:Bool"
+        },
+        {
+          "hash": "ef6a7118d0b43f53a55802395752d2aee1b41c3748ae5a386060772edfa095f7",
+          "component": "lmf_quant.strategies.rules.grammar:CODE_PATTERN"
+        },
+        {
+          "hash": "5f4cbca79c37ccdd7de23a096b4399d59cd2c343839525408ec887fb9ba54ff8",
+          "component": "lmf_quant.strategies.rules.grammar:COMPARISON_OPS"
+        },
+        {
+          "hash": "d3def976605ef6cc462c1e74c34a689f71ca87f7c94d907da877d548a25e3866",
+          "component": "lmf_quant.strategies.rules.grammar:CROSS_OPS"
+        },
+        {
+          "hash": "153dafefc67d8047ac9bc36c02c51ce77791693a16d0bf0716c0da9da4e2abf7",
+          "component": "lmf_quant.strategies.rules.grammar:Code"
+        },
+        {
+          "hash": "67e944d482b4ebae988f55ab9991e9cda94da5f343b53ad9093d507f77c5a7fe",
+          "component": "lmf_quant.strategies.rules.grammar:Compare"
+        },
+        {
+          "hash": "855878f5c5fc1d527bafacf9fb395de6f2560d148b4988faaf42b496fdafc4c4",
+          "component": "lmf_quant.strategies.rules.grammar:Condition"
+        },
+        {
+          "hash": "441d842536f219ba47592853424bbe8127a11b37748828021f40e9ee6f3b917e",
+          "component": "lmf_quant.strategies.rules.grammar:ConstantOperand"
+        },
+        {
+          "hash": "035b44053d55c4ac05c98a9074c9cfc152a974ad4cbd10ac25e1a68d115ad34a",
+          "component": "lmf_quant.strategies.rules.grammar:EXIT_KINDS"
+        },
+        {
+          "hash": "27f8774adccd30d5ca285711261f36bedc94f2092182106015c07de47ef80e78",
+          "component": "lmf_quant.strategies.rules.grammar:EqualWeight"
+        },
+        {
+          "hash": "fdb9ca5c3aee960d8096de4b5d11e1ef66358979b3456fdcaff12f32b7c48b98",
+          "component": "lmf_quant.strategies.rules.grammar:ExitRule"
+        },
+        {
+          "hash": "eac0d6fce323d6cc2c93c263e0ba814d39baabeb57da57b0fdc7d1417375047a",
+          "component": "lmf_quant.strategies.rules.grammar:FRACTION"
+        },
+        {
+          "hash": "c4c2954dc3a50dad732f4865e28e01ae6a376f4b02e416dc856e74b7e44c3b4a",
+          "component": "lmf_quant.strategies.rules.grammar:FixedFraction"
+        },
+        {
+          "hash": "06b83e37d1c099d58c82f7b2edad84d9f278010c41c0ee8ce77183785059a208",
+          "component": "lmf_quant.strategies.rules.grammar:FloatParameter"
+        },
+        {
+          "hash": "f40db3c4a7f291ee08aa3abad666e95ca5532f54f40faf448a76f8a74a2670f7",
+          "component": "lmf_quant.strategies.rules.grammar:IndicatorOperand"
+        },
+        {
+          "hash": "3568828ba52e3655bb4010c90b3e9aec3943626f0a0fbf664f8cf13ceabdfeca",
+          "component": "lmf_quant.strategies.rules.grammar:Int"
+        },
+        {
+          "hash": "5da70280398e19127bac1b082bfea41cf9c3eb49ddfc2d818d5ac4644f62f2c8",
+          "component": "lmf_quant.strategies.rules.grammar:IntParameter"
+        },
+        {
+          "hash": "1acf199ce410154dd24870a38e5630331f32bbb6d61ab44daa9d959206e37ebf",
+          "component": "lmf_quant.strategies.rules.grammar:Interval"
+        },
+        {
+          "hash": "3073d0ec0cc74d6d23bcb424767d5b29f90038da9c23d32c717ae3ce4b8dcc3a",
+          "component": "lmf_quant.strategies.rules.grammar:Issue"
+        },
+        {
+          "hash": "a7f23b6cfd95a9a7b7c3d5bed42468c47cf2f6225da48e34e96185e95522364c",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_ATR_PERIOD"
+        },
+        {
+          "hash": "789a7c0884cceefe4d27400afc0b1b3864f4a2f916077793f074cdaee4c5ec54",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_COOLDOWN"
+        },
+        {
+          "hash": "a9d8d2be5d7c8e3495d4333ee13bdb98fe9cdd1517ceaf3c71486da44e89dad9",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_DEPTH"
+        },
+        {
+          "hash": "d162bc8d5c0f61e5dd9ae23bd5b8267b54ff51ba6f095a32ef9a30727e086cb6",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_GROUP"
+        },
+        {
+          "hash": "2544e55d915bd8e9a504c96ca7d398fc846c75a052f38fc20fb9bf68e662bf55",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_INDICATOR_CALLS"
+        },
+        {
+          "hash": "2704bedf7be9b3faa920068ac160b9fc492dfb5dd5d73964c008fc390489be7b",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_LAG"
+        },
+        {
+          "hash": "d4e9a9437a37bfc04d214ebfa550ae06cfe8ad1aab9684cbe684427449d04ce0",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_LITERAL_RANGE"
+        },
+        {
+          "hash": "a74a53338f1031b02db4e577822f14d464b1be602c7b1ff6ce56cf5c64f570cb",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_MESSAGE"
+        },
+        {
+          "hash": "55a43b59079f37f625458e44d19fd6c564c0b9a2fc40a7147eadd64f1f9116c5",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_NODES"
+        },
+        {
+          "hash": "37d4b31b210ec75c7b2a18e4a06278413523eebee2bf35713d6c62e60305b0ef",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_PARAMETERS"
+        },
+        {
+          "hash": "c75b4454f2f8c1020f1306a63882e6c4aed0549efc9cf38f1b7042d25d001b10",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_PERSIST"
+        },
+        {
+          "hash": "ef9c4d8bd44b9c07293c243d70ef35d244ad3e729ca3494e2b440190ee70b5c8",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_POSITIONS"
+        },
+        {
+          "hash": "066d0dadb92bcb802748783bec974c35a5c8b2b2c41a5f5c6b8afac876336bd7",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_RAW_CONTAINERS"
+        },
+        {
+          "hash": "4b30c6c608a2e8cfc1ec7a3b5bcc560c78a237ab117638dc4736be7096fd0ded",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_RAW_DEPTH"
+        },
+        {
+          "hash": "80515c9feb868bd5abcb3b0f21814c0eae23f3529fa08758a3403ec4872888c1",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_RAW_TEXT"
+        },
+        {
+          "hash": "21c63628be725e2340bfff9102e2a436445479afa5a488a60c01829982359d06",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_RAW_WIDTH"
+        },
+        {
+          "hash": "806a47b84ff461885021b69eb41aa286e576a498942a6630c0e6a616925284f8",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_REFS_PER_CALL"
+        },
+        {
+          "hash": "0a6d43e853ff21ac7deacb1c76ba6598f32e375d6119bfd4d75714ef33c0f37b",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_TEXT"
+        },
+        {
+          "hash": "e9fc6684efa457511fe4587c752995338faef1f3b5e357c3f9f0e8b8d156d3df",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_TIME_STOP"
+        },
+        {
+          "hash": "ec498cdc0b83fa3794b54a558af95f70e3ccdfe142446632510b5ff6096a3f27",
+          "component": "lmf_quant.strategies.rules.grammar:MAX_WARMUP"
+        },
+        {
+          "hash": "503204e168fcaf7fd4f20a9ac3568351c73ad01fbedc6b6fe4c4d7cfe0ec542b",
+          "component": "lmf_quant.strategies.rules.grammar:NAME_PATTERN"
+        },
+        {
+          "hash": "0c51ecfb370e48fd6cd6d7efc7a6b8659b5512a4d8f0f117948d98a25190cb4e",
+          "component": "lmf_quant.strategies.rules.grammar:Name"
+        },
+        {
+          "hash": "789e47e001ea471187877a767e2d6d43737a95bc3fbecf8c59cc68359daed52f",
+          "component": "lmf_quant.strategies.rules.grammar:Not"
+        },
+        {
+          "hash": "c91a7a6cb26ddbf828e12402356e01abbaf46e3b286d6a1c1da4d017c030d510",
+          "component": "lmf_quant.strategies.rules.grammar:ORDER_OPS"
+        },
+        {
+          "hash": "58e3c1283081d18282783129dce94c545c7e34a31074e2c1408cded1323a1a22",
+          "component": "lmf_quant.strategies.rules.grammar:Operand"
+        },
+        {
+          "hash": "043937e1537811bc2da7b6913604c96725ec70eb5b60ae97cb8abcca2cd5cfbc",
+          "component": "lmf_quant.strategies.rules.grammar:Or"
+        },
+        {
+          "hash": "0321eeff81b1ac51d91dbeab75c1797107714188661b896811a7490980d3e7db",
+          "component": "lmf_quant.strategies.rules.grammar:Parameter"
+        },
+        {
+          "hash": "900a83c00584a56954c2855b455d5045ddc9c900793054f5b9d6a78ebbbd7e9f",
+          "component": "lmf_quant.strategies.rules.grammar:Persist"
+        },
+        {
+          "hash": "ab86d055bc05892c1bb261ca310d0aea381203c45e489b5a5a27a58875df8560",
+          "component": "lmf_quant.strategies.rules.grammar:Position"
+        },
+        {
+          "hash": "21ce59099efba49e2c421b955471444ec543bd5565a2581725d6778e199553ee",
+          "component": "lmf_quant.strategies.rules.grammar:PriceOperand"
+        },
+        {
+          "hash": "ab487a545e450aa58f4ed958fd0519cf6f6fc757f9ad519e0745aa6185bc1838",
+          "component": "lmf_quant.strategies.rules.grammar:REF_PATTERN"
+        },
+        {
+          "hash": "4df8c9dc73f00a4ab65a4d039c5523ead703d9b002d6f3037abd7a4b8ccecda2",
+          "component": "lmf_quant.strategies.rules.grammar:RESERVED_NAMES"
+        },
+        {
+          "hash": "bf3f0d5dbf1b4ce9cfced6a22a541eca925c911d6a5bb1b3ee4fc0a0e8404694",
+          "component": "lmf_quant.strategies.rules.grammar:Real"
+        },
+        {
+          "hash": "5f6f9355c0508886d2ddbbc346325513714bf746beb6e0b1dab52e16fc3da5c8",
+          "component": "lmf_quant.strategies.rules.grammar:Reversal"
+        },
+        {
+          "hash": "91d6681b7d0160f10d088df3faac0735a9c39f67e71ecd5f76f83e061aeaa9b4",
+          "component": "lmf_quant.strategies.rules.grammar:RuleTree"
+        },
+        {
+          "hash": "d9d49b3cfa2bca81abfd6b2554435a82160a2a313f6c423c6ce1013e679a8a77",
+          "component": "lmf_quant.strategies.rules.grammar:RuleValidationError"
+        },
+        {
+          "hash": "5ebfa10c6adf78a781c7b6ddfecacaa0e9bc24ad31b69a0a09ff140bdbb65953",
+          "component": "lmf_quant.strategies.rules.grammar:SCALE_FACTOR"
+        },
+        {
+          "hash": "5aef9d72723f3067b6211e7b8c1aaaa42093d0c161b891ab36851c159fd14075",
+          "component": "lmf_quant.strategies.rules.grammar:Scalar"
+        },
+        {
+          "hash": "72b8b62a44fde3234f512712d9de1793cff83b227fd6416c219aeaceffd21151",
+          "component": "lmf_quant.strategies.rules.grammar:ScaledOperand"
+        },
+        {
+          "hash": "b32d87cb0455e2dc71b940c9222dc4f8a1813c42b624f04149002abd361dc635",
+          "component": "lmf_quant.strategies.rules.grammar:Sizing"
+        },
+        {
+          "hash": "0d7e3b943d2557ed11e78f31d4d515885fe689aacb1271e2934273fdcc4c933e",
+          "component": "lmf_quant.strategies.rules.grammar:StopLoss"
+        },
+        {
+          "hash": "5e1ae18e5f524e372b616de4ae7c799b263c0067013427fc1405da71585cc6fc",
+          "component": "lmf_quant.strategies.rules.grammar:TAKE_PROFIT"
+        },
+        {
+          "hash": "dd36421c7baa9836cb6f23db1c4cbf87ffeedeb1c725711726a5b8f31b012582",
+          "component": "lmf_quant.strategies.rules.grammar:TARGET_VOL"
+        },
+        {
+          "hash": "647040cf8a2fbf4f42cdda772918f98c5584f825a96b64a973b40ca05ea58872",
+          "component": "lmf_quant.strategies.rules.grammar:TakeProfit"
+        },
+        {
+          "hash": "f65b4a0c444340846b3e5474021c99136d646198c18f9ca7628a574817231b62",
+          "component": "lmf_quant.strategies.rules.grammar:TimeStop"
+        },
+        {
+          "hash": "0624c1b6e3029b9b9df08820679f2599e4f08e2fa191b44e3bf90553173b3db0",
+          "component": "lmf_quant.strategies.rules.grammar:TrailingStop"
+        },
+        {
+          "hash": "8f3345e93c3d80ee8215a4aa0f971d1faf198a240afef3987749b34abb861ab7",
+          "component": "lmf_quant.strategies.rules.grammar:VolatilityScaled"
+        },
+        {
+          "hash": "00706ee2816719572f984fc64e3ea1c31a49f4b79eb9f03696550dba4ce14215",
+          "component": "lmf_quant.strategies.rules.grammar:WEIGHT"
+        },
+        {
+          "hash": "4d2fa06a120a51793b44bbc2b4f2c580259bce748276c94b08607801197bc6aa",
+          "component": "lmf_quant.strategies.rules.grammar:_Node"
+        },
+        {
+          "hash": "8d10bd4e6a082d138b5a1b6149157b0618fb925b022d7ca752a9697907f188b7",
+          "component": "lmf_quant.strategies.rules.grammar:_REF"
+        },
+        {
+          "hash": "06a843847d69dde45577e3fc391c3b0ed5b1fa96329b2cc5cc47bbe1fa798ad2",
+          "component": "lmf_quant.strategies.rules.grammar:_REF_SCHEMA"
+        },
+        {
+          "hash": "7e6b2cf41ec8ff80a41afbb0470a8034c22e1b5d97ac5dd8ce722a8f4ffadc9b",
+          "component": "lmf_quant.strategies.rules.grammar:_cut"
+        },
+        {
+          "hash": "6816abd9ff26e7069fcdc616ad2e44ba5b64f5f74eeb359cfc21b6d024a6a926",
+          "component": "lmf_quant.strategies.rules.grammar:_number"
+        },
+        {
+          "hash": "49205427f23ecee8bd3012d32e4f4de5a3fd32613925db734239326c6443ebdd",
+          "component": "lmf_quant.strategies.rules.grammar:_ref_or_raise"
+        },
+        {
+          "hash": "9d9939d867e1de624fee925ace2466e89795a0bfc1fb12e7f55c6eb00fa7155e",
+          "component": "lmf_quant.strategies.rules.grammar:_scalar"
+        },
+        {
+          "hash": "1e477cff0145deb654f9e1a18fe8a86d5e49fd6f21269d18ee1c3ec57c5be532",
+          "component": "lmf_quant.strategies.rules.grammar:_strict_bool"
+        },
+        {
+          "hash": "ff80f50b0d547e43b034491b016f910d4f527e32d8a0b4bf942cd1e0a48f9402",
+          "component": "lmf_quant.strategies.rules.grammar:_strict_float"
+        },
+        {
+          "hash": "d2fb7cc989fc6ac298aab7dbd1cadb56b961804797db9f07446b05795c9d5e90",
+          "component": "lmf_quant.strategies.rules.grammar:_strict_int"
+        },
+        {
+          "hash": "35dcce12384bcec8d8b15c906dde7c01b98ab5961c659bd2e2775cb664ea1a45",
+          "component": "lmf_quant.strategies.rules.grammar:int_or_ref"
+        },
+        {
+          "hash": "dfd9ac6a4dab5a85002dd0012e54a8346b6d1151ddf714536a0e4edf833c25f0",
+          "component": "lmf_quant.strategies.rules.grammar:is_ref"
+        },
+        {
+          "hash": "7b9b5baec347599cf644ceefc36d8a119af6c9d3c66c6e423cbae944ff2695f9",
+          "component": "lmf_quant.strategies.rules.grammar:issues_from_pydantic"
+        },
+        {
+          "hash": "c67b005e4b1f46515bead662b5dde9cb468e4215af708aded5083109519e9b8d",
+          "component": "lmf_quant.strategies.rules.grammar:join_path"
+        },
+        {
+          "hash": "afb730fc6626610b59f67a973ec3ef0fd8e87501315c5aeac2de2ecd77400347",
+          "component": "lmf_quant.strategies.rules.grammar:num_or_ref"
+        },
+        {
+          "hash": "808d8b4352011c07fa771312c014cc28be7708817a8686fcbba6845880351884",
+          "component": "lmf_quant.strategies.rules.grammar:prescan"
+        },
+        {
+          "hash": "6c16acb9f14d5cf787544acdb1fdc8675924a206b091cbe0a11c04a3cdd56543",
+          "component": "lmf_quant.strategies.rules.grammar:read_v1"
+        },
+        {
+          "hash": "a6d584a2ec1aeeacd1dfb92b9f792cf144e08d4c6373f42819c516632b831286",
+          "component": "lmf_quant.strategies.rules.grammar:ref_name"
+        },
+        {
+          "hash": "ac0ebea2d9591a29f1fc59a74b5e32abeb5c25be171db68427c4c1609681cee5",
+          "component": "lmf_quant.strategies.rules.validate:OperandInfo"
+        },
+        {
+          "hash": "1601135ad12b40205bff9ebae2d5226d3ba131c1110bb0f6e935f67f54ff10cb",
+          "component": "lmf_quant.strategies.rules.validate:Path"
+        },
+        {
+          "hash": "ff10e45d6c03e158fc30392d135976bd7057f4b436d944e6cb7df7aa4b97ca82",
+          "component": "lmf_quant.strategies.rules.validate:ValidationReport"
+        },
+        {
+          "hash": "b70cd13d87a6b4f46fbeb6444efaa8521b06c9dab044b107537af365d329afb8",
+          "component": "lmf_quant.strategies.rules.validate:_CONDITION_CHECKS"
+        },
+        {
+          "hash": "5ab2253ba6cf59874ccd7dff6554561ae8d15b923492f088e1a876bbf2e3ec21",
+          "component": "lmf_quant.strategies.rules.validate:_Ctx"
+        },
+        {
+          "hash": "785002ec8c2979b80dddeda0011bb23675d45403f7d8e9be4173d9214a3f767f",
+          "component": "lmf_quant.strategies.rules.validate:_EXIT_CHECKS"
+        },
+        {
+          "hash": "88ba566b528098cc6e323130ee97e532316e8f2c4788341996018a6406412b68",
+          "component": "lmf_quant.strategies.rules.validate:_OPERAND_CHECKS"
+        },
+        {
+          "hash": "6b903d58a159dc8eb6aefda7805a97677585b5b7505611f5525808bc4e6dab48",
+          "component": "lmf_quant.strategies.rules.validate:_SIZING_CHECKS"
+        },
+        {
+          "hash": "548b6ac0f9312a0c52f290af11b823cc2c50a9ace0881ce2eaecdb8903851492",
+          "component": "lmf_quant.strategies.rules.validate:_WARMUP_CONDITIONS"
+        },
+        {
+          "hash": "9875f3283d27ea40bb176dcaa9b97b830326443283642d38a9a3a2cd3d5e9367",
+          "component": "lmf_quant.strategies.rules.validate:_WARMUP_OPERANDS"
+        },
+        {
+          "hash": "52ff5186c14c8f7c7258e4101eaca08ed1779ccd1d8e1373079eac20e1723cbe",
+          "component": "lmf_quant.strategies.rules.validate:_additive_invariant"
+        },
+        {
+          "hash": "c48905816577495d0ff2a0e4e46807af47a9569b985044abc0565d306276ee8f",
+          "component": "lmf_quant.strategies.rules.validate:_annotation_args"
+        },
+        {
+          "hash": "523b23f0e877c293f34d391411754bed5a59c96d64a43cc5957e6a549d0d5320",
+          "component": "lmf_quant.strategies.rules.validate:_assignments"
+        },
+        {
+          "hash": "fba0d6604b9871f89aa439d32f97522608a65da1ac9cbc712b2a294e9dc60086",
+          "component": "lmf_quant.strategies.rules.validate:_calls_condition"
+        },
+        {
+          "hash": "195a1dd5ab6a1f8e30b5796f92f6dccc2225746c81374282447b0cf4bcbbecc0",
+          "component": "lmf_quant.strategies.rules.validate:_check_and"
+        },
+        {
+          "hash": "db406b3a37d429349c3f12f10212371a531e67c6f3128708181f939bfe243fb2",
+          "component": "lmf_quant.strategies.rules.validate:_check_atr_stop"
+        },
+        {
+          "hash": "0281a62c4678ec01dfd25c767bdcc49bd6e820fd57f2425b8217b3499062889f",
+          "component": "lmf_quant.strategies.rules.validate:_check_compare"
+        },
+        {
+          "hash": "ccddf49eda5905bcca0bc363416fe02fd56a354ba76e5cf921e7d8c141adbb44",
+          "component": "lmf_quant.strategies.rules.validate:_check_condition"
+        },
+        {
+          "hash": "eb2f17d7fc6c9e223bb1c9a5977f8e28c881a764c7a1d9c82af2eb425b08942f",
+          "component": "lmf_quant.strategies.rules.validate:_check_constant"
+        },
+        {
+          "hash": "6a743555f4d812f0aa03ef76f03761f9083562aef299f9f5c7907923f4480b49",
+          "component": "lmf_quant.strategies.rules.validate:_check_equal_weight"
+        },
+        {
+          "hash": "dad06a3a7736ab0ade468c0020f3414020c7ce777861df1a424a0a34fa2fa9ac",
+          "component": "lmf_quant.strategies.rules.validate:_check_fixed_fraction"
+        },
+        {
+          "hash": "944fd3348f482efbeafb18d812ef68207c162ac176e47cb92bd22764e00190b9",
+          "component": "lmf_quant.strategies.rules.validate:_check_indicator"
+        },
+        {
+          "hash": "2885d53aeba259af24ec28360e94df29ac3c4d50f07152fb610e38bc6b42f3e6",
+          "component": "lmf_quant.strategies.rules.validate:_check_not"
+        },
+        {
+          "hash": "66d407da5c185e5c06b0d5be4b29fd879149805441a04801734232548521a24f",
+          "component": "lmf_quant.strategies.rules.validate:_check_operand"
+        },
+        {
+          "hash": "49162bd9da10355297685a44058bcd8948588dc2d07c4826b3de90580cc7f077",
+          "component": "lmf_quant.strategies.rules.validate:_check_or"
+        },
+        {
+          "hash": "020178cea617418d4a1d3c5aa731ffed696be32a7fb5fe044263b6b764d81011",
+          "component": "lmf_quant.strategies.rules.validate:_check_persist"
+        },
+        {
+          "hash": "d06d87be86b8f9ee0e346dd2f28ea697dfcccac05e5dd6ecf4652c9c80522f46",
+          "component": "lmf_quant.strategies.rules.validate:_check_price"
+        },
+        {
+          "hash": "84d043abc88cb252578d0310903c19b33a6e86212642929d6697b0def2887b67",
+          "component": "lmf_quant.strategies.rules.validate:_check_reversal"
+        },
+        {
+          "hash": "3fcebfda700633c22a167b940b4bef365784364f09aef581135368014d3d0b12",
+          "component": "lmf_quant.strategies.rules.validate:_check_scaled"
+        },
+        {
+          "hash": "a3348cebb9b0162faf8dc597d3cd329839228fb638062cf5888e1f143f580534",
+          "component": "lmf_quant.strategies.rules.validate:_check_stop_loss"
+        },
+        {
+          "hash": "4b1ff33f1385fe21c7f40121328e9a3560abbde13f23306646116406daec16e6",
+          "component": "lmf_quant.strategies.rules.validate:_check_take_profit"
+        },
+        {
+          "hash": "b0c79a126a51abb2030ed4361a2805e066886af342260d988f839a248fdfcee1",
+          "component": "lmf_quant.strategies.rules.validate:_check_time_stop"
+        },
+        {
+          "hash": "59ad9657517bb651cc552f1f8826a25da0ffd13520024c2b8e28a4f4b16dadc1",
+          "component": "lmf_quant.strategies.rules.validate:_check_trailing_stop"
+        },
+        {
+          "hash": "9c2c8080041371d4af82691d19fec452cd6c9010b55a85c89a73b46e3eec8d7a",
+          "component": "lmf_quant.strategies.rules.validate:_check_tree"
+        },
+        {
+          "hash": "dfb1b356e857ceaf97288b898deadc3f997bca6cf4d61c3ed01a30e012027650",
+          "component": "lmf_quant.strategies.rules.validate:_check_volatility_scaled"
+        },
+        {
+          "hash": "46ed6f3a637823c238528c8f1707c33f02684387aeeba20d7d0f033ee2a2f12e",
+          "component": "lmf_quant.strategies.rules.validate:_concrete"
+        },
+        {
+          "hash": "7383340660677ebece6974a6534af77678afbab821b1e0c57f935e57bb1b2077",
+          "component": "lmf_quant.strategies.rules.validate:_params_errors"
+        },
+        {
+          "hash": "cc0e049b2f17cc5765cef0cd456643dfd1a7c8771402a099d95be5941f72d0ee",
+          "component": "lmf_quant.strategies.rules.validate:_replace"
+        },
+        {
+          "hash": "0ff7a8837b49e0d10c0ddd523e55b25e6090e39777b06dfbe77e400f473ec355",
+          "component": "lmf_quant.strategies.rules.validate:_slot_int"
+        },
+        {
+          "hash": "ff7f6e3ab8c78fcf8ef5cd5249e85f5aab596193fd2e8c1ea48d5ca394e653cb",
+          "component": "lmf_quant.strategies.rules.validate:_slot_num"
+        },
+        {
+          "hash": "11eca2766cfdcffa090deeff093b84baabf0798cd932db7e2802369316033ddb",
+          "component": "lmf_quant.strategies.rules.validate:_slot_types"
+        },
+        {
+          "hash": "d8bfb7733b61d96c170defdd09e12c022117ad146a81f7113d8ff9050c5054a6",
+          "component": "lmf_quant.strategies.rules.validate:_w_and"
+        },
+        {
+          "hash": "523163dea2eeec2ca4f1ea99df0245cf43c1ff98b86d8da8e6d4486a123ac6a9",
+          "component": "lmf_quant.strategies.rules.validate:_w_compare"
+        },
+        {
+          "hash": "6a153ba9992b38fc80f43f0215e4e3e0c61a57fe695838d98a6d07cf2d1aa0ca",
+          "component": "lmf_quant.strategies.rules.validate:_w_constant"
+        },
+        {
+          "hash": "4aaa6ede28a328a0d8c6935fbac6dbd2d183155c91e5b0ad5b166926fe762ad7",
+          "component": "lmf_quant.strategies.rules.validate:_w_indicator"
+        },
+        {
+          "hash": "1c7d6be8f9f527a8e97a79e167acf9f3becdc0934921f5adc7543043e3c46c30",
+          "component": "lmf_quant.strategies.rules.validate:_w_not"
+        },
+        {
+          "hash": "590aa81b49d6f4d126862175c31ad666d9b8a1faf3a96e8fe8e819aed1fd9f60",
+          "component": "lmf_quant.strategies.rules.validate:_w_or"
+        },
+        {
+          "hash": "eff42d5a67975eaabc39f2f75a2224c4f750b1f9c7f85d25773c55adc5b52931",
+          "component": "lmf_quant.strategies.rules.validate:_w_persist"
+        },
+        {
+          "hash": "e52021dbc4e589a009ca2a0a3c5e8286aa2b0c5113beca9e129d8a25f9f593bd",
+          "component": "lmf_quant.strategies.rules.validate:_w_price"
+        },
+        {
+          "hash": "41ae7cfb2015d1b85a63bedebbfaceeea7ac86632e13fb6a90975ee697c5de7c",
+          "component": "lmf_quant.strategies.rules.validate:_w_scaled"
+        },
+        {
+          "hash": "4571473f53ac92e42aa4bfc9024d96baeb73772fdefad43ea1909cb6e6dd8eae",
+          "component": "lmf_quant.strategies.rules.validate:check_assignment"
+        },
+        {
+          "hash": "7879608e409fdbbe69f1f689835b59673da8cc142ca14eb2505994af5f8c88e1",
+          "component": "lmf_quant.strategies.rules.validate:condition_warmup"
+        },
+        {
+          "hash": "0c32ae1a0078b77b66defe6a8be4adb731cb6cb6d358e218bca71584ac5e7169",
+          "component": "lmf_quant.strategies.rules.validate:indicator_calls"
+        },
+        {
+          "hash": "8d4ac85dec8ca41b145fadca966514ba63853efbfc789c9c79484042d4607949",
+          "component": "lmf_quant.strategies.rules.validate:substitute"
+        },
+        {
+          "hash": "80658482b774999656a35ba5620db8271dfbcf0043865b08b62d86dfcede08db",
+          "component": "lmf_quant.strategies.rules.validate:tree_warmup"
+        },
+        {
+          "hash": "50cca3d80d8ae0b2873009daa4e512230f20c6d2acc45e820547000a695e2b56",
+          "component": "lmf_quant.strategies.rules.validate:validate_definition"
+        },
+        {
+          "hash": "35eda55669867b4a8f2bf8c1d39f4074cd780413dee87f49465211f5cb18e674",
+          "component": "lmf_quant.strategies.rules.weights:EXIT_REASONS"
+        },
+        {
+          "hash": "5d2319769dd1241c7ae2bae21306a37ae771ae7d4565da1b8a851fbad88f11d1",
+          "component": "lmf_quant.strategies.rules.weights:FRACTION_EXITS"
+        },
+        {
+          "hash": "73bb69443ff8bc751816a48cd4382b9f5ad56b7998f2a69d96908a3907e44301",
+          "component": "lmf_quant.strategies.rules.weights:PRICE_EXITS"
+        },
+        {
+          "hash": "70e3cac7a03d142cebc571bde04c955c9c3c4b3524d21f7906769b7d363e1b63",
+          "component": "lmf_quant.strategies.rules.weights:STALE_ROWS"
+        },
+        {
+          "hash": "a28004274af06d782b4312738baf7ff80cde96ab999b4de29ea096c5844add09",
+          "component": "lmf_quant.strategies.rules.weights:_Block"
+        },
+        {
+          "hash": "b20c40fcd176a479a593a274dc735642e48ede1e879696379a16ff448c6ded51",
+          "component": "lmf_quant.strategies.rules.weights:_EXITS"
+        },
+        {
+          "hash": "f680f1a70ddb33bd2acbb214cfe3611f750df8148b14cb0c39980570540609dc",
+          "component": "lmf_quant.strategies.rules.weights:_SIZES"
+        },
+        {
+          "hash": "a4176d97ba36f1ebbaf5a1edf6623ffeb9bedb1aadb1a26a171be684f7dcf2f7",
+          "component": "lmf_quant.strategies.rules.weights:_carry"
+        },
+        {
+          "hash": "5ed9c8053ccebce68855828e2e15b99f9caf3bee91ec52b49eefd8ebcbda71a6",
+          "component": "lmf_quant.strategies.rules.weights:_evaluated"
+        },
+        {
+          "hash": "841284e16f0fa51c1f645b63303f269cbce4a72c74f2d911a5c6defb778ef36b",
+          "component": "lmf_quant.strategies.rules.weights:_normalized"
+        },
+        {
+          "hash": "a8a1628d7e81097e8ae298a14eb8beab7bddb242173a212ff79a7d69e809bb45",
+          "component": "lmf_quant.strategies.rules.weights:_rebalanced"
+        },
+        {
+          "hash": "e8f4c90884806f40390b11eb69eea7374228a38dfb48b170fe2b6d40e093b1c4",
+          "component": "lmf_quant.strategies.rules.weights:_sizes_equal"
+        },
+        {
+          "hash": "07bdf4a79efdd9d8c5668688389679ffcc14f8e5ff6df7910a9a07245db504be",
+          "component": "lmf_quant.strategies.rules.weights:_sizes_fixed"
+        },
+        {
+          "hash": "dbed5ef179049486fd2fee6abca49357e2b58dc85641c516e57dd623094df3c9",
+          "component": "lmf_quant.strategies.rules.weights:_sizes_volatility"
+        },
+        {
+          "hash": "7c36fd86d2c91406ca8121cdb34e6776afef93191ca2951d65c69c59cc7476b9",
+          "component": "lmf_quant.strategies.rules.weights:_symbol_rank"
+        },
+        {
+          "hash": "0ad63c892006844ef26dc90a438e0be26d67160d6c6a9ec50e922aee96506248",
+          "component": "lmf_quant.strategies.rules.weights:_x_atr_stop"
+        },
+        {
+          "hash": "e94cc37206ac8c2e96e900a40d85a62555a66222d9940bbddb32c039d89163dd",
+          "component": "lmf_quant.strategies.rules.weights:_x_reversal"
+        },
+        {
+          "hash": "05578139874fb6568e4ec800853061df06afab9947164935490336b43439ff3f",
+          "component": "lmf_quant.strategies.rules.weights:_x_stop_loss"
+        },
+        {
+          "hash": "754b4f16b913f120e68a428ad3c9d4c89de5b9e8b0396a3718b4bbaea0f0aa0a",
+          "component": "lmf_quant.strategies.rules.weights:_x_take_profit"
+        },
+        {
+          "hash": "da77f44139247dbcf2674574b11daca750d6d91a887bdb6e3f2be28385b4a7dc",
+          "component": "lmf_quant.strategies.rules.weights:_x_time_stop"
+        },
+        {
+          "hash": "9e67802199254520ac0610d248e14e043705625e094253bcaac3bea67ebad369",
+          "component": "lmf_quant.strategies.rules.weights:_x_trailing_stop"
+        },
+        {
+          "hash": "1b63ea2b12a293f47e34c25eb3dd095de916b1e400becad3faf8d8f6ec8aaa88",
+          "component": "lmf_quant.strategies.rules.weights:exit_decisions"
+        },
+        {
+          "hash": "fbc9b19f6fc437606d068ccdde9fc327c0be1c562d8ba63badb10354f4d7cf91",
+          "component": "lmf_quant.strategies.rules.weights:held_state"
+        },
+        {
+          "hash": "9f67589eccee86f4c878c9fdc8298b8e1e54a4c771f6f982957d5a84222116bc",
+          "component": "lmf_quant.strategies.rules.weights:target_weights"
+        }
+      ],
+      "source_hash": "ac4b73e7a2f37641612d6ff13c7660e746832ef9ff4740be6fa8300e3b2438f7",
+      "warmup_bars": 40,
+      "exit_reasons": {
+        "basis": "exits decided by the tree's rules at the close of a bar of the period (its first bar left out: the engine starts flat there); a decision may have no trade - data that ended, a delisting, the late-entry rule, or a decision on the last bar",
+        "counts": {
+          "absent": 0,
+          "atr_stop": 0,
+          "reversal": 0,
+          "condition": 3,
+          "stop_loss": 5,
+          "time_stop": 4,
+          "take_profit": 0,
+          "trailing_stop": 0,
+          "volatility_undefined": 0
+        },
+        "by_symbol": {
+          "BLDA": {
+            "stop_loss": 4,
+            "time_stop": 1
+          },
+          "BLDB": {
+            "condition": 3,
+            "stop_loss": 1,
+            "time_stop": 3
+          }
+        },
+        "on_last_bar": 0
+      },
+      "definition_hash": "66606f4631ec8bef0b684b2c17ec494ad83cf70c42f6aabd314c44675575880f",
+      "implementation_hash": "2c802b34cdd08e89239e6ee65fd17c75b7979a4a2cc18197dfc461f4f9e86d21",
+      "implementation_scheme": "ast_v1"
+    },
+    "universe": null,
+    "benchmark": null,
+    "data_tier": {
+      "tier": "standard",
+      "policy": {
+        "decision": "2026-10-09",
+        "license_status": {}
+      },
+      "derived": false,
+      "reasons": [],
+      "version": 1,
+      "providers": [
+        "csv"
+      ],
+      "crosschecked": {},
+      "exploratory_symbols": [],
+      "unreviewed_providers": [],
+      "exploratory_providers": []
+    },
+    "portfolio": {
+      "method": "strategy"
+    },
+    "risk_free": {
+      "type": "constant_annual",
+      "value": 0.0
+    },
+    "late_entry": {
+      "rule": "renormalize_v1",
+      "need_bars": 40,
+      "prior_bars": {
+        "BLDA": 7,
+        "BLDB": 7
+      },
+      "late_assets": {},
+      "prior_pad_days": 10
+    },
+    "period_data": {
+      "end": "2021-12-30",
+      "rule": "rows in [start_date, end_date]; as-of series levels also the last row before start_date",
+      "start": "2020-01-02",
+      "inputs": {
+        "BLDA": {
+          "hash": "a46b2f99b0ed4acfb26ca01020aa8d7b5cc1f0a2c0fddf5bdbe3fa68ed03de42",
+          "rows": 521
+        },
+        "BLDB": {
+          "hash": "feea1d4185ed9e83ad27abb1d49f0c55f023c7d144754cbc40f29be214d48b63",
+          "rows": 521
+        }
+      },
+      "version": 1
+    },
+    "redemptions": {},
+    "availability": {
+      "fx": {},
+      "rule": "instant_v1",
+      "series": {}
+    },
+    "trading_bars": 521,
+    "annualization": {
+      "basis": "exchange sessions (252 1d bars/year)",
+      "periods_per_year": 252
+    },
+    "execution_rules": {
+      "version": "rules_v12",
+      "closures": "evidenced_v3",
+      "late_entry": "renormalize_v1",
+      "country_pit": "listing_country_known_only_v1",
+      "calendar_pin": "xc_4.13.2",
+      "whole_shares": "base_price_v1",
+      "attribute_pit": "available_at_v2",
+      "roll_deadline": "exchange_calendar_v1",
+      "slippage_side": "sized_side_v1",
+      "asset_class_pit": "known_only_v1",
+      "br_event_values": "br_values_v3",
+      "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+      "event_knowledge": "knowledge_v2",
+      "execution_delay": "decision_bar_v1",
+      "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+      "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+      "calendar_library": "exchange_calendars 4.13.2",
+      "history_backfill": "source_backfill_v1",
+      "nonfinite_inputs": "excluded_v1",
+      "br_disputes_table": "br_event_disputes_v1",
+      "corporate_actions": "ledger_v1",
+      "participation_cap": "adv_participation_v1",
+      "universe_delisted": "excluded_after_v1",
+      "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+      "br_jcp_withholding": "0.15",
+      "futures_settlement": "last_trade_date_v1",
+      "maturity_redemption": "next_bar_v1",
+      "secondary_complement": "no_alias_v1",
+      "br_reconciliation_rule": "br_reconcile_v4",
+      "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+      "event_knowledge_revision": "3",
+      "calendar_sessions_through": "2027-12-31"
+    },
+    "corporate_events": {
+      "rule": "ledger_v1",
+      "applied": true,
+      "frequency": "1d",
+      "foreign_cash": {},
+      "payment_dates": {},
+      "stock_dividends": [],
+      "cash_in_lieu_bars": 0,
+      "cash_in_lieu_amount": 0.0,
+      "cash_in_lieu_events": 0,
+      "payment_date_missing": {},
+      "stock_dividends_not_applied": []
+    },
+    "execution_quotes": {},
+    "price_adjustment": "total_return",
+    "availability_rule": "instant_v1",
+    "warmup_bars_loaded": 53,
+    "portfolio_optimizer": null,
+    "execution_description": "Signals use data up to the close of bar T; orders fill at the next bar's open (T+1) with 0.0500% adverse slippage, 0.0500% commission. Order size is computed from equity and prices at the close of T."
+  },
+  "warnings": [
+    {
+      "code": "execution_model",
+      "level": "info",
+      "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+1 (next_open)."
+    },
+    {
+      "code": "survivorship",
+      "level": "info",
+      "message": "The asset list was chosen by the user, typically with present-day knowledge (e.g. assets that still trade); results may carry survivorship/selection bias. A universe over candidates that include delisted instruments reduces it."
+    },
+    {
+      "code": "few_trades",
+      "level": "warning",
+      "message": "Only 12 closed trade(s): trade statistics are not statistically meaningful (< 30)."
+    },
+    {
+      "code": "symbol_resolution_unbounded",
+      "level": "info",
+      "message": "2 symbol(s) matched a listing only through a validity of UNKNOWN start (no valid_from / listed_at) or a source alias without validity - not point-in-time evidence that the listing carried it in [2020-01-02, 2021-12-30]: BLDA, BLDB. Record listed_at or the ticker history to make the resolution point in time."
+    },
+    {
+      "code": "data_quality",
+      "level": "info",
+      "message": "BLDA: 25 bar(s) fall on non-session days of the BVMF exchange calendar."
+    },
+    {
+      "code": "data_quality",
+      "level": "info",
+      "message": "BLDB: 25 bar(s) fall on non-session days of the BVMF exchange calendar."
+    },
+    {
+      "code": "price_basis",
+      "level": "info",
+      "message": "BLDA: No dividend records in the selected period: total-return and price series coincide."
+    },
+    {
+      "code": "price_basis",
+      "level": "info",
+      "message": "BLDB: No dividend records in the selected period: total-return and price series coincide."
+    },
+    {
+      "code": "financing_at_rf",
+      "level": "info",
+      "message": "Negative cash (leverage) was financed at the risk-free rate with no spread; real margin loans cost more (set financing_spread)."
+    }
+  ],
+  "metrics": {
+    "strategy": {
+      "full": {
+        "end": "2021-12-30T00:00:00+00:00",
+        "cagr": 0.31294848587810553,
+        "omega": 1.8741764960350147,
+        "start": "2020-01-02T00:00:00+00:00",
+        "years": 1.9931553730321698,
+        "calmar": 1.7451881981461974,
+        "sharpe": 1.9520579866801835,
+        "var_95": -0.008642229841902872,
+        "cvar_95": -0.020604454492213244,
+        "sortino": 3.440456297323031,
+        "win_rate": 0.5,
+        "drawdowns": [
+          {
+            "peak": "2021-01-21T00:00:00+00:00",
+            "depth": -0.17932076678637343,
+            "trough": "2021-09-03T00:00:00+00:00",
+            "recovery": null,
+            "duration_days": 343,
+            "bars_to_trough": 161,
+            "bars_to_recovery": null
+          },
+          {
+            "peak": "2020-05-07T00:00:00+00:00",
+            "depth": -0.05074204888938527,
+            "trough": "2020-05-15T00:00:00+00:00",
+            "recovery": "2020-05-25T00:00:00+00:00",
+            "duration_days": 18,
+            "bars_to_trough": 6,
+            "bars_to_recovery": 12
+          },
+          {
+            "peak": "2020-01-15T00:00:00+00:00",
+            "depth": -0.04994424741891257,
+            "trough": "2020-01-17T00:00:00+00:00",
+            "recovery": "2020-01-23T00:00:00+00:00",
+            "duration_days": 8,
+            "bars_to_trough": 2,
+            "bars_to_recovery": 6
+          },
+          {
+            "peak": "2020-09-01T00:00:00+00:00",
+            "depth": -0.03759865505148263,
+            "trough": "2020-11-18T00:00:00+00:00",
+            "recovery": "2020-11-23T00:00:00+00:00",
+            "duration_days": 83,
+            "bars_to_trough": 56,
+            "bars_to_recovery": 59
+          },
+          {
+            "peak": "2020-12-07T00:00:00+00:00",
+            "depth": -0.032293811319290655,
+            "trough": "2020-12-14T00:00:00+00:00",
+            "recovery": "2020-12-29T00:00:00+00:00",
+            "duration_days": 22,
+            "bars_to_trough": 5,
+            "bars_to_recovery": 16
+          },
+          {
+            "peak": "2020-06-01T00:00:00+00:00",
+            "depth": -0.03206516173519469,
+            "trough": "2020-06-03T00:00:00+00:00",
+            "recovery": "2020-08-27T00:00:00+00:00",
+            "duration_days": 87,
+            "bars_to_trough": 2,
+            "bars_to_recovery": 63
+          },
+          {
+            "peak": "2020-11-24T00:00:00+00:00",
+            "depth": -0.026697264966246803,
+            "trough": "2020-11-27T00:00:00+00:00",
+            "recovery": "2020-11-30T00:00:00+00:00",
+            "duration_days": 6,
+            "bars_to_trough": 3,
+            "bars_to_recovery": 4
+          },
+          {
+            "peak": "2021-01-14T00:00:00+00:00",
+            "depth": -0.022566633364504818,
+            "trough": "2021-01-15T00:00:00+00:00",
+            "recovery": "2021-01-18T00:00:00+00:00",
+            "duration_days": 4,
+            "bars_to_trough": 1,
+            "bars_to_recovery": 2
+          },
+          {
+            "peak": "2021-01-04T00:00:00+00:00",
+            "depth": -0.019786038272235462,
+            "trough": "2021-01-05T00:00:00+00:00",
+            "recovery": "2021-01-07T00:00:00+00:00",
+            "duration_days": 3,
+            "bars_to_trough": 1,
+            "bars_to_recovery": 3
+          },
+          {
+            "peak": "2020-05-27T00:00:00+00:00",
+            "depth": -0.01784605554319152,
+            "trough": "2020-05-28T00:00:00+00:00",
+            "recovery": "2020-05-29T00:00:00+00:00",
+            "duration_days": 2,
+            "bars_to_trough": 1,
+            "bars_to_recovery": 2
+          }
+        ],
+        "loss_rate": 0.5,
+        "expectancy": 6005.2011797515515,
+        "average_win": 16829.0753958905,
+        "best_period": 0.05308869389197057,
+        "open_trades": 0,
+        "average_loss": -4818.673036387399,
+        "final_equity": 172062.4141570186,
+        "max_drawdown": -0.17932076678637343,
+        "observations": 520,
+        "total_return": 0.720624141570186,
+        "worst_period": -0.047292788064044355,
+        "excess_return": 0.31294848587810553,
+        "profit_factor": 3.4924709082373027,
+        "time_in_market": 0.2399232245681382,
+        "total_slippage": 1880.4967757623722,
+        "annual_turnover": 12.01352162239364,
+        "average_drawdown": -0.033241298137984925,
+        "average_exposure": 0.23985350134536426,
+        "number_of_orders": 30,
+        "number_of_trades": 12,
+        "positive_periods": 0.1519230769230769,
+        "total_commission": 1880.4778199151842,
+        "annualized_return": 0.30081958618369664,
+        "max_drawdown_peak": "2021-01-21T00:00:00+00:00",
+        "downside_volatility": 0.07929638153421989,
+        "max_drawdown_trough": "2021-09-03T00:00:00+00:00",
+        "average_holding_bars": 11.416666666666666,
+        "risk_free_annualized": 0.0,
+        "annualized_volatility": 0.13975800773639283,
+        "max_drawdown_recovery": null,
+        "max_drawdown_duration_days": 343
+      }
+    },
+    "risk": {
+      "full": {
+        "ex_ante": {
+          "date": "2021-12-30T00:00:00+00:00",
+          "reason": "no position held at this date",
+          "status": "no positions",
+          "horizon": "1 bar",
+          "confidence": 0.95,
+          "covariance": {
+            "method": "sample",
+            "halflife": null
+          },
+          "cash_weight": 1.0,
+          "window_bars": 252
+        },
+        "ex_post": {
+          "drawdowns": [
+            {
+              "peak": "2021-01-21T00:00:00+00:00",
+              "depth": -0.17932076678637343,
+              "trough": "2021-09-03T00:00:00+00:00",
+              "contributions": {
+                "BLDA": -0.11744772818832554,
+                "BLDB": -0.05456329238386093,
+                "cash_carry": 0.0,
+                "trading_costs": -0.007309746214186889
+              },
+              "sum_of_contributions": -0.17932076678637335
+            },
+            {
+              "peak": "2020-05-07T00:00:00+00:00",
+              "depth": -0.05074204888938527,
+              "trough": "2020-05-15T00:00:00+00:00",
+              "contributions": {
+                "BLDA": 0.0,
+                "BLDB": -0.05074204888938525,
+                "cash_carry": 0.0,
+                "trading_costs": 0.0
+              },
+              "sum_of_contributions": -0.05074204888938525
+            },
+            {
+              "peak": "2020-01-15T00:00:00+00:00",
+              "depth": -0.04994424741891257,
+              "trough": "2020-01-17T00:00:00+00:00",
+              "contributions": {
+                "BLDA": 0.0,
+                "BLDB": -0.04994424741891262,
+                "cash_carry": 0.0,
+                "trading_costs": 0.0
+              },
+              "sum_of_contributions": -0.04994424741891262
+            }
+          ],
+          "components": [
+            "BLDA",
+            "BLDB",
+            "cash_carry",
+            "trading_costs"
+          ],
+          "observations": 520,
+          "contributions": [
+            {
+              "component": "BLDA",
+              "volatility_share": 0.25724731166748344,
+              "return_contribution": 0.14934202344320668,
+              "standalone_volatility": 0.0720593337887533,
+              "volatility_contribution": 0.035952371774190424
+            },
+            {
+              "component": "BLDB",
+              "volatility_share": 0.7420868568557695,
+              "return_contribution": 0.4375559132592529,
+              "standalone_volatility": 0.12103265882147196,
+              "volatility_contribution": 0.10371258068152413
+            },
+            {
+              "component": "cash_carry",
+              "volatility_share": 0.0,
+              "return_contribution": 0.0,
+              "standalone_volatility": 0.0,
+              "volatility_contribution": 0.0
+            },
+            {
+              "component": "trading_costs",
+              "volatility_share": 0.0006658314767458488,
+              "return_contribution": -0.023944832312558534,
+              "standalone_volatility": 0.003326661631423994,
+              "volatility_contribution": 9.305528067818025e-05
+            }
+          ],
+          "sum_of_returns": 0.562953104389901,
+          "portfolio_volatility": 0.1397580077363929
+        },
+        "factors": {
+          "note": "add factor series in risk.factors (the factor library is roadmap B3)",
+          "status": "not configured"
+        },
+        "settings": {
+          "factors": [],
+          "lookback": 252,
+          "drawdowns": 3,
+          "confidence": 0.95,
+          "covariance": {
+            "method": "sample",
+            "halflife": null
+          }
+        },
+        "correlation": {
+          "matrix": [
+            [
+              1.0,
+              0.17290860891510798,
+              0.3491331824410866
+            ],
+            [
+              0.17290860891510798,
+              1.0,
+              -0.04730150298903814
+            ],
+            [
+              0.3491331824410866,
+              -0.04730150298903814,
+              1.0
+            ]
+          ],
+          "method": "pearson",
+          "series": [
+            {
+              "key": "portfolio",
+              "label": "Carteira"
+            },
+            {
+              "key": "BLDA",
+              "label": "BLDA"
+            },
+            {
+              "key": "BLDB",
+              "label": "BLDB"
+            }
+          ],
+          "status": "ok",
+          "window": {
+            "end": "2021-12-30T00:00:00+00:00",
+            "start": "2020-01-02T00:00:00+00:00"
+          },
+          "returns": "simple returns between consecutive real bars of each series, in the backtest currency and price basis (pairwise: between consecutive bars where both series have a real price, so both legs cover the same interval; no price is filled)",
+          "min_overlap": 20,
+          "observations": [
+            [
+              520,
+              520,
+              520
+            ],
+            [
+              520,
+              520,
+              520
+            ],
+            [
+              520,
+              520,
+              520
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "data_tier": {
+    "tier": "standard",
+    "policy": {
+      "decision": "2026-10-09",
+      "license_status": {}
+    },
+    "derived": false,
+    "reasons": [],
+    "version": 1,
+    "providers": [
+      "csv"
+    ],
+    "crosschecked": {},
+    "exploratory_symbols": [],
+    "unreviewed_providers": [],
+    "exploratory_providers": []
+  },
+  "source_licenses": [
+    {
+      "provider": "csv",
+      "in_table": true,
+      "status": "user_supplied",
+      "confidence": null,
+      "checked": "2026-09-24",
+      "terms": "rights are those of the uploaded file's source",
+      "reviewed": true,
+      "exploratory": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "config": {
+    "execution_delay": 3
+  },
+  "config_hash": "e1dd39d5c291a8c9a4121a41ad610fa6ef7df508602c5455b35337c01955389d",
+  "engine_version": "0.18.0",
+  "data_snapshot": {
+    "execution_rules": {
+      "version": "rules_v12",
+      "closures": "evidenced_v3",
+      "late_entry": "renormalize_v1",
+      "country_pit": "listing_country_known_only_v1",
+      "calendar_pin": "xc_4.13.2",
+      "whole_shares": "base_price_v1",
+      "attribute_pit": "available_at_v2",
+      "roll_deadline": "exchange_calendar_v1",
+      "slippage_side": "sized_side_v1",
+      "asset_class_pit": "known_only_v1",
+      "br_event_values": "br_values_v3",
+      "closures_sha256": "811868e9e0c1ce429fc6bd34ffb2b4c6aefeee54398fde75a13d1b09812a8935",
+      "event_knowledge": "knowledge_v2",
+      "execution_delay": "decision_bar_v1",
+      "suspension_bars": "xtai_xkrx_xbom_eu_v3",
+      "br_policy_sha256": "51ec1086326f4c94468cba27b02d09fd8bc90528a04e0476377d83679b8f527e",
+      "calendar_library": "exchange_calendars 4.13.2",
+      "history_backfill": "source_backfill_v1",
+      "nonfinite_inputs": "excluded_v1",
+      "br_disputes_table": "br_event_disputes_v1",
+      "corporate_actions": "ledger_v1",
+      "participation_cap": "adv_participation_v1",
+      "universe_delisted": "excluded_after_v1",
+      "br_disputes_sha256": "adea206231f428e4f01dd5592954978cde9228b1daad635bc47f468fab2387ea",
+      "br_jcp_withholding": "0.15",
+      "futures_settlement": "last_trade_date_v1",
+      "maturity_redemption": "next_bar_v1",
+      "secondary_complement": "no_alias_v1",
+      "br_reconciliation_rule": "br_reconcile_v4",
+      "calendar_sessions_sha256": "d1fb44e61ff6c42b5223470543db2e5d12563ea22319da44bb3d9e923ce7bf8d",
+      "event_knowledge_revision": "3",
+      "calendar_sessions_through": "2027-12-31"
+    },
+    "execution_delay": {
+      "bars": 3,
+      "rule": "decision_bar_v1",
+      "orders_superseded": 0,
+      "orders_not_executed": 2
+    }
+  },
+  "warnings": [
+    {
+      "code": "execution_model",
+      "level": "info",
+      "message": "Look-ahead protection: signals use data up to the close of T and are executed at T+3 (next_open, execution_delay = 3 bars)."
+    },
+    {
+      "code": "orders_not_executed_delay",
+      "level": "warning",
+      "message": "2 order decision(s) were still queued at the last bar (decided in the last 3 bars, or due on an asset without a bar since): not executed (execution_delay: no execution bar before the end of the data)."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status_code": 422,
+  "body": {
+    "error": "RuleValidationError",
+    "detail": "Invalid rule tree: grid[\"$fast\"][2]: $fast: grid value 99 is outside its declared range [3, 30].; grid[\"$nope\"]: '$nope' is not declared in the tree's 'parameters'. Available: ['$fast']",
+    "rule_errors": [
+      {
+        "path": "grid[\"$fast\"][2]",
+        "code": "grid_bounds",
+        "message": "$fast: grid value 99 is outside its declared range [3, 30]."
+      },
+      {
+        "path": "grid[\"$nope\"]",
+        "code": "grid_undeclared",
+        "message": "'$nope' is not declared in the tree's 'parameters'. Available: ['$fast']"
+      }
+    ],
+    "location": "grid"
+  }
+}

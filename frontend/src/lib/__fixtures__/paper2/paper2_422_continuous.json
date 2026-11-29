@@ -1,0 +1,4 @@
+{
+  "error": "ValidationError",
+  "detail": "paper_continuous_futures: Continuous futures are not supported by the paper broker: it does not implement rolls (closing the contract held and opening the next one at the close, with the mark moving to the next contract), so paper = backtest is not guaranteed. Under rules_v12 the roll date comes from the exchange calendar, but the paper side is not implemented. Trade a futures contract listing instead."
+}

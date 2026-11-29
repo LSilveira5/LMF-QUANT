@@ -1,0 +1,16 @@
+{
+  "object_type": "backtest",
+  "object_id": "<id-1>",
+  "tags": [
+    "candidato",
+    "juros"
+  ],
+  "favorite": false,
+  "notes": [],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Tese de juros"
+    }
+  ]
+}

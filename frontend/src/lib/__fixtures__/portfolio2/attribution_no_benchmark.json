@@ -1,0 +1,130 @@
+{
+  "backtest_id": "<id-1>",
+  "dimension": "country",
+  "period": "A",
+  "linking": {
+    "method": "carino",
+    "definition": "Carino: k_t = ln(1+r_t)/r_t (1 quando r_t = 0), k = ln(1+R)/R; encadeado = soma_t c_t x k_t / k. Os valores encadeados de todos os componentes somam exatamente o retorno composto R; 'arithmetic' = soma_t c_t (somam a soma dos retornos das barras)."
+  },
+  "classification": {
+    "knowledge_instant": "<knowledge_instant>",
+    "knowledge_instant_source": "created_at",
+    "knowledge_instant_fallback": true,
+    "knowledge_instant_note": "Instante de conhecimento substituto: este backtest não gravou event_knowledge.as_of nem universe.attributes_pit.as_of (acontece com qualquer run sem conhecimento de eventos corporativos e sem critério de atributo no universo, não só com runs antigos). Usa-se o created_at do backtest, um limite superior: linhas do livro importadas durante os segundos da execução podem contar.",
+    "visibility": "A ledger version counts at a bar only if it is valid on the bar's date AND known at the bar's stored timestamp (known-at = available_at for an evidenced row, imported_at otherwise) AND was imported by the run's knowledge instant. A daily bar's timestamp is 00:00 UTC of the session, before the close: the reading never looks ahead.",
+    "rule": "the LISTING country: only the point-in-time rows of the ledger attribute listing_country, valid on the bar's date and known at the bar's timestamp, as of the run's knowledge instant. The register (assets.market) is never read and nothing is derived from the venue; no row = unknown."
+  },
+  "brinson": {
+    "status": "not_available",
+    "reason": "este backtest não tem benchmark"
+  },
+  "note": "Contribuição de cada grupo para o retorno da carteira, barra a barra (valor de mercado gravado e fluxos das ordens), encadeada no tempo pelo método de Carino; custos e caixa ficam à parte e a soma é o retorno da carteira. Só entram nos grupos os ativos cuja contribuição é exatamente o P&L do motor; os demais ficam em 'Caixa e outros' com o motivo.",
+  "status": "ok",
+  "reason": null,
+  "dimension_status": "ok",
+  "dimension_reason": null,
+  "partial": false,
+  "non_separable": [],
+  "total": {
+    "start": "2021-01-05T00:00:00+00:00",
+    "end": "2021-12-30T00:00:00+00:00",
+    "portfolio_return": 0.09819101101428696,
+    "sum_of_returns": 0.10777788268284005,
+    "groups": [
+      {
+        "key": "BR",
+        "linked": 0.0786708740069064,
+        "arithmetic": 0.07643941662776606,
+        "symbols": [
+          "P2XA"
+        ]
+      },
+      {
+        "key": "US",
+        "linked": -0.007117653635776731,
+        "arithmetic": -0.0023916988576647945,
+        "symbols": [
+          "P2XB"
+        ]
+      },
+      {
+        "key": "unknown",
+        "linked": 0.029247811811371392,
+        "arithmetic": 0.03621905933250512,
+        "symbols": [
+          "P2XC"
+        ]
+      }
+    ],
+    "costs": {
+      "linked": -0.002610021168212759,
+      "arithmetic": -0.0024888944197652514
+    },
+    "other": {
+      "linked": -1.1130619523516025e-15,
+      "arithmetic": -1.0674919065020716e-15,
+      "includes_non_separable": false
+    },
+    "check": {
+      "sum_linked": 0.09819101101428718,
+      "difference": 2.220446049250313e-16,
+      "sum_arithmetic": 0.10777788268284007,
+      "linking_reason": null
+    }
+  },
+  "periods": [
+    {
+      "label": "2021",
+      "start": "2021-01-05T00:00:00+00:00",
+      "end": "2021-12-30T00:00:00+00:00",
+      "portfolio_return": 0.09819101101428696,
+      "groups": {
+        "BR": 0.0786708740069064,
+        "US": -0.007117653635776731,
+        "unknown": 0.029247811811371392
+      },
+      "costs": -0.002610021168212759,
+      "other": -1.1130619523516025e-15
+    }
+  ],
+  "unknown_reasons": {
+    "P2XC": "no 'listing_country' row in the attribute ledger as of the run's knowledge instant"
+  },
+  "reconciliation": {
+    "tolerance": "abs(diff) <= 1e-9 x max(1, |stored|)",
+    "assets": {
+      "P2XA": {
+        "reconstructed": 0.07643941662776606,
+        "stored": 0.07643941662776603,
+        "difference": 2.7755575615628914e-17,
+        "status": "ok"
+      },
+      "P2XB": {
+        "reconstructed": -0.0023916988576647945,
+        "stored": -0.0023916988576647945,
+        "difference": 0.0,
+        "status": "ok"
+      },
+      "P2XC": {
+        "reconstructed": 0.03621905933250512,
+        "stored": 0.036219059332505125,
+        "difference": -6.938893903907228e-18,
+        "status": "ok"
+      }
+    },
+    "other": {
+      "reconstructed": -1.0674919065020716e-15,
+      "stored": 0.0,
+      "difference": -1.0674919065020716e-15,
+      "status": "ok"
+    },
+    "costs": {
+      "reconstructed": -0.0024888944197652514,
+      "stored": -0.0024888944197652514,
+      "difference": 0.0,
+      "status": "ok"
+    },
+    "ok": true,
+    "notes": []
+  }
+}

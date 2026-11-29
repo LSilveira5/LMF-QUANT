@@ -1,0 +1,39 @@
+{
+  "id": "<id-1>",
+  "kind": "strategy_comparison",
+  "name": "três estratégias",
+  "created_at": "<created_at>",
+  "strategy": null,
+  "assets": [
+    "FXCMA",
+    "FXCMB"
+  ],
+  "study_params": {
+    "strategies": [
+      {
+        "label": "SMA 10/50",
+        "strategy": "SMA_CROSSOVER",
+        "parameters": {
+          "fast_period": 10,
+          "slow_period": 50
+        }
+      },
+      {
+        "label": null,
+        "strategy": "MOMENTUM",
+        "parameters": {
+          "skip": 5,
+          "lookback": 60
+        }
+      },
+      {
+        "label": "B&H",
+        "strategy": "BUY_AND_HOLD",
+        "parameters": {}
+      }
+    ]
+  },
+  "engine_version": "0.18.0",
+  "duration_ms": "<duration_ms>",
+  "data_tier_level": "standard"
+}
