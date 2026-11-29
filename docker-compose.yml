@@ -1,0 +1,93 @@
+# Nome de projeto próprio: volumes, redes e containers ficam isolados de qualquer outra instância na mesma máquina.
+name: lmf-quant-public
+
+# Variáveis lidas do .env (copie .env.example para .env). POSTGRES_PASSWORD não tem padrão: sem ela o compose para.
+# Portas no host (só 127.0.0.1) configuráveis: LMF_API_PORT (8000), LMF_FRONTEND_PORT (5173), POSTGRES_PORT (5433).
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lmf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:-lmf_quant}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lmf} -d ${POSTGRES_DB:-lmf_quant}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    profiles: ["full"]
+    build: ./backend
+    env_file: .env
+    environment:
+      LMF_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-lmf}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/${POSTGRES_DB:-lmf_quant}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LMF_API_PORT:-8000}:8000"
+    volumes:
+      - datacache:/app/data
+
+  worker:
+    # background jobs (research studies, data syncs); scale with: docker compose up --scale worker=N
+    profiles: ["full"]
+    build: ./backend
+    env_file: .env
+    environment:
+      LMF_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-lmf}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/${POSTGRES_DB:-lmf_quant}
+    depends_on:
+      api:
+        condition: service_started
+    command: ["uv", "run", "--no-sync", "python", "-m", "lmf_quant.jobs.worker"]
+    volumes:
+      - datacache:/app/data
+    restart: unless-stopped
+
+  test:
+    # backend test runner (Linux, lockfile dependencies + dev group). It NEVER uses the `db` service: the integration
+    # fixtures drop_all/TRUNCATE the target, so tests/db_guard.py refuses `db`, lmf-quant-* hosts, port 5433 and any
+    # database not named lmf_quant_test<N>. The target is a DISPOSABLE Postgres reachable as host `lmf-testpg` (default of
+    # LMF_TEST_DB_ALLOWED_HOSTS) on an internal Docker network created beforehand (name: LMF_TEST_NETWORK, default
+    # lmf-public-testnet), with its own volume and no published port. LMF_TEST_DATABASE_URL must be set for a test run
+    # (empty or unset: tests/db_guard.py refuses to start):
+    #   LMF_TEST_DATABASE_URL=postgresql+psycopg://<usuario>:<senha>@lmf-testpg:5432/lmf_quant_test1
+    #   docker compose --profile test run --rm test [pytest args]
+    # One database per concurrent run (lmf_quant_test1..N); the suite resets committed state per test (tests/db_state.py).
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      LMF_TEST_DATABASE_URL: ${LMF_TEST_DATABASE_URL:-}
+      LMF_DATABASE_URL: ${LMF_TEST_DATABASE_URL:-}
+      LMF_LOG_LEVEL: WARNING
+    networks:
+      - lmftest
+    volumes:
+      - ./backend/src:/app/src:ro
+      - ./backend/tests:/app/tests:ro
+    entrypoint: ["uv", "run", "--no-sync", "pytest", "-p", "no:cacheprovider"]
+    command: []
+
+  frontend:
+    profiles: ["full"]
+    build: ./frontend
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:${LMF_FRONTEND_PORT:-5173}:80"
+
+networks:
+  lmftest:                      # only the `test` profile service joins it; created by hand: `docker network create --internal <nome>`
+    external: true
+    name: ${LMF_TEST_NETWORK:-lmf-public-testnet}
+
+volumes:
+  pgdata:
+  datacache:

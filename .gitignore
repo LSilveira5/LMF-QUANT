@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+/build/
+backend/build/
+backend/dist/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Env / secrets (só o .env.example vai para o repositório)
+.env
+.env.*
+!.env.example
+*.env
+*.env.local
+*.pem
+*.key
+
+# Dados locais (cache de downloads, exportações)
+/data/
+backend/data/
+/exports/
+
+# Exportações de bancos reais: nunca commitar (configurações, listas de ativos, parâmetros)
+backend/tests/fixtures/live_*.json
+*live_export*.json
+live_hash_records*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Ferramentas locais
+graphify-out/
+.claude/settings.local.json
+
+# Manifesto do script de exportação (não faz parte do projeto)
+.export_manifest.json
