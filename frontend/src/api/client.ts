@@ -1,10 +1,17 @@
+import type { FundSearchResult } from "../lib/funds";
+import type { FrontierBlock, FrontierResult } from "../lib/frontier";
+import type { CompanyHit, CompanyOut } from "../lib/company";
+import type { ValuationBase, ValuationOut } from "../lib/valuation";
+import type { ModelOut } from "../lib/threeStatement";
+import { taxPath, type TaxChoice, type TaxOut } from "../lib/tax";
+import type { CovenantMonitor } from "../lib/covenants";
 import type {
   Asset, BacktestConfig, CrossCheck, FixedIncomeRiskData, BacktestDetail, BacktestSummary, Benchmark, Charts, Metrics,
   IndicatorInfo, MonteCarloResult, RerunResult, ResearchRunSummary, SensitivityResult, StrategyInfo, Trade,
   WalkForwardResult,
 } from "./types";
 
-import { ApiRequestError, apiUrl, request } from "../lib/http";
+import { ApiRequestError, apiUrl, request, requestBlob } from "../lib/http";
 import type { StructuredErrorDetail } from "../lib/dataQuality";
 import { plainFormStrategies } from "../lib/strategyCatalog";
 import type { ComparedProvenance } from "../lib/provenance";
@@ -54,6 +61,33 @@ export const api = {
   assets: () => request<Asset[]>("/assets"),
   createAsset: (body: { symbol: string; provider_symbol?: string; provider?: string }) =>
     request<Asset>("/assets", json("POST", body)),
+  searchFunds: (q: string) => request<FundSearchResult>(`/funds/search?q=${encodeURIComponent(q)}`),
+  companies: (q: string) => request<CompanyHit[]>(`/companies?q=${encodeURIComponent(q)}&limit=30`),
+  companySheet: (taxId: string, idType: string, asOf: string) =>
+    request<CompanyOut>(`/companies/${encodeURIComponent(taxId)}/sheet?id_type=${encodeURIComponent(idType)}&as_of=${asOf}`),
+  fetchCvmFundamentals: (dataset: string, year: number | null) =>
+    request<Record<string, unknown>>("/fundamentals/cvm/fetch", json("POST", year == null ? { dataset } : { dataset, year })),
+  fetchSecFundamentals: (cik: string) => request<Record<string, unknown>>("/fundamentals/sec/fetch", json("POST", { cik })),
+  covenants: (asOf: string, taxId?: string, idType?: string) =>
+    request<CovenantMonitor>(`/covenants?as_of=${asOf}${taxId ? `&tax_id=${encodeURIComponent(taxId)}&id_type=${encodeURIComponent(idType ?? "CNPJ")}` : ""}`),
+  createCovenant: (body: Record<string, unknown>) => request<{ id: number }>("/covenants", json("POST", body)),
+  deleteCovenant: (id: number) => request<void>(`/covenants/${id}`, { method: "DELETE" }),
+  valuationBase: (taxId: string, idType: string, asOf: string) =>
+    request<{ base: ValuationBase }>(`/valuation/base/${encodeURIComponent(taxId)}?id_type=${encodeURIComponent(idType)}&as_of=${asOf}`),
+  backtestTax: (id: string, c: TaxChoice) => request<TaxOut>(taxPath(id, c)),
+  valuationDcf: (body: Record<string, unknown>) => request<ValuationOut>("/valuation/dcf", json("POST", body)),
+  modelTemplate: async (taxId: string, idType: string, asOf: string, years: number) => {
+    const { blob } = await requestBlob(`/valuation/model/${encodeURIComponent(taxId)}/template?id_type=${encodeURIComponent(idType)}&as_of=${asOf}&years=${years}`, undefined, { timeoutMs: 120_000 });
+    return { blob, filename: `modelo_${taxId}_${asOf}.xlsx` };
+  },
+  modelRun: (file: File) => { const form = new FormData(); form.append("file", file); return request<ModelOut>("/valuation/model", { method: "POST", body: form }); },
+  modelWorkbook: async (file: File) => {
+    const form = new FormData(); form.append("file", file);
+    const { blob } = await requestBlob("/valuation/model?format=xlsx", { method: "POST", body: form }, { timeoutMs: 120_000 });
+    return { blob, filename: file.name.replace(/\.xlsx$/i, "") + "_resultado.xlsx" };
+  },
+  frontierBlocks: () => request<{ blocks: FrontierBlock[]; rule: string; note: string }>("/frontier/blocks"),
+  frontier: (body: Record<string, unknown>) => request<FrontierResult>("/frontier", json("POST", body)),
   importCsv: (form: FormData) => request<Record<string, unknown>>("/data/import", { method: "POST", body: form }),
   importStructured: (form: FormData) =>
     request<StructuredImportResult>("/data/import/structured", { method: "POST", body: form }),

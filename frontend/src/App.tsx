@@ -20,6 +20,7 @@ import { MarketDataView } from "./views/MarketDataView";
 import { NewStudyView } from "./views/NewStudyView";
 import { PaperView } from "./views/PaperView";
 import { PortfolioView } from "./views/PortfolioView";
+import { CompanyView } from "./views/CompanyView";
 import { ResearchView } from "./views/ResearchView";
 
 function ThemeToggle() {
@@ -104,6 +105,7 @@ export default function App() {
           {route.section === "research" && route.page === "unified" && <UnifiedCompareView initialBacktestIds={selected} />}
           {route.section === "research" && route.page === "flow" && <IdeaFlowView id={route.id} selected={selected} onSelect={(id) => setSelected((s) => (s.includes(id) ? s : [...s, id]))} />}
           {route.section === "portfolio" && <PortfolioView page={route.page ?? "portfolios"} id={route.id} />}
+          {route.section === "equity" && <CompanyView id={route.id ?? null} />}
           {route.section === "market" && route.page === "assets" && <AssetsView />}
           {route.section === "market" && route.page === "import" && <ImportCsvView />}
           {route.section === "market" && route.page !== "assets" && route.page !== "import" &&

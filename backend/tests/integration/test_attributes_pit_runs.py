@@ -973,7 +973,7 @@ def test_migration_is_additive_and_copies_existing_rows_as_unknown(scratch_db):
                        "VALUES (:a, 'sector', '2019-01-02', 'Energy', 'old import')"), {"a": aid})
     _alembic(scratch_db, "upgrade", "head")
     with eng.connect() as c:
-        assert c.scalar(text("SELECT version_num FROM alembic_version")) == "7fac1b238e31"      # head (B4.4; before it c4f1a8d62e07, B4.1.3b)
+        assert c.scalar(text("SELECT version_num FROM alembic_version")) == "a6c2e9d14b73"      # head (v2.0 covenants; before it 7fac1b238e31 B4.4; before it c4f1a8d62e07, B4.1.3b)
         row = c.execute(text("SELECT a.version, a.value_text, a.available_at, a.availability_status, a.source, a.source_kind, a.imported_at = b.imported_at "
                              "FROM asset_attribute_versions a JOIN asset_attributes b USING (asset_id, attribute, valid_from)")).one()
         assert tuple(row) == (1, "Energy", None, "unknown", "old import", "legacy_import", True)

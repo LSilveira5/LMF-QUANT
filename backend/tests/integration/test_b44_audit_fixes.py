@@ -173,5 +173,5 @@ def test_m2_alembic_uses_the_migration_url_when_set(scratch_db, monkeypatch):
         get_settings.cache_clear()
     eng = create_engine(scratch_db)
     with eng.connect() as conn:
-        assert conn.scalar(text("SELECT version_num FROM alembic_version")) == "7fac1b238e31"
+        assert conn.scalar(text("SELECT version_num FROM alembic_version")) == "a6c2e9d14b73"   # head (v2.0 covenants)
     eng.dispose()

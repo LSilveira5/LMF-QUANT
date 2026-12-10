@@ -8,15 +8,17 @@ export type CdiMode = "percent" | "spread";
 export const INDEXER_OPTIONS: Array<[BondIndexer, string]> = [["PRE", "Prefixado"], ["CDI", "CDI (pós-fixado)"], ["IPCA", "IPCA+"]];
 
 export const TYPES_BY_INDEXER: Record<BondIndexer, string[]> = {
-  PRE: ["CDB_PRE", "LCI_PRE", "LCA_PRE", "DEBENTURE_PRE", "CORPORATE_BOND"],
-  CDI: ["CDB_CDI", "LCI_CDI", "LCA_CDI", "DEBENTURE_CDI", "CORPORATE_BOND"],
-  IPCA: ["CDB_IPCA", "LCI_IPCA", "LCA_IPCA", "DEBENTURE_IPCA", "CORPORATE_BOND"],
+  PRE: ["CDB_PRE", "LCI_PRE", "LCA_PRE", "CRI_PRE", "CRA_PRE", "DEBENTURE_PRE", "CORPORATE_BOND"],
+  CDI: ["CDB_CDI", "LCI_CDI", "LCA_CDI", "CRI_CDI", "CRA_CDI", "DEBENTURE_CDI", "CORPORATE_BOND"],
+  IPCA: ["CDB_IPCA", "LCI_IPCA", "LCA_IPCA", "CRI_IPCA", "CRA_IPCA", "DEBENTURE_IPCA", "CORPORATE_BOND"],
 };
 
 export interface BondForm {
   symbol: string; name: string; indexer: BondIndexer; instrument_type: string; issuer: string; issue_date: string;
   maturity: string; issue_yield_pct: string; coupon_rate: string; coupon_frequency: string;
   cdi_mode: CdiMode; cdi_pct: string; spread_pct: string;
+  /** v2.0. IPCA: mark on the real curve (price moves with rates) instead of plain accrual. PRE with coupons: linear amortization. */
+  curve_marking?: boolean; linear_amortization?: boolean;
 }
 
 export const EMPTY_BOND_FORM: BondForm = {
@@ -76,6 +78,8 @@ export function bondFormProblems(f: BondForm): string[] {
   if (f.indexer === "PRE") {
     if (f.issue_yield_pct && parseDecimal(f.issue_yield_pct) == null) out.push("Taxa contratada inválida.");
     if (f.coupon_rate && parseDecimal(f.coupon_rate) == null) out.push("Cupom inválido.");
+    if (f.linear_amortization && (!f.issue_date || !parseDecimal(f.coupon_rate) || f.coupon_frequency === "0"))
+      out.push("Amortização precisa da data de emissão, do cupom e da frequência (as parcelas caem nas datas de cupom).");
     return out;
   }
   if (!f.issue_date) out.push("Títulos CDI / IPCA+ precisam da data de emissão (o acúmulo começa nela).");
@@ -95,15 +99,15 @@ export function newBondBody(f: BondForm) {
   const t = f.instrument_type;
   const common = {
     symbol: f.symbol.trim(), name: f.name || f.symbol.trim(), instrument_type: t, indexer: f.indexer,
-    category: t.startsWith("DEBENTURE") || t === "CORPORATE_BOND" ? "corporate" : "bank",
+    category: /^(DEBENTURE|CRI|CRA)/.test(t) || t === "CORPORATE_BOND" ? "corporate" : "bank",
     issuer: f.issuer || undefined, issue_date: f.issue_date || undefined, maturity: f.maturity,
   };
   if (f.indexer === "PRE") {
     const coupon = parseDecimal(f.coupon_rate);
     return { ...common, issue_yield_pct: parseDecimal(f.issue_yield_pct), coupon_rate: coupon == null ? null : coupon / 100,
-      coupon_frequency: coupon ? Number(f.coupon_frequency) : 0 };
+      coupon_frequency: coupon ? Number(f.coupon_frequency) : 0, ...(f.linear_amortization && coupon ? { amortization: "linear" as const } : {}) };
   }
   if (f.indexer === "CDI" && f.cdi_mode === "percent") return { ...common, cdi_mode: "percent" as const, cdi_pct: parseDecimal(f.cdi_pct) };
   if (f.indexer === "CDI") return { ...common, cdi_mode: "spread" as const, spread_pct: parseDecimal(f.spread_pct) };
-  return { ...common, spread_pct: parseDecimal(f.spread_pct) };
+  return { ...common, spread_pct: parseDecimal(f.spread_pct), ...(f.curve_marking && t !== "CORPORATE_BOND" ? { marking: "curve" as const } : {}) };
 }

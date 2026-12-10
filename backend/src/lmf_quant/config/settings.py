@@ -82,6 +82,9 @@ class Settings(BaseSettings):
     schedule_tolerance_minutes: int = 720   # catch-up window after the scheduled time (never past the UTC day)
     schedule: list[ScheduleEntry] = DEFAULT_SCHEDULE   # env: LMF_SCHEDULE='[{"name":..,"kind":..}]'
     inline_jobs: bool = False          # run jobs in the API process (no separate worker)
+    # v2.0 (jwt mode): true lets ANY account register an asset and download its prices (POST /assets,
+    # POST /data/ingest); what is registered is shared with every account. Default: administrators only.
+    open_asset_registration: bool = False
 
     # --- operational limits (F0.5). 0 disables a limit. ---
     upload_max_bytes: int = 25 * 1024 * 1024              # CSV uploads (bars, universes attributes / memberships)

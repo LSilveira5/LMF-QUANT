@@ -45,7 +45,7 @@ _COVERAGE = frozenset({
     "source_backfill_refused", "source_backfill_stale", "source_backfill_unavailable", "source_backfill_boundary_open",
     "backfill_volume_unavailable", "complemented"})
 _QUALITY = frozenset({
-    "data_quality", "data_quality_grave", "series_discontinuity", "source_discrepancy", "raw_prices",
+    "data_quality", "data_quality_grave", "series_discontinuity", "source_discrepancy", "raw_prices", "fund_quota",
     "bar_instants_fallback", "unsupported_corporate_action", "corporate_action_reconciliation",
     "possible_duplicate_corporate_action", "duplicate_corporate_action_in_bars", "br_unadjusted_event_in_window",
     "br_event_unconfirmed", "br_event_not_confirmed", "br_event_not_applied", "br_marker_without_yahoo_event",

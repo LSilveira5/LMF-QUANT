@@ -41,7 +41,7 @@ const BY_CODE: Record<string, string> = {
   price_bar_nonfinite: "pit", series_observation_invalid: "pit", score_value_overflow: "pit", result_value_nonfinite: "pit",
   country_unknown: "pit",
   license: "sources", provider_unknown: "sources", universe_dynamic_yahoo: "sources",
-  price_basis: "corporate", raw_prices: "corporate", no_dividends: "corporate", price_scale: "corporate",
+  price_basis: "corporate", raw_prices: "corporate", fund_quota: "corporate", no_dividends: "corporate", price_scale: "corporate",
   legacy_whole_share_rounding: "corporate", corporate_events_daily_only: "corporate",
   execution_model: "execution", zero_costs: "execution", low_costs: "execution", bid_ask_execution: "execution",
   financing_at_rf: "execution", idle_cash_no_interest: "execution", short_borrow_zero: "execution", risk_free_zero: "execution",

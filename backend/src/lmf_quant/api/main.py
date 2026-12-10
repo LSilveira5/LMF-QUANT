@@ -22,6 +22,7 @@ from lmf_quant.api.routers import (
     data,
     experiments,
     fixed_income,
+    frontier,
     fundamentals,
     futures,
     fx,
@@ -38,6 +39,8 @@ from lmf_quant.api.routers import (
     securities,
     unified_comparison,
     universes,
+    valuation,
+    covenants,
     series,
     strategies,
     strategy_definitions,
@@ -217,7 +220,8 @@ def create_app() -> FastAPI:
     for r in (meta.router, assets.router, data.router, series.router, fixed_income.router, curves.router, fx.router, search.router, jobs.router, experiments.router, strategies.router,
               backtests.router, research.router, risk.router, universes.router, paper.router, securities.router,
               futures.router, fundamentals.router, indicators.router, strategy_definitions.router,
-              portfolio_research.router, robustness.router, unified_comparison.router, reports.router):
+              portfolio_research.router, robustness.router, unified_comparison.router, reports.router,
+              frontier.router, valuation.router, covenants.router):
         app.include_router(r)
     app.include_router(org.router)       # B4.4 U3: projects, tags, notes, favourites
     if jwt_mode and (missing := policy.missing_policies(app)):    # B4.4 U6: every endpoint has an ownership decision

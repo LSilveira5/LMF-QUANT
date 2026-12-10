@@ -30,6 +30,9 @@ PROVIDER_TIMESTAMPS: dict[str, dict[str, str]] = {
                      "convention": "trading date of STOCK_DAY_ALL (ROC year + 1911, no time of day); the file is "
                                    "regenerated overnight (Last-Modified), first-publication instant NOT VERIFIED"},
     "tesouro_direto": {"timezone": "America/Sao_Paulo", "convention": "reference date of the price (no time of day)"},
+    "cvm_funds": {"timezone": "America/Sao_Paulo",
+                  "convention": "DT_COMPTC, the reference date of the quota (no time of day); delivered to the CVM by "
+                                "the next business day and published the morning after"},
     "bcb_sgs": {"timezone": "America/Sao_Paulo", "convention": "observation date dd/mm/yyyy (no time of day)"},
     "us_treasury": {"timezone": "America/New_York", "convention": "record date (no time of day)"},
     "yahoo": {"timezone": "exchange timezone of the listing (exchangeTimezoneName)",

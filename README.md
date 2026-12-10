@@ -46,6 +46,7 @@ Versão: aplicação 0.1.0, motor 0.18.0, regras de execução `rules_v12` para 
 - Alocadores `equal_weight`, `fixed_weight`, `inverse_vol`, `risk_parity`, `momentum`, `vol_target`, `min_variance`,
   `max_sharpe`, `max_diversification` e `hrp`; rebalanceamento por calendário ou por bandas; universo ponto-no-tempo.
 - Exposição, custos, capacidade, risco ex-ante e atribuição de um backtest gravado.
+- Fronteira eficiente com ações, fundos e renda fixa na mesma carteira.
 
 **Renda fixa, futuros e câmbio**
 - Tesouro Direto (LTN, NTN-F, NTN-B, LFT), títulos marcados a modelo por curva e títulos sintéticos indexados a CDI
@@ -53,6 +54,18 @@ Versão: aplicação 0.1.0, motor 0.18.0, regras de execução `rules_v12` para 
   ([docs/FIXED_INCOME.md](docs/FIXED_INCOME.md), [docs/YIELD_CURVES.md](docs/YIELD_CURVES.md)).
 - Futuros com multiplicador e ajuste diário, futuros contínuos com regra de rolagem, carteiras multimoeda com
   decomposição do retorno ([docs/CURRENCY.md](docs/CURRENCY.md)).
+
+**Análise de empresas (Equity Research)**
+- Ficha da empresa a partir dos demonstrativos oficiais (CVM e SEC), lidos pela data em que eram públicos:
+  histórico financeiro, indicadores de crédito e covenants com distância até o limite.
+- Valuation por fluxo de caixa descontado e modelo de três demonstrações preenchido por planilha (o usuário baixa o
+  modelo, preenche as premissas e envia de volta).
+
+**Fundos, crédito privado e imposto**
+- Fundos não listados pela cota diária da CVM; CDB, LCI, LCA, CRI e CRA cadastrados pelo contrato, com marcação pela
+  curva quando pedido.
+- Estimativa do resultado depois do imposto de um backtest, por perfil (pessoa física ou cotista de fundo), com as
+  regras e os limites usados à mostra. É uma estimativa com as regras atuais e não substitui um contador.
 
 **Estudos de pesquisa**
 - Sensibilidade de parâmetros, walk-forward, Monte Carlo, pesquisa de fatores, comparação de estratégias e de
@@ -130,6 +143,9 @@ como registro do método de trabalho.
 | `portfolio` | motor de backtest, execução, contabilidade de caixa e posições, paper trading |
 | `quant` | métricas, estatística, risco de carteira e metodologia de pesquisa |
 | `fixed-income` | títulos, curvas, duration, convexidade e marcação a modelo |
+| `fundamentals` | demonstrativos das empresas (CVM e SEC), normalização de contas e leitura ponto-no-tempo |
+| `valuation` | projeções, fluxo de caixa descontado, custo de capital e cenários |
+| `credit` | indicadores de crédito do emissor, covenants e folga até o limite |
 | `api` | contratos REST: rotas, schemas, validação e erros |
 | `frontend` | telas, componentes e gráficos |
 | `performance` | profiling e otimização, só com medição |
@@ -262,12 +278,12 @@ opera a instalação é responsável por respeitar os termos de uso de cada font
 
 ## Roadmap
 
-A versão 1.0 está concluída: motor multiativo, renda fixa, construtor de regras, portfólio, robustez, paper trading,
-relatórios e modo com autenticação por token. Ideias para depois, sem data:
+A versão 1.0 trouxe o motor multiativo, renda fixa, construtor de regras, portfólio, robustez, paper trading,
+relatórios e modo com autenticação por token. A 2.0 acrescentou a análise de empresas, fundos da CVM, crédito privado
+por contrato, covenants, fronteira com renda fixa e a estimativa de imposto. Ideias para depois, sem data:
 
-- módulo de análise de empresas (valuation por fluxo de caixa descontado, múltiplos e simulação), em níveis de
-  complexidade sobre o mesmo motor;
-- modelo de tributação nos backtests;
+- valuation por múltiplos e simulação de premissas;
+- imposto sobre rendimentos (dividendos, juros sobre capital próprio, cupons) e regras por período histórico;
 - mais fontes de dados com licença adequada para uso institucional.
 
 ## Limitações

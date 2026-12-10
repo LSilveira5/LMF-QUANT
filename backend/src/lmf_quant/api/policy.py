@@ -52,13 +52,26 @@ class Policy:
     def __str__(self) -> str:
         if self.kind == "admin_unless":
             return f"admin_unless:{self.param}"
+        if self.kind == "admin" and self.param == OPEN_REGISTRATION:
+            return "admin_or_open"
         return self.kind if self.kind != "owned" else f"owned:{self.resource}:{self.param}"
 
 
+OPEN_REGISTRATION = "open_registration"
 FALSE_VALUES = frozenset({"false", "0", "f", "n", "no", "off"})      # what FastAPI parses as a false bool
 PUBLIC = Policy("public")
 SHARED_READ = Policy("shared")
 ADMIN = Policy("admin")
+# v2.0: admin only, unless the deployment opens asset registration to every account (LMF_OPEN_ASSET_REGISTRATION=true;
+# off by default). Only for registering an asset and downloading its prices from the configured providers: the data does
+# not come from the user, and what is registered is shared with everyone.
+ADMIN_OR_OPEN = Policy("admin", None, OPEN_REGISTRATION)
+
+
+def registration_open() -> bool:
+    from lmf_quant.config.settings import get_settings
+
+    return bool(get_settings().open_asset_registration)
 OWNER_SCOPED = Policy("owner")
 
 
@@ -135,6 +148,7 @@ RESOURCES = {
     "strategy_definition": ("Strategy '{}' not found in the library.", _strategy_definition),
     "project": ("Project {} not found", _exists_by_id("OrgProject", _int)),
     "note": ("Note {} not found", _exists_by_id("OrgNote", _int)),
+    "covenant": ("Covenant {} not found", _exists_by_id("Covenant", _int)),
     "dataset_snapshot": ("Dataset snapshot {} not found", _dataset_snapshot),
     "org_object": ("Object {} not found", _org_object),
 }
@@ -155,9 +169,9 @@ GET /assets shared
 GET /assets/{symbol} shared
 GET /assets/{symbol}/identity shared
 GET /assets/{symbol}/crosscheck admin_unless:download
-POST /assets admin
+POST /assets admin_or_open
 PATCH /assets/{symbol} admin
-POST /data/ingest admin
+POST /data/ingest admin_or_open
 GET /data/prices/{symbol} shared
 GET /data/quality/{symbol} shared
 POST /data/import/structured admin
@@ -182,6 +196,18 @@ GET /yield-curves/{code}/history shared
 GET /fx/routes shared
 GET /fx shared
 GET /search shared
+GET /funds/search shared
+GET /frontier/blocks shared
+POST /frontier shared
+GET /valuation/base/{tax_id} shared
+POST /valuation/dcf shared
+GET /valuation/model/{tax_id}/template shared
+POST /valuation/model shared
+GET /covenants/metrics shared
+GET /covenants owner
+POST /covenants owner
+PATCH /covenants/{covenant_id} owned:covenant:covenant_id
+DELETE /covenants/{covenant_id} owned:covenant:covenant_id
 POST /jobs owner
 GET /jobs owner
 GET /jobs/schedule shared
@@ -209,6 +235,7 @@ GET /backtests/{backtest_id}/fixed-income-risk owned:backtest:backtest_id
 GET /backtests/{backtest_id}/timeseries owned:backtest:backtest_id
 GET /backtests/{backtest_id}/trades owned:backtest:backtest_id
 GET /backtests/{backtest_id}/orders owned:backtest:backtest_id
+GET /backtests/{backtest_id}/tax owned:backtest:backtest_id
 POST /backtests/{backtest_id}/rerun owned:backtest:backtest_id
 GET /backtests/{backtest_id}/export owned:backtest:backtest_id
 GET /backtests/{backtest_id}/exposure owned:backtest:backtest_id
@@ -266,6 +293,7 @@ GET /companies shared
 GET /companies/{tax_id} shared
 POST /companies/{tax_id}/securities admin
 GET /companies/{tax_id}/filings shared
+GET /companies/{tax_id}/sheet shared
 GET /fundamentals/{tax_id}/facts shared
 GET /fundamentals/{tax_id}/fact shared
 POST /fundamentals/cvm/import admin
@@ -313,7 +341,8 @@ def _parse(text: str) -> dict[tuple[str, str], Policy]:
         elif spec.startswith("admin_unless:"):
             pol = admin_unless_false(spec.split(":")[1])
         else:
-            pol = {"public": PUBLIC, "shared": SHARED_READ, "admin": ADMIN, "owner": OWNER_SCOPED}[spec]
+            pol = {"public": PUBLIC, "shared": SHARED_READ, "admin": ADMIN, "admin_or_open": ADMIN_OR_OPEN,
+                   "owner": OWNER_SCOPED}[spec]
         key = (method, path)
         if key in out:
             raise ValueError(f"duplicate policy for {method} {path}")
@@ -407,7 +436,7 @@ def enforce(request: Request, session: Session = Depends(get_session)) -> None:
                                  "read only what is stored.")
         return
     if pol.kind == "admin":
-        if not principal.admin:
+        if not principal.admin and not (pol.param == OPEN_REGISTRATION and registration_open()):
             raise ForbiddenError("This operation changes shared reference data and needs the admin claim.")
         return
     if pol.kind == "owned":

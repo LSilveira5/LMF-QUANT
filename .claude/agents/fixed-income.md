@@ -42,7 +42,16 @@ Você é o especialista de **renda fixa** do asset-lmf. Domínio:
 4. Marking de instrumento não cotado (`marking.py`) é um modelo, não um
    preço de mercado real — isso precisa continuar claro na superfície da API
    e no frontend (não apresentar como quote firme).
-5. Fronteira com `quant`: você expõe duration/DV01/KRD por instrumento;
+5. Fronteira com `credit`: você precifica e marca o TÍTULO (fluxo, taxa,
+   spread, duration); a análise do EMISSOR (alavancagem, cobertura,
+   covenants) é do agente `credit`.
+6. Blocos para a fronteira eficiente de renda fixa (versão 2.0): séries de
+   retorno total por tipo e faixa de prazo, construídas a partir dos títulos
+   cotados, com regra de composição e de rolagem documentada e sem
+   look-ahead (o título entra no bloco pelo prazo conhecido na data).
+   Excesso de retorno = retorno do bloco menos o do título público de
+   duration equivalente, declarado como aproximação.
+7. Fronteira com `quant`: você expõe duration/DV01/KRD por instrumento;
    agregação de risco de portfólio (ex.: DV01 total, VaR) é do agente
    `quant`, que consome seus outputs.
 

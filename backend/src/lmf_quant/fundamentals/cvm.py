@@ -414,22 +414,44 @@ class CVMOpenDataProvider:
 
     @staticmethod
     def _capital(df: pd.DataFrame, doc_of: dict, report: dict) -> pd.DataFrame:
-        """Share counts (composicao_capital) as position facts at the document's reference date."""
+        """Share counts (composicao_capital) as position facts at the document's reference date.
+
+        The CVM file sometimes repeats the row of a document version (seen in the 2025 DFP). Identical repeats are
+        read once; repeats that DISAGREE on a share count are rejected for that document (never one picked silently).
+        Both cases are counted in the report."""
         rows, rej = [], {}
+
+        def count(why: str) -> None:
+            rej[why] = rej.get(why, 0) + 1
+
+        seen: dict[str, dict] = {}
+        conflicting: set[str] = set()
         for r in df.itertuples(index=False):
             doc = doc_of.get((re.sub(r"\D", "", r.CNPJ_CIA), r.DT_REFER, str(r.VERSAO)))
             if doc is None:
-                rej["no index row for (CNPJ, DT_REFER, VERSAO)"] = rej.get("no index row for (CNPJ, DT_REFER, VERSAO)",
-                                                                           0) + 1
+                count("no index row for (CNPJ, DT_REFER, VERSAO)")
                 continue
+            values = {col: pd.to_numeric(getattr(r, col, None), errors="coerce") for col in CAPITAL_COLUMNS}
+            key = {col: None if pd.isna(v) else float(v) for col, v in values.items()}
+            if doc in seen:
+                if seen[doc]["key"] == key and seen[doc]["refer"] == r.DT_REFER:
+                    count("repeated row of a document (identical, read once)")
+                else:
+                    conflicting.add(doc)
+                continue
+            seen[doc] = {"key": key, "refer": r.DT_REFER}
+        for doc in conflicting:
+            count("repeated rows of a document with different share counts (document rejected)")
+            del seen[doc]
+        for doc, item in seen.items():
             for col, label in CAPITAL_COLUMNS.items():
-                v = pd.to_numeric(getattr(r, col, None), errors="coerce")
-                if pd.isna(v):
-                    rej[f"{col} not numeric"] = rej.get(f"{col} not numeric", 0) + 1
+                v = item["key"][col]
+                if v is None:
+                    count(f"{col} not numeric")
                     continue
                 rows.append({"document_id": doc, "statement": "CAPITAL", "scope": "con", "account_code": col,
                              "account_name": label, "fixed_account": True, "period_start": None,
-                             "period_end": date.fromisoformat(r.DT_REFER), "comparative": False, "value": float(v),
+                             "period_end": date.fromisoformat(item["refer"]), "comparative": False, "value": v,
                              "currency": "shares", "reported_scale": "UNIDADE"})
         report["statements"]["CAPITAL"] = {"rows": len(df), "facts": len(rows)}
         if rej:

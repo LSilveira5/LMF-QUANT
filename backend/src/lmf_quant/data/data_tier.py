@@ -98,7 +98,7 @@ DATA_WARNING_CODES = EXPLORATORY_WARNING_CODES | PIT_WARNING_CODES | frozenset({
     # history backfill (rules_v2, 2026-10-16; rt6 M5: every backfill code survives in studies)
     "source_backfill", "source_backfill_refused", "source_backfill_stale", "source_backfill_unavailable",
     "source_backfill_survivorship", "backfill_volume_unavailable", "source_backfill_boundary_open",
-    "source_discrepancy", "raw_prices", "bar_instants_fallback", "calendar_unavailable",
+    "source_discrepancy", "raw_prices", "fund_quota", "bar_instants_fallback", "calendar_unavailable",
     # China portals (H2, audit 2026-10-11)
     "cn_unadjusted_corporate_actions", "cn_adjustment_from_reference_factor", "cn_factor_check_failed",
     "cn_factor_check_inconclusive", "cn_weekend_bars_dropped", "cn_return_outside_price_limit",

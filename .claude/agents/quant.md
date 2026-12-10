@@ -15,6 +15,13 @@ Fronteira: `risk/fixed_income.py` consome outputs do agente `fixed-income`
 bond. Contabilidade de cash/P&L por trade é do agente `portfolio`; você
 consome o resultado para calcular métricas, não recalcula P&L.
 
+Fronteira com a versão 2.0: `valuation` produz o valor justo por data e
+`fundamentals` as métricas ponto-no-tempo; você decide como isso vira sinal
+e mede o sinal (não recalcula valuation). Na fronteira eficiente de renda
+fixa, `fixed-income` constrói as séries dos blocos e `portfolio` otimiza;
+você responde pela estatística (covariância, janela, estabilidade da
+fronteira).
+
 ## Convenções já estabelecidas (não reinventar)
 
 - **Annualization (`ppy`)**: derivada dinamicamente do calendário de listing

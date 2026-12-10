@@ -26,7 +26,8 @@ function Card({ title, children, action }: { title: string; children: React.Reac
   );
 }
 
-const link = "underline text-left";
+// long names without spaces (lists of tickers) must wrap inside the card instead of pushing the other columns out
+const link = "underline text-left line-clamp-2 [overflow-wrap:anywhere]";
 
 export function DashboardView() {
   const q = useQuery({ queryKey: ["dashboard"], queryFn: () => request<Dashboard>("/dashboard"), refetchInterval: 15000 });
@@ -56,7 +57,7 @@ export function DashboardView() {
           {d.backtests.length === 0 ? <div className="text-xs" style={{ color: "var(--text-muted)" }}>Nenhum ainda.</div> : (
             <table className="data"><thead><tr><th>Nome</th><th className="num">CAGR</th><th className="num">Sharpe</th><th className="num">Max DD</th><th className="num">Avisos</th></tr></thead>
               <tbody>{d.backtests.map((b) => (
-                <tr key={b.id}><td><button className={link} onClick={() => navigate({ section: "research", page: "new", id: b.id })}>{b.name}</button>
+                <tr key={b.id}><td><button className={link} title={b.name} onClick={() => navigate({ section: "research", page: "new", id: b.id })}>{b.name}</button>
                   <div className="text-xs" style={{ color: "var(--text-muted)" }}>{strategyLabel(b.strategy)} · {b.assets} ativos · {date(b.created_at)}</div></td>
                   <td className="num">{pct(b.cagr ?? NaN)}</td><td className="num">{num(b.sharpe ?? NaN)}</td><td className="num">{pct(b.max_drawdown ?? NaN)}</td>
                   <td className="num">{b.warnings || "—"}</td></tr>))}
@@ -67,9 +68,9 @@ export function DashboardView() {
           {d.paper.length === 0 ? <div className="text-xs" style={{ color: "var(--text-muted)" }}>Nenhuma conta. Crie uma a partir de um backtest em Paper Trading.</div> : (
             <table className="data"><thead><tr><th>Conta</th><th className="num">Patrimônio</th><th className="num">Retorno</th><th>Processado até</th></tr></thead>
               <tbody>{d.paper.map((a) => (
-                <tr key={a.id}><td><button className={link} onClick={() => navigate({ section: "paper", id: a.id })}>{a.name}</button>
+                <tr key={a.id}><td><button className={link} title={a.name} onClick={() => navigate({ section: "paper", id: a.id })}>{a.name}</button>
                   <div className="text-xs" style={{ color: "var(--text-muted)" }}>{a.status} · {a.pending_orders} ordem(ns) pendente(s)</div></td>
-                  <td className="num">{money(a.equity)}</td><td className="num">{pct(a.return ?? NaN)}</td>
+                  <td className="num whitespace-nowrap">{money(a.equity)}</td><td className="num whitespace-nowrap">{pct(a.return ?? NaN)}</td>
                   <td className="mono text-xs">{a.last_bar ? date(a.last_bar) : "—"} {a.status === "active" && (a.behind_business_days ?? 0) > 0 &&
                     <Stale label={`${a.behind_business_days} pregão(ões) a processar`} title="Use “Avançar” na conta" />}</td></tr>))}
               </tbody></table>

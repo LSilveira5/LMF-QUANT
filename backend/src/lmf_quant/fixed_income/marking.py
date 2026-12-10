@@ -71,7 +71,10 @@ def mark_to_model(session: Session, symbol: str) -> dict:
     dates = session.scalars(select(YieldCurvePoint.date).distinct().where(
         YieldCurvePoint.curve_code == code, YieldCurvePoint.date >= issue,
         YieldCurvePoint.date < inst.maturity).order_by(YieldCurvePoint.date)).all()
-    rows, missing, short_end, coupons = [], [], 0, {f.date: f.amount for f in inst.schedule() if f.kind == "coupon"}
+    rows, missing, short_end, coupons = [], [], 0, {}
+    for f in inst.schedule():                    # cash paid before the final redemption: coupons and amortizations
+        if f.kind != "principal":
+            coupons[f.date] = coupons.get(f.date, 0.0) + f.amount
     prev = issue
     for d in dates:
         try:
@@ -170,6 +173,9 @@ def mark_indexed(session: Session, symbol: str, today=None, *, cancel_check=None
     if series.dates[-1] == t.maturity and series.projected[-1]:
         redemption = syn.redemption_check(t, obs, series.values[-1], series.projected[-1])
     rows = [(d, v, 0.0) for d, v in zip(series.dates, series.values, strict=True)]
+    curve_mark = None
+    if (terms.metadata_ or {}).get("marking") == "curve":
+        rows, curve_mark = _on_real_curve(session, t, rows)
     used = series.observations_used
     unit = "business day(s)" if t.indexer == "CDI" else "month(s)"
     projection = ("each business day whose CDI is not yet published at the bar (by the rule) accrues at the last "
@@ -181,6 +187,8 @@ def mark_indexed(session: Session, symbol: str, today=None, *, cancel_check=None
     how = (f"synthetic accrual: {t.label} on {code} ({row.provider_code} SGS {row.source_id}, {row.unit}), "
            f"bullet, face {t.face:g}, issue {t.issue}; point in time at {syn.VALUATION_INSTANT} with publication "
            f"rule {pub.describe()}; projection: {projection}")
+    if curve_mark:
+        how = f"{curve_mark['method']}; accrued value = {how}"
     model = {"synthetic": True, "method": how, "indexer": t.indexer, "rate_label": t.label,
              "issue_date": t.issue.isoformat(), "cdi_mode": t.cdi_mode, "cdi_pct": t.cdi_pct,
              "spread_pct": t.spread_pct, "valuation_instant": syn.VALUATION_INSTANT,
@@ -193,13 +201,70 @@ def mark_indexed(session: Session, symbol: str, today=None, *, cancel_check=None
              "bars_with_projection": int(sum(1 for p in series.projected if p)),
              "max_projected": f"{max(series.projected)} {unit}", "stopped": series.stopped,
              "redemption_projected": redemption, "index_update_failed": update_failed}
+    if curve_mark:
+        model.update(marking="curve", curve=curve_mark["curve"], z_spread_bps=curve_mark["z_spread_bps"],
+                     dates_without_curve=curve_mark["dates_without_curve"])
     _store_model_bars(session, asset, rows, code, how, model)
     return {"symbol": asset.symbol, "synthetic": True, "rate_label": t.label, "index": code, "bars": len(rows),
+            # v2.0: only for a curve-marked instrument (the accrual answer keeps its exact keys)
+            **({"marking": "curve", "curve": curve_mark["curve"], "z_spread_bps": curve_mark["z_spread_bps"],
+                "dates_without_curve": curve_mark["dates_without_curve"]} if curve_mark else {}),
             "first": rows[0][0].isoformat(), "last": rows[-1][0].isoformat(),
             "matured": rows[-1][0] == t.maturity, "bars_with_projection": model["bars_with_projection"],
             "max_projected": model["max_projected"], "stopped": series.stopped,
             "redemption_projected": redemption, "index_update_failed": update_failed,
             "calendar_mismatches": [d.isoformat() for d in series.calendar_mismatches[:20]], "method": how}
+
+
+def _on_real_curve(session: Session, t: syn.IndexedTerms, rows: list[tuple]) -> tuple[list[tuple], dict]:
+    """Mark-to-market of an IPCA+ bullet on the real curve (v2.0; ``terms.metadata.marking == "curve"``).
+
+    The accrued value A(d) (``synthetic.ipca_accrual``, point in time) is what the contract is worth when the market
+    still asks the contracted real rate. On date d the market asks the real zero rate of the day for the remaining
+    term plus a spread s0 fixed at issue, so
+
+        price(d) = A(d) x (1 + r)^tau x DF_d(tau) x (1 + s0)^(-tau),      tau = business days d -> maturity / 252
+
+    with r the contracted real rate and s0 such that price(issue) = face on the curve of the issue date:
+    (1 + s0) = (1 + r) x DF_issue(N)^(1/N). The spread (credit, liquidity) stays constant, so every change of the price
+    against the accrual comes from the real curve - this is where the volatility of the paper comes from - and the
+    price converges to the accrued value at maturity. A date whose curve is missing, older than
+    ``STALE_CURVE_DAYS`` or shorter than the remaining term has NO bar (counted, never filled)."""
+    from lmf_quant.fixed_income.calendar import BrazilCalendar
+
+    if t.indexer != "IPCA":
+        raise DataUnavailableError("DATA NOT AVAILABLE: curve marking of index-linked instruments is implemented for "
+                                   "IPCA+ only (a CDI-linked paper with a constant spread is worth its accrued value).")
+    code = fi.CURVE_FOR_INDEXER["IPCA"]
+    r = t.spread_pct / 100.0
+    cd, curve = fi.zero_curve_on(session, code, t.issue)
+    if (t.issue - cd).days > fi.STALE_CURVE_DAYS:
+        raise DataUnavailableError(f"DATA NOT AVAILABLE: no {code} curve within {fi.STALE_CURVE_DAYS} days before the "
+                                   f"issue date {t.issue} (latest {cd}); register with accrual marking instead.")
+    n = BrazilCalendar(t.issue).business_days(t.issue, t.maturity) / 252.0
+    s0 = (1.0 + r) * float(curve.df(n * 252.0)[0]) ** (1.0 / n) - 1.0
+    out, skipped = [], 0
+    for d, value, div in rows:
+        if d >= t.maturity:
+            out.append((d, value, div))
+            continue
+        tau = BrazilCalendar(d).business_days(d, t.maturity)
+        try:
+            cd, c = fi.zero_curve_on(session, code, d)
+            if (d - cd).days > fi.STALE_CURVE_DAYS:
+                raise DataUnavailableError("stale curve")
+            factor = (1.0 + r) ** (tau / 252.0) * float(c.df(float(tau))[0]) * (1.0 + s0) ** (-tau / 252.0)
+        except DataUnavailableError:
+            skipped += 1
+            continue
+        out.append((d, value * factor, div))
+    if not out:
+        raise DataUnavailableError(f"DATA NOT AVAILABLE: no {code} curve covers the term of this instrument between "
+                                   f"{t.issue} and {t.maturity}; register with accrual marking instead.")
+    method = (f"mark-to-model on {code}: accrued value x (1 + {t.spread_pct:g}%)^tau x curve discount factor of the day "
+              f"x (1 + s0)^-tau, Z-spread s0 = {s0 * 1e4:.2f} bp fixed at issue {t.issue} (price = face on the issue "
+              f"curve); {skipped} date(s) without a usable curve have no bar")
+    return out, {"curve": code, "z_spread_bps": s0 * 1e4, "dates_without_curve": skipped, "method": method}
 
 
 def _mark_prefixed(session: Session, asset, t: syn.IndexedTerms, today) -> dict:

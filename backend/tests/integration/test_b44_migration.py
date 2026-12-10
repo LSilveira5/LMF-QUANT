@@ -17,6 +17,7 @@ from tests.integration.test_strategy_definitions_migration import _script
 
 pytestmark = pytest.mark.integration
 REV, PREV = "7fac1b238e31", "c4f1a8d62e07"
+HEAD = "a6c2e9d14b73"            # v2.0 covenants (additive, one new table): this file tests REV itself, so it upgrades to REV
 OWNED = ("backtests", "research_runs", "experiments", "jobs", "paper_accounts", "strategy_definitions")
 NEW = ("org_projects", "org_project_items", "org_tags", "org_notes", "org_favorites")
 
@@ -71,7 +72,7 @@ def _seed(c) -> None:
 
 def test_single_head_on_the_previous_one():
     script = _script()
-    assert script.get_heads() == [REV]
+    assert script.get_heads() == [HEAD] and script.get_revision(HEAD).down_revision == REV   # v2.0: covenants on top
     rev = script.get_revision(REV)
     assert rev.down_revision == PREV and not rev.branch_labels
 
@@ -84,7 +85,7 @@ def test_upgrade_downgrade_upgrade_keeps_rows_and_touches_nothing_else(scratch_d
     with eng.connect() as c:
         before = _all_but_owner(c)
         assert not _q(c, "SELECT 1 FROM information_schema.columns WHERE column_name = 'owner_id'")
-    _alembic(scratch_db, "upgrade", "head")
+    _alembic(scratch_db, "upgrade", REV)
     with eng.connect() as c:
         assert c.scalar(text("SELECT version_num FROM alembic_version")) == REV
         assert _all_but_owner(c) == before                                     # only owner_id columns / indexes + new tables
@@ -109,14 +110,14 @@ def test_upgrade_downgrade_upgrade_keeps_rows_and_touches_nothing_else(scratch_d
         assert _all_but_owner(c) == before
         assert not _q(c, "SELECT 1 FROM information_schema.columns WHERE column_name = 'owner_id'")
         assert c.scalar(text("SELECT count(*) FROM backtests")) == 1 and c.scalar(text("SELECT count(*) FROM jobs")) == 1
-    _alembic(scratch_db, "upgrade", "head")                                    # and again
+    _alembic(scratch_db, "upgrade", REV)                                    # and again
     with eng.connect() as c:
         assert _all_but_owner(c) == before and c.scalar(text("SELECT count(*) FROM org_projects")) == 0
     eng.dispose()
 
 
 def test_fresh_database_to_head_equals_the_model_schema(scratch_db, db_engine):
-    _alembic(scratch_db, "upgrade", "head")
+    _alembic(scratch_db, "upgrade", REV)
     eng = create_engine(scratch_db)
     with eng.connect() as migrated, db_engine.connect() as modelled:
         mig, mod = _catalog(migrated, NEW), _catalog(modelled, NEW)            # the new tables: everything

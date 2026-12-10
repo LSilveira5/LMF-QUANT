@@ -28,7 +28,10 @@ de handoff).
 
 | Agent | Domínio | Quando delegar |
 |---|---|---|
-| `data` | ingestão, normalização, providers, identifiers, FX, snapshots, provenance | mudança em `data/`, novo provider, qualidade/missing data |
+| `data` | dados de MERCADO: ingestão, providers, identifiers, FX, eventos corporativos, snapshots, provenance; cotas de fundos não listados (CVM) | mudança em `data/`, novo provider, qualidade/missing data |
+| `fundamentals` | demonstrações CVM/SEC, normalização de contas, leitura ponto-no-tempo, múltiplos "na data" | qualquer coisa em `fundamentals/` |
+| `valuation` | premissas, motor de projeção, DCF e métodos alternativos, custo de capital, cenários, Monte Carlo de premissas | qualquer coisa em `valuation/` |
+| `credit` | ficha de crédito do emissor, covenants cadastrados, folga e estresse | qualquer coisa em `credit/` |
 | `database` | schema, migrations, modelos SQLAlchemy, integridade referencial | qualquer mudança em `database/models.py` ou nova migration Alembic |
 | `quant` | métricas, analytics, research (sensitivity/walk-forward/Monte Carlo/DSR/PBO), risco de portfólio (VaR/CVaR/drawdown), factors | fórmulas, estatística, novos indicadores, risco agregado |
 | `portfolio` | backtest engine, execução, contabilidade de cash/posições, paper trading | qualquer coisa em `backtest/`, `portfolio/`, `paper/` |
@@ -47,7 +50,10 @@ UX):
 
 1. `backtest/`, `portfolio/` — contabilidade de cash/P&L, T+1, leverage, short.
 2. `fixed_income/` — pricing, curvas, VNA.
-3. `data/`, `universe/` — look-ahead bias, survivorship, point-in-time.
+3. `data/`, `universe/`, `fundamentals/` — look-ahead bias, survivorship,
+   point-in-time (data de divulgação, não data de referência).
+   `valuation/`, `credit/` — premissa apresentada como dado, dupla contagem
+   na ponte de valor, definição de índice ambígua.
 4. `research/`, `analytics/`, `risk/` — overfitting, data leakage, DSR/PBO.
 5. `database/` — migrations destrutivas, perda de histórico.
 
@@ -60,6 +66,10 @@ tenha rodado testes.
 - Use o formato de handoff em `.claude/AGENT_PROTOCOL.md` para receber e
   passar contexto — nunca peça a um especialista para reconstruir o que outro
   já descobriu.
+- Escolhe modelo e esforço por complexidade da sub-tarefa, não por agente
+  (regra em `.claude/AGENT_PROTOCOL.md`).
+- Trabalho que cruza backend e frontend começa pelo contrato da API
+  (`docs/contracts/`), aprovado antes do código.
 - Impede mudanças conflitantes: se duas sub-tarefas tocam o mesmo arquivo,
   serializa (uma depois da outra), não roda em paralelo.
 - Exige teste (`testing` ou teste do próprio especialista) sempre que a

@@ -19,6 +19,7 @@ from lmf_quant.data.providers.boj import BOJProvider
 from lmf_quant.data.providers.cftc import CFTCProvider
 from lmf_quant.data.providers.coinbase_public import CoinbasePublicProvider
 from lmf_quant.data.providers.cvm import CVMInstrumentReferenceProvider
+from lmf_quant.data.providers.cvm_funds import CVMFundsProvider
 from lmf_quant.data.providers.ecb import ECBProvider
 from lmf_quant.data.providers.eia import EIAProvider
 from lmf_quant.data.providers.eurostat import EurostatProvider
@@ -82,4 +83,6 @@ def default_registry() -> ProviderRegistry:
                              # decision 2026-10-15: Coinbase public market data (exploratory; stablecoin/USD FX)
                              CoinbasePublicProvider(),
                              # B3.5.6 Taiwan: official TWSE OpenAPI (OGDL v1.0): reference + forward raw daily archive
-                             TWSEOpenAPIProvider()])
+                             TWSEOpenAPIProvider(),
+                             # v2.0 (2026-12-10): CVM daily fund reports - quota of funds that are not exchange-listed
+                             CVMFundsProvider()])

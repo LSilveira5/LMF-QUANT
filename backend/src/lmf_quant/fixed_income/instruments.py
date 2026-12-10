@@ -104,7 +104,36 @@ class FixedIncomeInstrument:
             return ((1.0 + self.coupon_rate) ** (1.0 / self.coupon_frequency) - 1.0) * unit
         return self.coupon_rate / self.coupon_frequency * unit
 
+    @property
+    def amortizing(self) -> bool:
+        """Linear amortization (v2.0, CRI / CRA / debentures): ``metadata["amortization"] == "linear"``."""
+        return (self.metadata or {}).get("amortization") == "linear" and bool(self.coupon_frequency)
+
+    def _linear_schedule(self) -> list[CashFlow]:
+        """Equal principal instalments on every coupon date from the issue to maturity; the coupon of each period is
+        the period rate on the balance outstanding during it. The last instalment has kind ``principal``."""
+        if self.issue_date is None:
+            raise ValidationError("An amortizing instrument needs its issue date (the instalments are counted from it).")
+        unit = 100.0 if self.quote_basis in ("percent_of_vna", "percent_of_face") else self.face_value
+        dates = self.coupon_dates(self.issue_date)
+        rate, n, flows, balance = self.coupon_amount() / unit, len(dates), [], unit
+        for k, d in enumerate(dates):
+            if rate:
+                flows.append(CashFlow(d, "coupon", balance * rate))
+            flows.append(CashFlow(d, "principal" if k == n - 1 else "amortization", unit / n))
+            balance -= unit / n
+        return flows
+
+    def outstanding(self, on: date) -> float:
+        """Principal not yet repaid after the payments due on or before ``on`` (per face unit)."""
+        unit = 100.0 if self.quote_basis in ("percent_of_vna", "percent_of_face") else self.face_value
+        if not self.amortizing:
+            return unit
+        return unit - sum(f.amount for f in self._linear_schedule() if f.kind == "amortization" and f.date <= on)
+
     def schedule(self, start: date | None = None) -> list[CashFlow]:
+        if self.amortizing:
+            return [f for f in self._linear_schedule() if start is None or f.date > start]
         redemption = 100.0 if self.quote_basis in ("percent_of_vna", "percent_of_face") else self.face_value
         flows = [CashFlow(d, "coupon", self.coupon_amount()) for d in self.coupon_dates(start)]
         flows.append(CashFlow(self.maturity, "principal", redemption))
@@ -149,7 +178,11 @@ class FixedIncomeInstrument:
         nxt = min(d for d in self.coupon_dates() if d > settlement)
         prev = nxt - relativedelta(months=12 // self.coupon_frequency)
         total = cal.business_days(prev, nxt)
-        return self.coupon_amount() * cal.business_days(prev, settlement) / total if total else 0.0
+        coupon = self.coupon_amount()
+        if self.amortizing:                      # the coupon of the period is on the balance outstanding during it
+            unit = 100.0 if self.quote_basis in ("percent_of_vna", "percent_of_face") else self.face_value
+            coupon *= self.outstanding(prev) / unit
+        return coupon * cal.business_days(prev, settlement) / total if total else 0.0
 
 
 # --- Brazilian government bonds (Tesouro Direto product names) --------------------------------

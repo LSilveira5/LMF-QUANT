@@ -268,6 +268,7 @@ function AssetExplorer({ assets, keys, value, onToggle, onClear, onClose }: {
                   Nenhuma listagem com esses filtros.{" "}
                   <button type="button" className="underline" onClick={() => setF(EMPTY_FILTER)}>Limpar filtros</button>
                   <div className="text-xs mt-1">Ativos ainda não cadastrados entram por Market Data → Ativos.</div>
+                  <div className="text-xs mt-1">Fundo não listado em bolsa? Busque pelo nome registrado na CVM ou pelo CNPJ só com números (ex.: 11111111000111). Se não aparecer, cadastre em Market Data → Ativos → Adicionar fundo.</div>
                 </div>
               ) : (
                 <table className="data">

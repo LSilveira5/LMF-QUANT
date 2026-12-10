@@ -38,7 +38,7 @@ SUPPORTED = {"XNYS": "XNYS", "XNAS": "XNYS", "BVMF": "BVMF", "XLON": "XLON", "XV
              "XKRX": "XKRX", "XKOS": "XKRX", "XKON": "XKRX",                      # B3.5.5 (D-KR1 A)
              "XTAI": "XTAI", "ROCO": "XTAI",                                      # B3.5.6 (D-TW1)
              "XNSE": "XBOM", "XBOM": "XBOM"}                                      # B3.5.7 (D-IN1)
-KNOWN_NO_CALENDAR = ["TESOURO_DIRETO", "OTCSPOT", "XSHE"]     # XSHE: known zone; no calendar until SZSE notices
+KNOWN_NO_CALENDAR = ["TESOURO_DIRETO", "CVM_FUNDOS", "OTCSPOT", "XSHE"]     # XSHE: known zone; no calendar until SZSE notices
 UNKNOWN = ["NOWHERE", "OTC", "FX", "LSE", "CME", "SIX", "NASDAQ", "UTC",   # aliases/MICs not in VENUES
            "OSE", "XOSE", "XJAS", "XTAM", "XJPX", "JPX",    # Japan: only XTKS is a venue (B3.5.3); "OSE" aliases Oslo
            # B3.5.4: Stock Connect segments, the GEM board, Beijing, library aliases; XBSE is BUCHAREST, never Beijing

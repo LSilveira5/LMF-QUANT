@@ -20,7 +20,8 @@ const CATEGORY_ORDER = CATEGORY_DEFS.map(([k]) => k);
 
 export function assetCategory(a: Asset): string {
   const t = (a.instrument_type ?? a.asset_class ?? "").toUpperCase();
-  return CATEGORY_OF.get(t) ?? "other";
+  // a provider's own type text (CVM: "Classes de Cotas de Fundos FIF") is not a category: fall back to the asset class
+  return CATEGORY_OF.get(t) ?? CATEGORY_OF.get((a.asset_class ?? "").toUpperCase()) ?? "other";
 }
 
 export function categoryLabel(key: string): string {
@@ -29,7 +30,7 @@ export function categoryLabel(key: string): string {
 
 /** Short Portuguese names of the venues (MIC or platform code); unknown codes show as they come. */
 const VENUES: Record<string, string> = {
-  BVMF: "B3", TESOURO_DIRETO: "Tesouro Direto", XNYS: "NYSE", XNAS: "Nasdaq", ARCX: "NYSE Arca", BATS: "Cboe BZX",
+  BVMF: "B3", TESOURO_DIRETO: "Tesouro Direto", CVM_FUNDOS: "Fundos (CVM)", XNYS: "NYSE", XNAS: "Nasdaq", ARCX: "NYSE Arca", BATS: "Cboe BZX",
   XLON: "Londres (LSE)", XETR: "Xetra", XFRA: "Frankfurt", XPAR: "Euronext Paris", XAMS: "Euronext Amsterdã",
   XBRU: "Euronext Bruxelas", XLIS: "Euronext Lisboa", XMIL: "Borsa Italiana", XMAD: "Madri (BME)", XSWX: "SIX Suíça",
   XSTO: "Estocolmo", XCSE: "Copenhague", XHEL: "Helsinque", XOSL: "Oslo", XDUB: "Dublin", XWBO: "Viena",
@@ -43,7 +44,7 @@ export function venueLabel(code: string | null | undefined): string {
 }
 
 const PROVIDERS: Record<string, string> = {
-  b3_cotahist: "B3 COTAHIST", tesouro_direto: "Tesouro Direto", yahoo: "Yahoo Finance", alpaca: "Alpaca",
+  b3_cotahist: "B3 COTAHIST", tesouro_direto: "Tesouro Direto", cvm_funds: "CVM (cota de fundos)", yahoo: "Yahoo Finance", alpaca: "Alpaca",
   tencent: "Tencent", binance_public: "Binance", coinbase_public: "Coinbase", fred: "FRED", model: "Modelo (sintético)",
   csv: "CSV importado",
 };

@@ -14,6 +14,7 @@ import { holdingsOf, parsePositions, positionsText, searchBonds, type Position }
 import { market } from "../api/market";
 import { navigate } from "../lib/router";
 import { NewStudyView } from "./NewStudyView";
+import { FrontierView } from "./FrontierView";
 import { strategyLabel } from "../lib/builderHandoff";
 
 function Panel({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
@@ -243,6 +244,7 @@ function Exposure({ id }: { id: string | null }) {
 
 export function PortfolioView({ page, id }: { page: string; id: string | null }) {
   if (page === "optimization") return <Optimization id={id} />;
+  if (page === "frontier") return <FrontierView />;
   if (page === "risk") return <Risk id={id} />;
   if (page === "exposure") return <Exposure id={id} />;
   return <Portfolios />;

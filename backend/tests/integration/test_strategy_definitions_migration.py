@@ -38,10 +38,10 @@ def _script() -> ScriptDirectory:
 def test_the_migration_is_the_single_head_on_the_previous_one():
     script = _script()
     assert REV in {r.revision for r in script.walk_revisions()}         # B4.4: the head moved to 7fac1b238e31 (on REV)
-    assert script.get_revision("7fac1b238e31").down_revision == REV and script.get_heads() == ["7fac1b238e31"]
+    assert script.get_revision("7fac1b238e31").down_revision == REV and script.get_heads() == ["a6c2e9d14b73"]
     rev = script.get_revision(REV)
     assert rev.down_revision == PREV and not rev.branch_labels
-    assert [r.revision for r in script.walk_revisions()][1:3] == [REV, PREV]
+    assert [r.revision for r in script.walk_revisions()][2:4] == [REV, PREV]      # [0] v2.0 covenants, [1] B4.4
 
 
 def test_the_guard_sql_of_the_migration_is_the_models():

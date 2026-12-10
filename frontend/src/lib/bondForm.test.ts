@@ -58,3 +58,20 @@ describe("bond registration form", () => {
       .toMatchObject({ indexer: "PRE", issue_yield_pct: 12.5, coupon_rate: 0.1, coupon_frequency: 2 });
   });
 });
+
+describe("v2.0 private credit options", () => {
+  const base: BondForm = { ...EMPTY_BOND_FORM, symbol: "CRI1", maturity: "2030-01-02", issue_date: "2026-01-02" };
+  it("sends CRI / CRA as corporate with the marking and amortization chosen", () => {
+    const ipca = newBondBody({ ...base, indexer: "IPCA", instrument_type: "CRI_IPCA", spread_pct: "6", curve_marking: true });
+    expect(ipca).toMatchObject({ category: "corporate", instrument_type: "CRI_IPCA", spread_pct: 6, marking: "curve" });
+    expect(newBondBody({ ...base, indexer: "IPCA", instrument_type: "CRA_IPCA", spread_pct: "6" })).not.toHaveProperty("marking");
+    const pre = newBondBody({ ...base, instrument_type: "CRA_PRE", issue_yield_pct: "12", coupon_rate: "12", coupon_frequency: "2", linear_amortization: true });
+    expect(pre).toMatchObject({ category: "corporate", amortization: "linear", coupon_frequency: 2 });
+    expect(newBondBody({ ...base, instrument_type: "CDB_PRE", issue_yield_pct: "12" })).not.toHaveProperty("amortization");
+    expect(newBondBody({ ...base, indexer: "CDI", instrument_type: "CRA_CDI", cdi_pct: "105" })).toMatchObject({ category: "corporate" });
+  });
+  it("asks for what the amortization needs", () => {
+    expect(bondFormProblems({ ...base, instrument_type: "CRI_PRE", linear_amortization: true }).join(" ")).toContain("Amortização precisa");
+    expect(bondFormProblems({ ...base, instrument_type: "CRI_PRE", coupon_rate: "10", coupon_frequency: "2", linear_amortization: true })).toEqual([]);
+  });
+});

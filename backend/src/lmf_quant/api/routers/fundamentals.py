@@ -22,6 +22,7 @@ from lmf_quant.fundamentals.cvm import FORMS, LICENSE, CVMOpenDataProvider, cnpj
 from lmf_quant.fundamentals.normalization import BASES, MAPPING_VERSION, METRICS, normalized
 from lmf_quant.fundamentals.sec import LICENSE as SEC_LICENSE
 from lmf_quant.fundamentals.sec import SECEdgarProvider
+from lmf_quant.fundamentals.sheet import MAX_YEARS, company_sheet
 from lmf_quant.services import fundamentals as svc
 
 router = APIRouter(tags=["fundamentals"])
@@ -65,7 +66,8 @@ def companies(q: str | None = None, limit: int = Query(50, le=500), session: Ses
         if digits:
             conds.append(Company.tax_id.like(f"{digits}%"))
         stmt = stmt.where(or_(*conds))
-    return [{"id": c.id, "tax_id": c.tax_id, "legal_name": c.legal_name, "trade_name": c.trade_name}
+    return [{"id": c.id, "tax_id": c.tax_id, "tax_id_type": c.tax_id_type, "country": c.country,
+             "legal_name": c.legal_name, "trade_name": c.trade_name}
             for c in session.scalars(stmt.order_by(Company.legal_name).limit(limit))]
 
 
@@ -92,6 +94,17 @@ def link_security(tax_id: str, body: SecurityLink, session: Session = Depends(ge
     svc.link_security(session, sid, c.id, body.source)
     session.commit()
     return _company_out(session, c)
+
+
+@router.get("/companies/{tax_id}/sheet")
+def sheet(tax_id: str, as_of: date | None = Query(None, description="Virtual date (default: today): only data public "
+                                                                    "on it is used"),
+          years: int = Query(5, ge=1, le=MAX_YEARS), id_type: str = "CNPJ", session: Session = Depends(get_session)):
+    """Financial history and issuer-credit ratios of a company as known on ``as_of`` (contract: v2_company.md)."""
+    c = _company(session, tax_id, id_type)
+    day = pit._check_as_of(as_of or datetime.now(UTC).date())
+    facts = pit.load_company_facts(session, c.id, day)
+    return {"company": _company_out(session, c), "sheet": company_sheet(facts, day, years)}
 
 
 @router.get("/companies/{tax_id}/filings")

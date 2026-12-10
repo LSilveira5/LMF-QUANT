@@ -42,6 +42,7 @@ class Venue:
 VENUES: dict[str, Venue] = {
     "BVMF": Venue("BR", "BVMF", "America/Sao_Paulo"),
     "TESOURO_DIRETO": Venue("BR", None, "America/Sao_Paulo"),   # Tesouro publishes on its own schedule
+    "CVM_FUNDOS": Venue("BR", None, "America/Sao_Paulo"),       # fund quotas: the days each fund reports to the CVM
     "XNYS": Venue("US", "XNYS", "America/New_York"),
     "XNAS": Venue("US", "XNYS", "America/New_York"),    # NASDAQ follows the NYSE holiday schedule
     "ARCX": Venue("US", "XNYS", "America/New_York"),    # NYSE Arca

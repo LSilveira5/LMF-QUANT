@@ -721,6 +721,11 @@ def infer_provider_symbol(symbol: str, provider: str, exchange: str | None = Non
         return symbol[:-3]  # PETR4.B3 -> PETR4: a separate dataset from the Yahoo-sourced PETR4
     if provider == COINBASE_PROVIDER:
         return coinbase_product(symbol)
+    if provider == "cvm_funds":
+        from lmf_quant.data.providers.cvm_funds import normalize_symbol
+
+        cnpj, sub = normalize_symbol(symbol)                # 12.345.678/0001-90 -> 12345678000190[-SUBCLASS]
+        return f"{cnpj}-{sub}" if sub else cnpj
     return symbol
 
 
@@ -840,6 +845,8 @@ def register_asset(session: Session, body: AssetCreate, registry: ProviderRegist
         raise ValidationError("Use POST /data/import to create CSV assets.")
     provider = registry.get(body.provider)
     psym = body.provider_symbol or infer_provider_symbol(symbol, body.provider, body.exchange)
+    if body.provider == "cvm_funds":       # one spelling per fund: 12.345.678/0001-90 and 12345678000190 are the same
+        psym = infer_provider_symbol(psym, body.provider)
     auto_licensed = choice["how"].startswith("auto: licensed") or choice["how"] == CN_AUTO_HOW
     cn = cn_listing(symbol, body.exchange)
     if cn is not None and not body.exchange:

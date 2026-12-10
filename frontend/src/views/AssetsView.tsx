@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { date } from "../lib/format";
 import { UniverseData } from "../components/UniverseData";
+import { FundSearch } from "../components/FundSearch";
+import { CatalogSync } from "../components/CatalogSync";
 import { ErrorState } from "../components/State";
 import { AUTO_PROVIDER, assetCreateBody } from "../lib/dataTier";
 
@@ -71,6 +73,9 @@ export function AssetsView() {
             </div>
           )}
         </form>
+
+        <FundSearch />
+        <CatalogSync assets={assets.data ?? []} />
 
         <form className="panel p-4 space-y-3" onSubmit={(e) => { e.preventDefault(); imp.mutate(); }}>
           <h2 className="label" style={{ color: "var(--text-secondary)" }}>Importar CSV</h2>

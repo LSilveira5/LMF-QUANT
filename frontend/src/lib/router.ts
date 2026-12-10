@@ -6,8 +6,9 @@ export const SECTIONS = [
   { id: "research", label: "Research", pages: [["new", "Novo estudo"], ["builder", "Construtor"], ["studies", "Estudos"], ["strategies", "Estratégias"],
     ["universes", "Universos"], ["experiments", "Experimentos"], ["compare", "Comparação"], ["unified", "Comparação unificada"],
     ["flow", "Ideia → decisão"]] as Array<[string, string]> },
-  { id: "portfolio", label: "Portfolio", pages: [["portfolios", "Carteiras"], ["optimization", "Otimização"], ["risk", "Risco"],
+  { id: "portfolio", label: "Portfolio", pages: [["portfolios", "Carteiras"], ["optimization", "Otimização"], ["frontier", "Fronteira eficiente"], ["risk", "Risco"],
     ["exposure", "Exposição"]] as Array<[string, string]> },
+  { id: "equity", label: "Equity Research", pages: [] as Array<[string, string]> },
   { id: "market", label: "Market Data", pages: [["assets", "Ativos"], ["import", "Importar CSV"], ["explore", "Explorar"], ["fixed", "Renda fixa"],
     ["curves", "Curvas"], ["macro", "Macro"], ["fx", "FX"], ["factors", "Fatores"], ["sources", "Fontes"]] as Array<[string, string]> },
   { id: "paper", label: "Paper Trading", pages: [] as Array<[string, string]> },
@@ -24,6 +25,8 @@ export interface Route {
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  // company pages lived under Market Data before they got their own section: old links keep working
+  if (parts[0] === "market" && parts[1] === "companies") return { section: "equity", page: null, id: parts[2] ?? null };
   const section = SECTIONS.find((s) => s.id === parts[0]);
   if (!section) return { section: "dashboard", page: null, id: null };
   const pages = section.pages.map(([p]) => p);

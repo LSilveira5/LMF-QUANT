@@ -180,6 +180,8 @@ class CustomBond(BaseModel):
     instrument_type: Literal["CDB_PRE", "LCI_PRE", "LCA_PRE", "DEBENTURE_PRE", "CORPORATE_BOND", "US_TREASURY",
                              "GOVERNMENT_BOND", "CDB_CDI", "LCI_CDI", "LCA_CDI", "DEBENTURE_CDI", "CDB_IPCA",
                              "LCI_IPCA", "LCA_IPCA", "DEBENTURE_IPCA",
+                             # v2.0: securitized credit (same contract mechanics as a debenture of that indexer)
+                             "CRI_PRE", "CRA_PRE", "CRI_CDI", "CRA_CDI", "CRI_IPCA", "CRA_IPCA",
                              # B4.2b: a RATE INDEX (no issuer): "CDI + s% a.a.", "x% do CDI", "IPCA + s% a.a.", "r% a.a."
                              "SYNTHETIC_CDI", "SYNTHETIC_IPCA", "SYNTHETIC_PRE"] = "DEBENTURE_PRE"
     category: Literal["government", "corporate", "bank", "synthetic"] = Field(
@@ -206,11 +208,26 @@ class CustomBond(BaseModel):
     cdi_pct: float | None = Field(None, gt=0, le=500, description="CDI percent mode: 110 = 110% do CDI")
     spread_pct: float | None = Field(None, gt=-20, lt=50, description="% a.a. over the index: CDI + s (cdi_mode "
                                                                        "'spread') or IPCA + s (the real rate)")
+    marking: Literal["accrual", "curve"] = Field(
+        "accrual", description="IPCA only. 'accrual' = value by accrual of the index (no rate risk). 'curve' = "
+                               "mark-to-model on the real curve of each day plus a spread fixed at issue: the price "
+                               "moves with real rates (needs the BR_REAL curve since the issue date).")
+    amortization: Literal["bullet", "linear"] = Field(
+        "bullet", description="PRE only. 'linear' = equal principal instalments on every coupon date since the issue "
+                              "(needs issue_date, coupon_rate and coupon_frequency).")
 
     @model_validator(mode="after")
     def _check(self):
         if bool(self.coupon_rate) != bool(self.coupon_frequency):
             raise ValueError("coupon_rate and coupon_frequency must be given together")
+        if self.marking == "curve" and (self.indexer != "IPCA" or self.instrument_type.startswith("SYNTHETIC_")):
+            raise ValueError("marking 'curve' applies to IPCA instruments with an issuer (a prefixed one is marked "
+                             "on the curve when issue_yield_pct is given; a CDI one is worth its accrued value)")
+        if self.amortization == "linear" and (self.indexer != "PRE" or self.country != "BR" or not self.coupon_frequency
+                                              or self.issue_date is None
+                                              or self.instrument_type.startswith("SYNTHETIC_")):
+            raise ValueError("amortization 'linear' is implemented for Brazilian prefixed instruments with issue_date, "
+                             "coupon_rate and coupon_frequency (index-linked amortizing schedules are not supported)")
         family = self.instrument_type.rsplit("_", 1)[-1]
         if family in ("PRE", "CDI", "IPCA") and family != self.indexer:
             raise ValueError(f"instrument_type {self.instrument_type} does not match indexer {self.indexer}")
@@ -278,7 +295,8 @@ def create_custom(body: CustomBond, session: Session = Depends(get_session)):
             country="BR", currency="BRL", maturity=body.maturity, face_value=body.face_value, coupon_rate=None,
             coupon_frequency=0, indexer=body.indexer, spread=None if body.spread_pct is None else body.spread_pct / 100,
             day_count="BUS/252", quote_basis="pu", issue_date=body.issue_date, isin=body.isin, issuer=body.issuer,
-            pricing_supported=False, metadata=t.metadata(),
+            pricing_supported=False,
+            metadata={**t.metadata(), "marking": "curve"} if body.marking == "curve" else t.metadata(),
             notes=f"SYNTHETIC {t.label}: value = {what} (bullet), not a market "
                   "price; no yield pricing / duration (see fixed_income.synthetic)")
     elif body.country == "US":
@@ -290,7 +308,8 @@ def create_custom(body: CustomBond, session: Session = Depends(get_session)):
             country="BR", currency=body.currency.upper(), maturity=body.maturity, face_value=body.face_value,
             coupon_rate=body.coupon_rate, coupon_frequency=body.coupon_frequency, indexer="PRE", day_count="BUS/252",
             quote_basis="pu", issue_date=body.issue_date, isin=body.isin, issuer=body.issuer,
-            metadata={"issue_yield_pct": body.issue_yield_pct} if body.issue_yield_pct is not None else {})
+            metadata={**({"issue_yield_pct": body.issue_yield_pct} if body.issue_yield_pct is not None else {}),
+                      **({"amortization": "linear"} if body.amortization == "linear" else {})})
     if inst.coupon_frequency and 12 % inst.coupon_frequency:
         raise DataUnavailableError("Unsupported coupon frequency")
     asset = upsert_instrument(session, inst, None, "OTC", _today())

@@ -21,6 +21,7 @@ from lmf_quant.core.annualization import stored_periods_per_year
 from lmf_quant.core.errors import NotFoundError, ValidationError
 from lmf_quant.data.availability import BY_DATE_V0
 from lmf_quant.services import org
+from lmf_quant.services import tax as tax_svc
 from lmf_quant.services.provenance import backtest_data_tier, backtest_source_providers, source_licenses
 from lmf_quant.database.models import (
     Backtest,
@@ -302,6 +303,15 @@ def timeseries(backtest_id: UUID, session: Session = Depends(get_session)):
 def trades(backtest_id: UUID, session: Session = Depends(get_session)):
     _get(session, backtest_id)
     return _rows(session, BacktestTrade, backtest_id, BacktestTrade.entry_ts)
+
+
+@router.get("/{backtest_id}/tax")
+def tax(backtest_id: UUID, profile: str = Query("pf", pattern="^(pf|fund)$"),
+        fund_type: str = Query("long_term", pattern="^(long_term|short_term|equity)$"),
+        session: Session = Depends(get_session)):
+    """v2.0: after-tax estimate of the run for a Brazilian investor profile (individual, or the investor of a fund).
+    Computed from the recorded trades and equity curve; the stored results are never changed."""
+    return tax_svc.backtest_tax(session, _get(session, backtest_id), profile, fund_type)
 
 
 @router.get("/{backtest_id}/orders")

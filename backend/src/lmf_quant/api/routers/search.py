@@ -69,3 +69,25 @@ def search(q: str = Query(..., min_length=1), session: Session = Depends(get_ses
                 "dividends) and/or B3 COTAHIST (raw official prices): both become sources of ONE asset, used to "
                 "cross-check each other; the provider confirms whether the ticker exists.")
     return {"query": q, "results": out[:100], "hint": hint}
+
+
+@router.get("/funds/search")
+def search_funds(q: str = Query(..., min_length=3, max_length=120), limit: int = Query(30, ge=1, le=100),
+                 session: Session = Depends(get_session)):
+    """Funds that are NOT exchange-listed, from the CVM registry (provider ``cvm_funds``): every word of ``q`` is in
+    the registered name, or ``q`` is a CNPJ (with or without punctuation, at least 8 digits). Running funds first. Each
+    row says whether the fund is already an asset of the platform; registering one is ``POST /assets`` with
+    ``provider: "cvm_funds"`` and the row's ``provider_symbol``. Contract: docs/contracts/v2_funds.md."""
+    from lmf_quant.data.registry import default_registry
+
+    provider = default_registry().get("cvm_funds")
+    rows = provider.search(q, limit=limit)
+    registered = {psym: symbol for psym, symbol in session.execute(
+        select(AssetSource.provider_symbol, Asset.symbol).join(Asset, Asset.id == AssetSource.asset_id)
+        .where(AssetSource.provider_symbol.in_([r["provider_symbol"] for r in rows] or [""])))}
+    for r in rows:
+        r["start"] = r["start"].isoformat() if r["start"] else None
+        r["registered_as"] = registered.get(r["provider_symbol"])
+    return {"query": q, "results": rows, "source": "CVM, Portal de Dados Abertos (https://dados.cvm.gov.br/), ODbL",
+            "notes": ["A cota já é líquida das taxas do fundo e não inclui os impostos do cotista (come-cotas, IR).",
+                      "Amortizações e rendimentos pagos em dinheiro não estão na série."]}

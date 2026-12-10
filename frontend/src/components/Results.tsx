@@ -1,3 +1,4 @@
+import { TaxPanel } from "./TaxPanel";
 import { useRef, useState } from "react";
 import { ReportButton, ExportButtons } from "./ReportButton";
 import { ObjectOrganization } from "./OrgPanel";
@@ -444,6 +445,7 @@ export function Results({ bt }: { bt: BacktestDetail }) {
 
       <DisclaimerSummary bt={bt} onOpen={() => openTab("Disclaimers")} />
 
+      <TaxPanel id={bt.id} currency={bt.config.currency} />
       <div ref={tablist} role="tablist" aria-label="Seções do resultado" className="flex flex-wrap border-b scroll-mt-4" style={{ borderColor: "var(--border)" }} onKeyDown={onTabKey}>
         {TABS.map((t) => (
           <button key={t} role="tab" id={`tab-${t}`} data-tab={t} aria-selected={tab === t} aria-controls="result-panel" tabIndex={tab === t ? 0 : -1}

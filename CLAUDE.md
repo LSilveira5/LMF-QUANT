@@ -102,7 +102,10 @@ Protocolo de trabalho (todos os agentes): `INSPECT → PLAN → IMPLEMENT → TE
 | Agent | Domínio |
 |---|---|
 | `architect` | orquestração, decomposição de tarefas, decisões cross-domínio |
-| `data` | ingestão, providers, identidade de ativos, FX, provenance |
+| `data` | dados de mercado: ingestão, providers, identidade de ativos, FX, provenance; fundos não listados (CVM) |
+| `fundamentals` | demonstrações CVM/SEC, normalização, leitura ponto-no-tempo, múltiplos "na data" |
+| `valuation` | premissas, projeção, DCF e métodos alternativos, cenários |
+| `credit` | crédito do emissor, covenants cadastrados, estresse |
 | `database` | schema, migrations, modelos SQLAlchemy |
 | `quant` | métricas, risco agregado, research (sensitivity/walk-forward/MC/DSR/PBO), factors |
 | `portfolio` | backtest engine, contabilidade, execução, paper trading |
@@ -115,5 +118,7 @@ Protocolo de trabalho (todos os agentes): `INSPECT → PLAN → IMPLEMENT → TE
 
 Delegue para o especialista quando a tarefa cai claramente no domínio dele;
 use `architect` quando a tarefa cruza domínios ou o escopo/risco não está
-claro. Mudança em `backtest/`, `portfolio/` ou `fixed_income/` sempre
-termina com handoff para `testing`.
+claro. Mudança em `backtest/`, `portfolio/`, `fixed_income/`,
+`fundamentals/`, `valuation/` ou `credit/` sempre termina com handoff para
+`testing`. Cada agente edita só as pastas do seu domínio; trabalho que cruza
+backend e frontend começa pelo contrato em `docs/contracts/`.

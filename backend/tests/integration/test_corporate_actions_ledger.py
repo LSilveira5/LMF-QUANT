@@ -449,7 +449,7 @@ def test_migration_fresh_install_in_one_step(scratch_db):
     _alembic(scratch_db, "upgrade", "head")                          # an empty database straight to head
     eng = create_engine(scratch_db)
     with eng.connect() as c:
-        assert c.scalar(text("SELECT version_num FROM alembic_version")) == "7fac1b238e31"   # head (B4.4; before it c4f1a8d62e07 B4.1.3b, f2b7d4a9c615 B4 F0.3)
+        assert c.scalar(text("SELECT version_num FROM alembic_version")) == "a6c2e9d14b73"   # head (v2.0 covenants; before it 7fac1b238e31 B4.4; before it c4f1a8d62e07 B4.1.3b, f2b7d4a9c615 B4 F0.3)
         assert c.scalar(text("SELECT count(*) FROM corporate_actions")) == 0
     eng.dispose()
 

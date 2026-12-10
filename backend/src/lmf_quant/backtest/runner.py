@@ -2977,7 +2977,15 @@ class BacktestRunner:
                                     f"{a.symbol}: prices are MODEL values (cash flows on {m.get('curve')} + fixed "
                                     f"Z-spread {m.get('z_spread_bps', float('nan')):.1f} bp), not market quotes: "
                                     "no liquidity or credit-spread changes are captured."))
-            if (a.metadata_ or {}).get("price_basis") == "raw_unadjusted" and a.symbol not in self._br_bars:
+            if a.provider is not None and a.provider.code == "cvm_funds":
+                # v2.0: a fund quota is not a raw exchange price - it has no splits or dividends to adjust; what it
+                # leaves out is said instead (data.providers.cvm_funds, module notes)
+                warnings.append(msg("warning", "fund_quota",
+                                    f"{a.symbol}: fund quota published by the CVM - net of the fund's own fees and BEFORE "
+                                    "the investor's taxes (come-cotas, income tax on redemption). Cash paid out to "
+                                    "investors (amortization, distributed income) is not in the series, and the fund's "
+                                    "subscription / redemption terms are not modelled: orders trade at the next quota."))
+            elif (a.metadata_ or {}).get("price_basis") == "raw_unadjusted" and a.symbol not in self._br_bars:
                 self._raw_listings.append(a.symbol)       # B4.1.4 audit M3: a split fires a price exit (rule_tree_warnings)
                 warnings.append(msg("warning", "raw_prices",
                                     f"{a.symbol}: source prices are RAW (not adjusted for splits, bonus shares or "

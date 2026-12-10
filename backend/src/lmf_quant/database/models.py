@@ -1452,3 +1452,29 @@ class OrgFavorite(Base):
 
 
 from lmf_quant.database import ownership as _ownership  # noqa: E402,F401  (registers the per-account session hooks; inert in AUTH_MODE=off)
+
+
+class Covenant(Base):
+    """A covenant rule typed by a user for an issuer (v2.0, ``credit/covenants.py``): ``metric operator threshold`` on a
+    line of the company sheet. Owned (``owner_id``). The outcome is computed on request, never stored."""
+
+    __tablename__ = "covenants"
+    __table_args__ = (
+        Index("ix_covenants_company_id", "company_id"),
+        CheckConstraint("operator IN ('<=', '<', '>=', '>')", name="ck_covenants_operator"),
+        CheckConstraint("basis IN ('latest', 'fy')", name="ck_covenants_basis"),
+        CheckConstraint("char_length(name) BETWEEN 1 AND 120", name="ck_covenants_name"),
+        CheckConstraint("char_length(note) <= 2000", name="ck_covenants_note"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    owner_id: Mapped[str | None] = mapped_column(String(200), index=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(120))
+    metric: Mapped[str] = mapped_column(String(40))
+    operator: Mapped[str] = mapped_column(String(2))
+    threshold: Mapped[float] = mapped_column(Double)
+    basis: Mapped[str] = mapped_column(String(10), default="latest", server_default=text("'latest'"))
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -24,6 +24,30 @@ INSPECT → PLAN → IMPLEMENT → TEST → REVIEW → REPORT
 Princípios compartilhados (ver `CLAUDE.md` na raiz do projeto) aplicam-se a
 todos os agentes e não são repetidos em cada arquivo de agente.
 
+## Fronteiras por pasta
+
+Cada agente declara, no seu arquivo, as pastas que edita. Precisou mexer
+fora delas (schema, contrato de API, outro domínio): PARA, registra em
+"Open Questions" / "Recommended Next Agent" e devolve ao Architect. Ler
+outras pastas é livre; editar, não.
+
+## Contrato antes do código
+
+Mudança que cruza backend e frontend (endpoint novo, formato de resposta)
+começa por um contrato escrito em `docs/contracts/` pelo agente de backend
+do domínio, com exemplos reais de requisição e resposta. O frontend
+trabalha sobre o contrato e sobre fixtures geradas pelo backend (cópia byte
+a byte, com teste de sincronia), nunca sobre um formato suposto. Mudou o
+contrato: atualiza o arquivo primeiro.
+
+## Modelo e esforço por complexidade
+
+Quem delega escolhe o modelo pela sub-tarefa, não pelo agente: modelo leve e
+esforço baixo para tarefa simples e delimitada (busca, edição mecânica,
+teste de um caso); o modelo mais capaz e esforço alto só para o que é
+complexo ou de alto risco (contabilidade do motor, pricing, ponto-no-tempo,
+auditoria). Na dúvida entre dois níveis em domínio crítico, o mais alto.
+
 ## Formato de handoff
 
 Todo agente especialista deve devolver o resultado da sua tarefa (para o

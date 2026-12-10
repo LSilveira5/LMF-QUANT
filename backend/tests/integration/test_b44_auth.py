@@ -32,6 +32,7 @@ from lmf_quant.data.registry import ProviderRegistry
 from lmf_quant.database.models import (
     Asset,
     Backtest,
+    Company,
     DatasetSnapshot,
     Experiment,
     Job,
@@ -44,6 +45,7 @@ from lmf_quant.database.models import DataProvider as ProviderRow
 from lmf_quant.database.ownership import OwnerScope, owner_scope
 from lmf_quant.database.session import get_session
 from lmf_quant.paper.broker import State
+from lmf_quant.services import covenants as cov_svc
 from lmf_quant.services import org as org_svc
 from lmf_quant.services import strategy_definitions as sd_svc
 from tests import jwt_tools as jt
@@ -142,6 +144,11 @@ def world(db_session, jwt_env, monkeypatch):
         org_svc.set_tags(s, "backtest", str(bts[0].id), ["tese-a"])
         note = org_svc.add_note(s, "backtest", str(bts[0].id), "nota de A")
         org_svc.add_item(s, proj["id"], "backtest", str(bts[0].id))
+        issuer = Company(tax_id="12345678000195", tax_id_type="CNPJ", country="BR", legal_name="EMISSORA S.A.",
+                         source="test")
+        s.add(issuer)
+        s.flush()
+        cov = cov_svc.create(s, issuer, name="Covenant de A", metric="net_debt_to_ebitda", operator="<=", threshold=3.5)
     s.flush()
     ids = {"bts": [b.id for b in bts], "exps": [e.id for e in exps], "run": run.id, "job": job.id, "acct": acct.id}
     # a request starts with an EMPTY session (one per request): the shared test session must not answer session.get()
@@ -152,7 +159,8 @@ def world(db_session, jwt_env, monkeypatch):
     run, job, acct = (type("R", (), {"id": ids[k]}) for k in ("run", "job", "acct"))
     w.update(bt=str(bts[0].id), bt2=str(bts[1].id), bt_legacy=str(bts[2].id), bt_b=str(bts[3].id), exp=str(exps[0].id),
              exp2=str(exps[1].id), run=str(run.id), job=str(job.id), acct=str(acct.id), key=sd["key"],
-             hash=sd["definition_hash"], project=str(proj["id"]), note=str(note["id"]), snap=snap.id)
+             hash=sd["definition_hash"], project=str(proj["id"]), note=str(note["id"]), snap=snap.id,
+             covenant=str(cov["id"]))
     with make_client(s) as c:
         w["client"] = c
         yield w
@@ -163,7 +171,7 @@ def world(db_session, jwt_env, monkeypatch):
 FILL = {"symbol": "NOPE_ZZ9", "code": "NOPE_ZZ9", "tax_id": "00000000000000", "isin": "XX0000000000",
         "security_id": "987654321", "underlying": "NOPE_ZZ9", "order_id": "1", "version": "1", "object_type": "backtest"}
 OWNED_PARAM = {"backtest": "bt", "research_run": "run", "experiment": "exp", "job": "job", "paper_account": "acct",
-               "strategy_definition": "key", "project": "project", "note": "note", "dataset_snapshot": "snap",
+               "strategy_definition": "key", "project": "project", "note": "note", "dataset_snapshot": "snap", "covenant": "covenant",
                "org_object": "bt"}
 
 
@@ -174,7 +182,7 @@ def fill(path: str, w: dict, pol) -> str:
     if pol.kind == "owned":
         out = out.replace("{" + pol.param + "}", w[OWNED_PARAM[pol.resource]])
     for name, key in (("backtest_id", "bt"), ("run_id", "run"), ("experiment_id", "exp"), ("job_id", "job"),
-                      ("account_id", "acct"), ("key", "key"), ("project_id", "project"), ("note_id", "note"),
+                      ("account_id", "acct"), ("key", "key"), ("project_id", "project"), ("note_id", "note"), ("covenant_id", "covenant"),
                       ("snapshot_id", "snap"), ("object_id", "bt"), ("definition_hash", "hash")):
         out = out.replace("{" + name + "}", w[key])
     assert "{" not in out, out
@@ -320,7 +328,21 @@ def case_org_batch(c, w, s):
     assert w["bt"] in call(c, "GET", "/org/objects/backtest", H(A), params={"ids": [w["bt"]]}).json()
 
 
+def case_covenants_list(c, w, s):
+    assert call(c, "GET", "/covenants", H(B)).json()["items"] == []
+    assert [i["name"] for i in call(c, "GET", "/covenants", H(A)).json()["items"]] == ["Covenant de A"]
+
+
+def case_covenants_create(c, w, s):
+    r = call(c, "POST", "/covenants", H(B), {"tax_id": "12345678000195", "name": "Covenant de B", "metric": "roe",
+                                             "operator": ">=", "threshold": 0.1})
+    assert r.status_code == 201, r.text
+    assert s.scalar(text("SELECT owner_id FROM covenants WHERE id = :i"), {"i": r.json()["id"]}) == B
+    assert [i["name"] for i in call(c, "GET", "/covenants", H(A)).json()["items"]] == ["Covenant de A"]
+
+
 OWNER_CASES = {
+    ("GET", "/covenants"): case_covenants_list, ("POST", "/covenants"): case_covenants_create,
     ("GET", "/dashboard"): case_dashboard,
     ("POST", "/jobs"): case_jobs_submit, ("GET", "/jobs"): case_jobs_list,
     ("POST", "/experiments"): case_experiments_create, ("GET", "/experiments"): case_experiments_list,
@@ -406,6 +428,7 @@ def test_the_matrix(world, db_session):
     assert s.scalar(text("SELECT status FROM jobs WHERE id = :i"), {"i": w["job"]}) == "queued"
     assert s.scalar(text("SELECT status FROM paper_accounts WHERE id = :i"), {"i": w["acct"]}) == "active"
     assert s.scalar(text("SELECT count(*) FROM org_notes WHERE id = :i"), {"i": int(w["note"])}) == 1
+    assert s.scalar(text("SELECT threshold FROM covenants WHERE id = :i"), {"i": int(w["covenant"])}) == 3.5
     assert s.scalar(text("SELECT archived_at FROM strategy_definitions WHERE key = :k"), {"k": w["key"]}) is None
     assert s.scalar(text("SELECT name FROM org_projects WHERE id = :i"), {"i": int(w["project"])}) == "Projeto A"
     print("\nB44_MATRIX", counts, "routes", len(table))

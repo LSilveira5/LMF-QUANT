@@ -417,6 +417,8 @@ function NewBondForm({ onCreated }: { onCreated: (symbol: string) => void }) {
               <select className="field" style={{ width: 90 }} value={f.coupon_frequency} onChange={(e) => set("coupon_frequency", e.target.value)} aria-label="Frequência do cupom">
                 <option value="0">—</option><option value="1">anual</option><option value="2">semestral</option><option value="4">trimestral</option><option value="12">mensal</option>
               </select></div></label>
+          <label className="flex items-center gap-2 text-sm" title="Parcelas iguais de principal em cada data de cupom, da emissão ao vencimento. Comum em CRI e CRA.">
+            <input type="checkbox" checked={!!f.linear_amortization} onChange={(e) => setF({ ...f, linear_amortization: e.target.checked })} /> Amortiza o principal nas datas de cupom</label>
         </>}
         {f.indexer === "CDI" && <>
           <label><span className="label">Remuneração</span>
@@ -428,11 +430,17 @@ function NewBondForm({ onCreated }: { onCreated: (symbol: string) => void }) {
             : <label><span className="label">Spread (% a.a.)</span><input className="field mt-1" inputMode="decimal" placeholder="ex.: 1,5" value={f.spread_pct} onChange={(e) => set("spread_pct", e.target.value)} /></label>}
         </>}
         {f.indexer === "IPCA" && (
-          <label><span className="label">Juro real (% a.a.)</span><input className="field mt-1" inputMode="decimal" placeholder="ex.: 6" value={f.spread_pct} onChange={(e) => set("spread_pct", e.target.value)} /></label>)}
+          <>
+            <label><span className="label">Juro real (% a.a.)</span><input className="field mt-1" inputMode="decimal" placeholder="ex.: 6" value={f.spread_pct} onChange={(e) => set("spread_pct", e.target.value)} /></label>
+            <label className="flex items-center gap-2 text-sm" title="O preço passa a variar com os juros reais do dia (curva das NTN-B) mais um spread de crédito fixado na emissão. Sem isso, o valor só acumula IPCA + juro, sem oscilar.">
+              <input type="checkbox" checked={!!f.curve_marking} onChange={(e) => setF({ ...f, curve_marking: e.target.checked })} /> Marcar a mercado pela curva de juros reais</label>
+          </>)}
         <div className="text-sm"><span className="label">Taxa</span><div className="mt-1 mono" aria-live="polite">{label ?? DASH}</div></div>
         <button className="btn btn-primary" disabled={problems.length > 0 || create.isPending}>{create.isPending ? "Cadastrando…" : "Cadastrar"}</button>
       </form>
       {problems.length > 0 && (f.symbol || f.maturity) && <ul className="text-xs mt-2 list-disc pl-4" style={{ color: "var(--text-muted)" }}>{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+      {f.indexer === "IPCA" && f.curve_marking && <p className="text-xs mt-2" style={{ color: "var(--text-secondary)" }}><b>Marcação a mercado por modelo:</b> o valor acumulado (IPCA + juro contratado) é ajustado todo dia pela curva de juros reais (BR_REAL) mais um spread fixado na emissão. É preço de modelo, não cotação de mercado: o risco de crédito do emissor não varia. Precisa da curva desde a emissão e cobrindo o prazo do papel.</p>}
+      {f.indexer === "CDI" && <p className="text-xs mt-2" style={{ color: "var(--text-secondary)" }}>Papel atrelado ao CDI com spread constante vale o seu valor acumulado: não há oscilação de preço por juros a mostrar.</p>}
       {synthetic
         ? <p className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>Título <b>sintético</b> (bullet, sem cupons): o valor diário é o acúmulo do {f.indexer === "CDI" ? "CDI (BCB SGS 12, dias úteis)" : "IPCA (BCB SGS 433, convenção do VNA da NTN-B) + juro real exponencial em dias úteis/252"} <b>já publicado em cada data</b> — o que ainda não saiu é projetado pelo último valor publicado. Não é um título negociado: sem impostos/taxas (salvo os modelados no backtest), liquidez infinita, sem marcação a mercado. O vencimento precisa ser dia útil.</p>
         : <p className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>Com emissão e taxa contratada, o título ganha uma série diária <b>marcada por modelo</b>: fluxos descontados pela curva BR_PRE + o Z-spread que reproduz a taxa contratada na emissão (fixo). É o que permite usá-lo em backtests e carteiras; os resultados avisam que são preços de modelo.</p>}
