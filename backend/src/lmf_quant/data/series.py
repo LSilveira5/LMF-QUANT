@@ -15,6 +15,7 @@ Units (``unit``) drive how a rate series compounds:
 * ``index``                      index level (e.g. CPI)
 * ``brl_per_unit`` / ``units_per_usd`` / ``units_per_eur``  FX quotes (``units_per_eur``: ECB euro
                                  reference rates, quote currency per 1 EUR)
+* ``brl_per_mwh`` / ``MWmed``     power sector: R$ per MWh, average MW
 * ``percent`` / ``level``        other levels
 * ``return_decimal`` / ``return_percent``   return of a (factor) portfolio on the observation
                                  date (NEFIN: decimal; Kenneth French: percent)
@@ -49,7 +50,7 @@ class SeriesInfo:
     frequency: SeriesFrequency
     currency: str | None = None
     country: str | None = None
-    category: str = "other"  # rates | inflation | fx | activity | labor | credit | prices | other
+    category: str = "other"  # rates | inflation | fx | activity | labor | credit | prices | energy | other
     description: str = ""
     notes: str = ""
     # Observation date vs. availability: e.g. IPCA of month M is published around day 10 of

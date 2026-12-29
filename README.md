@@ -64,6 +64,8 @@ Versão: aplicação 0.1.0, motor 0.18.0, regras de execução `rules_v12` para 
 **Fundos, crédito privado e imposto**
 - Fundos não listados pela cota diária da CVM; CDB, LCI, LCA, CRI e CRA cadastrados pelo contrato, com marcação pela
   curva quando pedido.
+- Séries do setor elétrico brasileiro: reservatórios, afluência, carga e custo marginal (ONS); bandeira e tarifa
+  residencial de 34 distribuidoras (ANEEL).
 - Estimativa do resultado depois do imposto de um backtest, por perfil (pessoa física ou cotista de fundo), com as
   regras e os limites usados à mostra. É uma estimativa com as regras atuais e não substitui um contador.
 

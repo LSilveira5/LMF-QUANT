@@ -9,6 +9,7 @@ from functools import lru_cache
 
 from lmf_quant.core.errors import ValidationError
 from lmf_quant.data.providers.alpaca import AlpacaProvider
+from lmf_quant.data.providers.aneel import ANEELProvider
 from lmf_quant.data.providers.b3_cotahist import B3CotahistProvider
 from lmf_quant.data.providers.base import DataProvider
 from lmf_quant.data.providers.bcb_sgs import BCBProvider
@@ -28,6 +29,7 @@ from lmf_quant.data.providers.frb import FederalReserveBoardProvider
 from lmf_quant.data.providers.fred import FREDProvider
 from lmf_quant.data.providers.gleif import GLEIFProvider
 from lmf_quant.data.providers.nyfed import NYFedProvider
+from lmf_quant.data.providers.ons import ONSProvider
 from lmf_quant.data.providers.openfigi import OpenFIGIProvider
 from lmf_quant.data.providers.sec import SECProvider
 from lmf_quant.data.providers.sina import SinaProvider
@@ -85,4 +87,6 @@ def default_registry() -> ProviderRegistry:
                              # B3.5.6 Taiwan: official TWSE OpenAPI (OGDL v1.0): reference + forward raw daily archive
                              TWSEOpenAPIProvider(),
                              # v2.0 (2026-12-10): CVM daily fund reports - quota of funds that are not exchange-listed
-                             CVMFundsProvider()])
+                             CVMFundsProvider(),
+                             # 2026-12-28: Brazilian power sector series (ONS, CC-BY; ANEEL, ODbL)
+                             ONSProvider(), ANEELProvider()])

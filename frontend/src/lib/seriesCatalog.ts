@@ -12,6 +12,7 @@ const CATEGORIES: Array<[string, string]> = [
   ["labor", "Emprego"],
   ["fx", "Câmbio"],
   ["credit", "Crédito"],
+  ["energy", "Energia elétrica"],
   ["money", "Moeda e liquidez"],
   ["positioning", "Posicionamento (CFTC)"],
   ["factors", "Fatores"],

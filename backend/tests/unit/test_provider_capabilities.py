@@ -40,7 +40,7 @@ def test_registered_providers_have_valid_capabilities():
         "us_treasury", "nefin", "french", "alpaca", "binance_public", "eia", "ecb",
         "nyfed", "cftc", "gleif", "eurostat", "boj", "openfigi", "binance_fx",
         "bls", "frb", "tencent", "sina", "sse_reference", "coinbase_public", "twse_openapi",
-        "cvm_funds",
+        "cvm_funds", "ons", "aneel",
     }
     for provider in providers:
         capabilities = provider.capabilities

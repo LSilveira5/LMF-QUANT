@@ -33,6 +33,9 @@ PROVIDER_TIMESTAMPS: dict[str, dict[str, str]] = {
     "cvm_funds": {"timezone": "America/Sao_Paulo",
                   "convention": "DT_COMPTC, the reference date of the quota (no time of day); delivered to the CVM by "
                                 "the next business day and published the morning after"},
+    "ons": {"timezone": "America/Sao_Paulo", "convention": "reference date of the file (no time of day)"},
+    "aneel": {"timezone": "America/Sao_Paulo",
+              "convention": "flag: first day of the month; tariff: later of start of validity and resolution date"},
     "bcb_sgs": {"timezone": "America/Sao_Paulo", "convention": "observation date dd/mm/yyyy (no time of day)"},
     "us_treasury": {"timezone": "America/New_York", "convention": "record date (no time of day)"},
     "yahoo": {"timezone": "exchange timezone of the listing (exchangeTimezoneName)",
